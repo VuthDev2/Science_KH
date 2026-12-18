@@ -1,0 +1,26 @@
+{
+  "id": "earth-soil-permeability",
+  "slug": "soil-permeability",
+  "subject": "earth",
+  "gradeRange": [7, 8],
+  "grades": [7, 8],
+  "title": { "km": "ភាពជ្រាបទឹក និងការរក្សាទឹករបស់ដី", "en": "Soil Permeability & Water Retention" },
+  "subtitle": { "km": "ប្រៀបធៀបល្បឿនជ្រាបទឹករវាងដីខ្សាច់ ដីល្បាយ និងដីឥដ្ឋ", "en": "Simultaneous sand, loam, and clay drainage timer" },
+  "objective": { "km": "វាស់មាឌទឹកហូរចេញ និងគណនាភាគរយទឹករក្សាទុកក្នុងដីទាំង ៣ ប្រភេទ។", "en": "Compare water drained and retained (%) across sand, garden loam, and clay." },
+  "topics": ["soil", "permeability", "water retention", "sand", "clay", "loam"],
+  "tags": { "km": ["ដី", "ជ្រាបទឹក", "ដីខ្សាច់", "ដីឥដ្ឋ", "វាស់"], "en": ["soil", "permeability", "water", "sand", "clay", "test"] },
+  "difficulty": "beginner",
+  "estimatedMinutes": 12,
+  "prerequisites": [{ "km": "ស្រទាប់ដី", "en": "Soil types" }],
+  "apparatus": [
+    { "id": "funnels", "name": { "km": "ជីឡាវថ្លា ៣", "en": "3 Transparent Funnels" } },
+    { "id": "cups", "name": { "km": "កែវក្រិត ៣", "en": "3 Measuring Cups" } }
+  ],
+  "parameters": [],
+  "measuredQuantities": [{ "id": "clayRetentionPct", "label": { "km": "ទឹករក្សាទុកក្នុងដីឥដ្ឋ", "en": "Clay Retention" }, "symbol": "R%", "unit": "%", "studentMeasured": true }],
+  "steps": [{ "id": "soil-1", "order": 1, "title": { "km": "ចាក់ទឹក 100 mL ព្រមគ្នា", "en": "Pour 100 mL Simultaneously" }, "instruction": { "km": "រំកិលពេលវេលាពី 0 ទៅ 5 នាទី ដើម្បីប្រៀបធៀបល្បឿនជ្រាប។", "en": "Scrub the timer from 0 to 5 min and compare drained volumes." }, "observe": { "km": "ដីខ្សាច់ហូរលឿនបំផុត ឯដីឥដ្ឋរក្សាទឹកបានច្រើនបំផុត។", "en": "Sand drains fastest while clay retains the most water." } }],
+  "safetyRules": [],
+  "safetyNotes": [{ "km": "ប្រើសំឡីញាត់កជីឡាវឱ្យស្មើគ្នា ដើម្បីកុំឱ្យដីហូរធ្លាក់ចូលកែវ។", "en": "Ensure cotton plugs are placed in every funnel neck to prevent soil washout." }],
+  "isFlagshipReady": true,
+  "tryNextIds": ["chem-separation", "phys-density"]
+}

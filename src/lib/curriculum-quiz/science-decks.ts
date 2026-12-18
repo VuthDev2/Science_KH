@@ -1520,6 +1520,407 @@ export function getG8ChemistryAcidBaseDeck(lessonId: string): QuizQuestionItem[]
   ];
 }
 
+export function getG7PhysicsDeck(lessonId: string): QuizQuestionItem[] {
+  return [
+    {
+      id: `${lessonId}-g7p-1`,
+      type: "synthesizer",
+      stage_name_km: "ដំណាក់កាលទី១ • សំយោគរូបមន្តម៉ាសមាឌ (ដង់ស៊ីតេ)",
+      stage_name_en: "Stage 1 • Density Formula Synthesizer",
+      prompt_km: "ចូរផ្គុំរូបមន្តគណនាម៉ាសមាឌ (ដង់ស៊ីតេ D) លើរនាំងសមីការ៖",
+      prompt_en: "Assemble the density formula D from mass m and volume V:",
+      spoken_theorem_km: "ដង់ស៊ីតេ ដេ ស្មើនឹង ម៉ាស អិម ចែកនឹង មាឌ វេ",
+      spoken_theorem_en: "Density D equals mass m divided by volume V",
+      variables_pool: [
+        { id: "d1", symbol: "D", name_km: "ដង់ស៊ីតេ D", name_en: "Density D", unit: "g/cm³" },
+        { id: "d2", symbol: "=", name_km: "ស្មើនឹង", name_en: "equals", unit: "Operator", category: "operator" },
+        { id: "d3", symbol: "m", name_km: "ម៉ាស m", name_en: "Mass m", unit: "g / kg" },
+        { id: "d4", symbol: "/", name_km: "ចែកនឹង", name_en: "over", unit: "Operator", category: "operator" },
+        { id: "d5", symbol: "V", name_km: "មាឌ V", name_en: "Volume V", unit: "cm³ / m³" },
+      ],
+      target_sequence_ids: ["d1", "d2", "d3", "d4", "d5"],
+      formula_badge: "D = m / V",
+      socratic_clue_km: "ដង់ស៊ីតេគឺជាម៉ាសក្នុងមួយខ្នាតមាឌ៖ D = m / V។",
+      socratic_clue_en: "Density is mass per unit volume: D = m / V.",
+      explanation_km: "រូបមន្តដង់ស៊ីតេ៖ D = m / V (ទឹកសុទ្ធមាន D = 1 g/cm³ = 1,000 kg/m³)។",
+      explanation_en: "Density D = m / V; pure water has D = 1 g/cm³.",
+    },
+    {
+      id: `${lessonId}-g7p-2`,
+      type: "lab_calculation",
+      stage_name_km: "ដំណាក់កាលទី២ • លក្ខខណ្ឌអណ្តែត-លិច និងដង់ស៊ីតេ",
+      stage_name_en: "Stage 2 • Density & Flotation Calculation",
+      prompt_km: "ដុំឈើមួយមានម៉ាស m = 160 g និងមាឌ V = 200 cm³។ គណនាដង់ស៊ីតេ D និងថាតើវាអណ្តែត ឬលិចក្នុងទឹក?",
+      prompt_en: "A wooden block has mass m = 160 g and volume V = 200 cm³. Find density D and flotation:",
+      given_values_km: [
+        { label: "ម៉ាស m", value: "160 g" },
+        { label: "មាឌ V", value: "200 cm³" },
+      ],
+      given_values_en: [
+        { label: "Mass m", value: "160 g" },
+        { label: "Volume V", value: "200 cm³" },
+      ],
+      options_km: [
+        "D = 0.8 g/cm³ (អណ្តែតលើទឹក ព្រោះ 0.8 < 1)",
+        "D = 1.25 g/cm³ (លិចក្នុងទឹក)",
+        "D = 0.8 g/cm³ (លិចក្នុងទឹក)",
+        "D = 8 g/cm³ (លិចក្នុងទឹក)",
+      ],
+      options_en: [
+        "D = 0.8 g/cm³ (Floats since 0.8 < 1)",
+        "D = 1.25 g/cm³ (Sinks)",
+        "D = 0.8 g/cm³ (Sinks)",
+        "D = 8 g/cm³ (Sinks)",
+      ],
+      correct_index: 0,
+      formula_badge: "D = 160 / 200 = 0.8 g/cm³",
+      socratic_clue_km: "D = 160 ÷ 200 = 0.8 g/cm³ < 1 g/cm³ (ទឹក) ដូច្នេះអណ្តែត!",
+      socratic_clue_en: "D = 160 / 200 = 0.8 < 1.0, so it floats.",
+      explanation_km: "D = 160 / 200 = 0.8 g/cm³ < 1 g/cm³ នាំឱ្យដុំឈើអណ្តែតលើទឹក។",
+      explanation_en: "D = 0.8 g/cm³ < 1 g/cm³ (water), so wood floats.",
+    },
+    {
+      id: `${lessonId}-g7p-3`,
+      type: "concept_choice",
+      stage_name_km: "ដំណាក់កាលទី៣ • សីតុណ្ហភាព និងការបញ្ជូនកម្ដៅ",
+      stage_name_en: "Stage 3 • Temperature Conversion & Heat Transfer",
+      prompt_km: "បម្លែងសីតុណ្ហភាព 27°C ទៅជាខ្នាតអន្តរជាតិ កែលវិន (K) ៖",
+      prompt_en: "Convert 27°C to Kelvin (K):",
+      options_km: ["300 K (27 + 273 = 300)", "246 K", "127 K", "273 K"],
+      options_en: ["300 K (27 + 273 = 300)", "246 K", "127 K", "273 K"],
+      correct_index: 0,
+      formula_badge: "T(K) = t(°C) + 273",
+      socratic_clue_km: "T(K) = t(°C) + 273 = 27 + 273 = 300 K។",
+      socratic_clue_en: "Add 273 to Celsius: 27 + 273 = 300 K.",
+      explanation_km: "T(K) = 27 + 273 = 300 K។",
+      explanation_en: "T(K) = 27 + 273 = 300 K.",
+    },
+    {
+      id: `${lessonId}-g7p-4`,
+      type: "lab_calculation",
+      stage_name_km: "ដំណាក់កាលទី៤ • ឃ្នាស់ សៀគ្វី និងសម្ពាធ",
+      stage_name_en: "Stage 4 • Mechanical Pressure Calculation",
+      prompt_km: "កម្លាំង F = 500 N សង្កត់កែងលើផ្ទៃ S = 0.05 m²។ គណនាសម្ពាធ P = F / S ៖",
+      prompt_en: "A force F = 500 N presses perpendicularly on area S = 0.05 m². Find pressure P:",
+      given_values_km: [
+        { label: "កម្លាំង F", value: "500 N" },
+        { label: "ផ្ទៃក្រឡា S", value: "0.05 m²" },
+      ],
+      given_values_en: [
+        { label: "Force F", value: "500 N" },
+        { label: "Area S", value: "0.05 m²" },
+      ],
+      options_km: ["10,000 Pa", "25 Pa", "1,000 Pa", "100 Pa"],
+      options_en: ["10,000 Pa", "25 Pa", "1,000 Pa", "100 Pa"],
+      correct_index: 0,
+      formula_badge: "P = 500 / 0.05 = 10,000 Pa",
+      socratic_clue_km: "P = F / S = 500 ÷ 0.05 = 10,000 Pa។",
+      socratic_clue_en: "P = 500 / 0.05 = 10,000 Pa.",
+      explanation_km: "P = 500 / 0.05 = 10,000 Pa (10 kPa)។",
+      explanation_en: "P = 10,000 Pa.",
+    },
+  ];
+}
+
+export function getG7ChemistryDeck(lessonId: string): QuizQuestionItem[] {
+  return [
+    {
+      id: `${lessonId}-g7c-1`,
+      type: "concept_choice",
+      stage_name_km: "ដំណាក់កាលទី១ • រូបធាតុ និងភាពរូបទាំង ៣",
+      stage_name_en: "Stage 1 • States of Matter & Materials",
+      prompt_km: "តើភាពរូបណាដែលមានមាឌកំណត់ ប៉ុន្តែរូបរាងប្រែប្រួលតាមវត្ថុផ្ទុក?",
+      prompt_en: "Which state of matter has a definite volume but takes the shape of its container?",
+      options_km: [
+        "អង្គធាតុរាវ (Liquid)",
+        "អង្គធាតុរឹង (Solid)",
+        "ឧស្ម័ន (Gas)",
+        "លោហៈធាតុ",
+      ],
+      options_en: ["Liquid", "Solid", "Gas", "Metal"],
+      correct_index: 0,
+      formula_badge: "Solid / Liquid / Gas",
+      socratic_clue_km: "ទឹក (រាវ) ហូរតាមទ្រង់ទ្រាយកែវ ឬដប ប៉ុន្តែមាឌនៅដដែល។",
+      socratic_clue_en: "Liquids keep a fixed volume while adapting to container shape.",
+      explanation_km: "អង្គធាតុរាវមានមាឌកំណត់ និងរូបរាងប្រែប្រួលតាមវត្ថុផ្ទុក។",
+      explanation_en: "Liquids have definite volume and variable shape.",
+    },
+    {
+      id: `${lessonId}-g7c-2`,
+      type: "concept_choice",
+      stage_name_km: "ដំណាក់កាលទី២ • វិធីញែកល្បាយ",
+      stage_name_en: "Stage 2 • Separating Mixtures",
+      prompt_km: "ដើម្បីញែកខ្សាច់ចេញពីទឹកភក់ (ល្បាយមិនស្មើសាច់) តើគេប្រើវិធីសាស្ត្រសាមញ្ញណាមួយ?",
+      prompt_en: "Which physical method separates insoluble sand from water?",
+      options_km: [
+        "វិធីច្រោះ (Filtration)",
+        "ការឆេះ (Combustion)",
+        "អេឡិចត្រូលីស",
+        "ប្រតិកម្មគីមី",
+      ],
+      options_en: ["Filtration", "Combustion", "Electrolysis", "Chemical reaction"],
+      correct_index: 0,
+      formula_badge: "Filtration: Solid + Liquid",
+      socratic_clue_km: "ក្រដាសច្រោះឃាត់គ្រាប់ខ្សាច់រឹងទុក និងអនុញ្ញាតឱ្យទឹកឆ្លងកាត់។",
+      socratic_clue_en: "Filter paper traps insoluble solid sand while liquid passes through.",
+      explanation_km: "ការច្រោះញែកអង្គធាតុរឹងមិនរលាយចេញពីរាវ ចំណែកការរំហួតញែកអំបិលរលាយពីទឹក។",
+      explanation_en: "Filtration separates insoluble solids; evaporation recovers dissolved solutes.",
+    },
+    {
+      id: `${lessonId}-g7c-3`,
+      type: "concept_choice",
+      stage_name_km: "ដំណាក់កាលទី៣ • បាតុភូតរូប និងបាតុភូតគីមី",
+      stage_name_en: "Stage 3 • Physical vs Chemical Changes",
+      prompt_km: "ក្នុងចំណោមបាតុភូតខាងក្រោម តើមួយណាជាបាតុភូតគីមី (បង្កើតសារធាតុថ្មី)?",
+      prompt_en: "Which process is a chemical change producing a new substance?",
+      options_km: [
+        "ដែកឡើងច្រែះនៅក្នុងខ្យល់សើម",
+        "ទឹកកករលាយទៅជាទឹក",
+        "ទឹកពុះហួតក្លាយជាចំហាយទឹក",
+        "ការរំលាយស្ករក្នុងទឹក",
+      ],
+      options_en: [
+        "Iron rusting in moist air",
+        "Ice melting into liquid water",
+        "Water boiling into steam",
+        "Dissolving sugar in water",
+      ],
+      correct_index: 0,
+      formula_badge: "Chemical Change = New Substance",
+      socratic_clue_km: "ច្រែះដែកជាសារធាតុថ្មីខុសពីដែកដើម ចំណែករលាយ-ហួតគ្រាន់តែប្តូរភាពរូប។",
+      socratic_clue_en: "Rust is a new iron oxide substance; melting and boiling are physical phase changes.",
+      explanation_km: "ការឡើងច្រែះរបស់ដែកជាបាតុភូតគីមី ព្រោះកើតសារធាតុថ្មី។",
+      explanation_en: "Rusting forms a new chemical substance.",
+    },
+    {
+      id: `${lessonId}-g7c-4`,
+      type: "concept_choice",
+      stage_name_km: "ដំណាក់កាលទី៤ • សមាសភាពខ្យល់",
+      stage_name_en: "Stage 4 • Atmospheric Air Composition",
+      prompt_km: "ខ្យល់ស្ងួតផ្សំឡើងដោយឧស្ម័នអាសូត (N₂) និងអុកស៊ីសែន (O₂) ប្រមាណប៉ុន្មានភាគរយរៀងគ្នា?",
+      prompt_en: "What are the approximate percentages of Nitrogen (N₂) and Oxygen (O₂) in dry air?",
+      options_km: [
+        "78% អាសូត និង 21% អុកស៊ីសែន",
+        "50% អាសូត និង 50% អុកស៊ីសែន",
+        "21% អាសូត និង 78% អុកស៊ីសែន",
+        "78% កាបូនិក និង 21% អុកស៊ីសែន",
+      ],
+      options_en: [
+        "78% Nitrogen and 21% Oxygen",
+        "50% Nitrogen and 50% Oxygen",
+        "21% Nitrogen and 78% Oxygen",
+        "78% Carbon dioxide and 21% Oxygen",
+      ],
+      correct_index: 0,
+      formula_badge: "Air: 78% N₂ + 21% O₂",
+      socratic_clue_km: "អាសូតមានច្រើនជាងគេ (78%) និងអុកស៊ីសែនមាន 21%។",
+      socratic_clue_en: "Nitrogen makes up ~78% and Oxygen makes up ~21% of dry air.",
+      explanation_km: "ខ្យល់មាន N₂ ≈ 78%, O₂ ≈ 21%, និងឧស្ម័នផ្សេងៗ ≈ 1%។",
+      explanation_en: "Dry air is ~78% N₂, ~21% O₂, and ~1% trace gases.",
+    },
+  ];
+}
+
+export function getG7BiologyDeck(lessonId: string): QuizQuestionItem[] {
+  return [
+    {
+      id: `${lessonId}-g7b-1`,
+      type: "concept_choice",
+      stage_name_km: "ដំណាក់កាលទី១ • កោសិការុក្ខជាតិ និងសត្វ",
+      stage_name_en: "Stage 1 • Plant vs Animal Cells",
+      prompt_km: "តើធាតុណាដែលមាននៅក្នុងកោសិការុក្ខជាតិ ប៉ុន្តែគ្មានក្នុងកោសិកាសត្វ?",
+      prompt_en: "Which structures are present in plant cells but absent in animal cells?",
+      options_km: [
+        "ភ្នាសរឹងកោសិកា (Cell Wall) និងក្លរ៉ូប្លាស (Chloroplast)",
+        "ណ្វៃយ៉ូ (Nucleus) និងភ្នាសកោសិកា",
+        "ស៊ីតូប្លាស (Cytoplasm)",
+        "មីតូកុងឌ្រី",
+      ],
+      options_en: [
+        "Cell Wall and Chloroplasts",
+        "Nucleus and Cell Membrane",
+        "Cytoplasm",
+        "Mitochondria",
+      ],
+      correct_index: 0,
+      formula_badge: "Plant Cell: Wall + Chloroplast",
+      socratic_clue_km: "ក្លរ៉ូប្លាសធ្វើរស្មីសំយោគ និងភ្នាសរឹងផ្តល់ទ្រង់ទ្រាយរឹងមាំដល់រុក្ខជាតិ។",
+      socratic_clue_en: "Plant cells have rigid cellulose cell walls and chloroplasts for photosynthesis.",
+      explanation_km: "កោសិការុក្ខជាតិមានភ្នាសរឹង ក្លរ៉ូប្លាស និងវ៉ាគុយអូលធំ ដែលកោសិកាសត្វគ្មាន។",
+      explanation_en: "Cell walls and chloroplasts are unique to plant cells compared to animal cells.",
+    },
+    {
+      id: `${lessonId}-g7b-2`,
+      type: "concept_choice",
+      stage_name_km: "ដំណាក់កាលទី២ • សរីរាង្គរុក្ខជាតិ និងដំណឹកនាំ",
+      stage_name_en: "Stage 2 • Plant Organs & Gas Exchange",
+      prompt_km: "នៅលើស្លឹករុក្ខជាតិ តើរន្ធតូចៗសម្រាប់ប្តូរឧស្ម័ន (CO₂/O₂) និងបញ្ចេញចំហាយទឹកមានឈ្មោះអ្វី?",
+      prompt_en: "What are the tiny pores on plant leaves responsible for gas exchange and transpiration?",
+      options_km: ["ស្តូម៉ាត (Stomata)", "ស៊ីឡែម (Xylem)", "រោមបឺតឫស", "កេសរញី"],
+      options_en: ["Stomata", "Xylem", "Root hairs", "Pistil"],
+      correct_index: 0,
+      formula_badge: "Stomata: CO₂ in / O₂ out",
+      socratic_clue_km: "រន្ធស្តូម៉ាតស្ថិតនៅលើផ្ទៃស្លឹក សម្រាប់ស្រូប CO₂ និងបញ្ចេញ O₂ ព្រមទាំងចំហាយទឹក។",
+      socratic_clue_en: "Stomata pores on leaf surfaces regulate gas exchange and water vapor release.",
+      explanation_km: "ស្តូម៉ាតប្តូរឧស្ម័ននៅស្លឹក រីឯស៊ីឡែមដឹកនាំទឹកពីឫសទៅស្លឹក។",
+      explanation_en: "Stomata manage leaf gas exchange; xylem transports water.",
+    },
+    {
+      id: `${lessonId}-g7b-3`,
+      type: "synthesizer",
+      stage_name_km: "ដំណាក់កាលទី៣ • សំយោគសមីការរស្មីសំយោគ",
+      stage_name_en: "Stage 3 • Photosynthesis Equation Synthesizer",
+      prompt_km: "ចូរផ្គុំធាតុចូល និងផលិតផលនៃរស្មីសំយោគរុក្ខជាតិបៃតង៖",
+      prompt_en: "Assemble the balanced photosynthesis equation:",
+      spoken_theorem_km: "ប្រាំមួយ កាបូនឌីអុកស៊ីត បូក ប្រាំមួយ ទឹក បង្កើតបាន គ្លុយកូស បូក ប្រាំមួយ អុកស៊ីសែន",
+      spoken_theorem_en: "Six carbon dioxide plus six water yields glucose plus six oxygen",
+      variables_pool: [
+        { id: "ph1", symbol: "6 CO₂", name_km: "កាបូនឌីអុកស៊ីត", name_en: "6 CO₂", unit: "Reactant" },
+        { id: "ph2", symbol: "+", name_km: "បូក", name_en: "plus", unit: "Operator", category: "operator" },
+        { id: "ph3", symbol: "6 H₂O", name_km: "ទឹក", name_en: "6 H₂O", unit: "Reactant" },
+        { id: "ph4", symbol: "→", name_km: "បង្កើតបាន", name_en: "yields", unit: "Light", category: "operator" },
+        { id: "ph5", symbol: "C₆H₁₂O₆ + 6 O₂", name_km: "គ្លុយកូស + អុកស៊ីសែន", name_en: "Glucose + 6 O₂", unit: "Products" },
+      ],
+      target_sequence_ids: ["ph1", "ph2", "ph3", "ph4", "ph5"],
+      formula_badge: "6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂",
+      socratic_clue_km: "រុក្ខជាតិស្រូប CO₂ និង H₂O ក្រោមពន្លឺថ្ងៃ ផលិតស្ករគ្លុយកូស និងឧស្ម័ន O₂។",
+      socratic_clue_en: "Plants combine CO₂ and water using sunlight to form glucose and oxygen.",
+      explanation_km: "6 CO₂ + 6 H₂O → C₆H₁₂O₆ + 6 O₂។",
+      explanation_en: "6 CO₂ + 6 H₂O -> C₆H₁₂O₆ + 6 O₂.",
+    },
+    {
+      id: `${lessonId}-g7b-4`,
+      type: "concept_choice",
+      stage_name_km: "ដំណាក់កាលទី៤ • ខ្សែច្រវាក់ចំណីអាហារ",
+      stage_name_en: "Stage 4 • Food Chain Roles",
+      prompt_km: "ក្នុងខ្សែច្រវាក់៖ ស្មៅ → កណ្តូប → កង្កែប → ពស់។ តើ 'ស្មៅ' ដើរតួជាអ្វី?",
+      prompt_en: "In the chain Grass → Grasshopper → Frog → Snake, what ecological role is Grass?",
+      options_km: [
+        "អ្នកផលិត (Producer)",
+        "អ្នកប្រើប្រាស់ទី ១ (Primary Consumer)",
+        "អ្នករំលាយ (Decomposer)",
+        "អ្នកប្រើប្រាស់កំពូល",
+      ],
+      options_en: ["Producer", "Primary Consumer", "Decomposer", "Apex Predator"],
+      correct_index: 0,
+      formula_badge: "Autotrophic Producer",
+      socratic_clue_km: "រុក្ខជាតិបៃតងផលិតអាហារដោយខ្លួនឯងតាមរស្មីសំយោគ។",
+      socratic_clue_en: "Green plants synthesize their own food via photosynthesis.",
+      explanation_km: "ស្មៅគឺជាអ្នកផលិត (Producer) នៃខ្សែច្រវាក់ចំណីអាហារ។",
+      explanation_en: "Grass is the primary autotrophic producer.",
+    },
+  ];
+}
+
+export function getG7EarthDeck(lessonId: string): QuizQuestionItem[] {
+  return [
+    {
+      id: `${lessonId}-g7e-1`,
+      type: "concept_choice",
+      stage_name_km: "ដំណាក់កាលទី១ • ប្រព័ន្ធព្រះអាទិត្យ និងចលនាផែនដី",
+      stage_name_en: "Stage 1 • Solar System & Earth Rotation",
+      prompt_km: "តើបាតុភូត 'ថ្ងៃ និងយប់' កើតឡើងដោយសារចលនាអ្វីរបស់ផែនដី?",
+      prompt_en: "What causes the daily cycle of day and night on Earth?",
+      options_km: [
+        "ផែនដីវិលជុំវិញអ័ក្សខ្លួនឯង ១ ជុំរៀងរាល់ ២៤ ម៉ោង",
+        "ផែនដីវិលជុំវិញព្រះអាទិត្យ ១ ជុំក្នុង ១ ឆ្នាំ",
+        "ព្រះច័ន្ទវិលជុំវិញផែនដី",
+        "ព្រះអាទិត្យរលត់នៅពេលយប់",
+      ],
+      options_en: [
+        "Earth rotating on its axis once every 24 hours",
+        "Earth orbiting the Sun once per year",
+        "The Moon orbiting Earth",
+        "The Sun dimming at night",
+      ],
+      correct_index: 0,
+      formula_badge: "Rotation = 24 hours (Day & Night)",
+      socratic_clue_km: "រង្វិលជុំវិញខ្លួនឯងបង្កើតថ្ងៃ-យប់; រង្វិលជុំវិញព្រះអាទិត្យដោយអ័ក្សទ្រេតបង្កើតរដូវកាល។",
+      socratic_clue_en: "24h axial rotation creates day/night; tilted 365.25-day orbit creates seasons.",
+      explanation_km: "ផែនដីវិលជុំវិញខ្លួនឯង ២៤ ម៉ោង បង្កើតឱ្យមានថ្ងៃ និងយប់។",
+      explanation_en: "Earth's 24-hour axial rotation causes day and night.",
+    },
+    {
+      id: `${lessonId}-g7e-2`,
+      type: "derivation_chain",
+      stage_name_km: "ដំណាក់កាលទី២ • ស្រទាប់ខាងក្នុងផែនដីពីក្រៅទៅក្នុង",
+      stage_name_en: "Stage 2 • Earth Interior Layers Order",
+      prompt_km: "ចូររៀបលំដាប់ស្រទាប់ផែនដីពីផ្ទៃខាងក្រៅទៅដល់ស្នូលកណ្តាល៖",
+      prompt_en: "Order Earth's structural layers from outermost surface to innermost center:",
+      steps_km: [
+        "សំបកផែនដី (Crust — ស្រទាប់រឹងស្តើងបំផុត)",
+        "អាវផែនដី (Mantle — ស្រទាប់ថ្មម៉ាក់ម៉ាក្តៅ)",
+        "ស្នូលក្រៅ (Outer Core — ដែក និងនីកែលរាវ)",
+        "ស្នូលក្នុង (Inner Core — ដែករឹងក្រោមសម្ពាធខ្ពស់)",
+      ],
+      steps_en: [
+        "Crust (thin solid outer shell)",
+        "Mantle (thick hot silicate layer)",
+        "Outer Core (liquid iron-nickel)",
+        "Inner Core (solid iron under extreme pressure)",
+      ],
+      correct_chain_order: [0, 1, 2, 3],
+      formula_badge: "Crust → Mantle → Outer Core → Inner Core",
+      socratic_clue_km: "សំបកក្រៅ -> អាវ -> ស្នូលក្រៅរាវ -> ស្នូលក្នុងរឹង។",
+      socratic_clue_en: "Crust -> Mantle -> Outer Core -> Inner Core.",
+      explanation_km: "ពីក្រៅទៅក្នុង៖ សំបក → អាវ → ស្នូលក្រៅ → ស្នូលក្នុង។",
+      explanation_en: "From outside in: Crust -> Mantle -> Outer Core -> Inner Core.",
+    },
+    {
+      id: `${lessonId}-g7e-3`,
+      type: "concept_choice",
+      stage_name_km: "ដំណាក់កាលទី៣ • វដ្តទឹក និងវដ្តថ្ម",
+      stage_name_en: "Stage 3 • Rock Types & Water Cycle",
+      prompt_km: "តើប្រភេទថ្មណាដែលកកើតពីការកកនៃម៉ាក់ម៉ា ឬកម្អែលភ្នំភ្លើង (ដូចជាថ្មក្រានីត)?",
+      prompt_en: "Which rock type forms directly from cooled magma or lava (such as granite)?",
+      options_km: [
+        "ថ្មម៉ាក់ម៉ា (Igneous Rocks)",
+        "ថ្មកម្ទេចកំណ (Sedimentary Rocks)",
+        "ថ្មប្រែក្លាយ (Metamorphic Rocks)",
+        "ថ្មកំបោរ",
+      ],
+      options_en: [
+        "Igneous Rocks",
+        "Sedimentary Rocks",
+        "Metamorphic Rocks",
+        "Limestone",
+      ],
+      correct_index: 0,
+      formula_badge: "Magma Cooling → Igneous Rock",
+      socratic_clue_km: "ថ្មម៉ាក់ម៉ាកើតពីការត្រជាក់នៃម៉ាក់ម៉ា; ថ្មកម្ទេចកំណកើតពីការកកកុញនៃកំទេចថ្ម។",
+      socratic_clue_en: "Igneous rocks crystallize from molten magma/lava.",
+      explanation_km: "ថ្មម៉ាក់ម៉ា (Igneous) កើតពីការត្រជាក់និងកកនៃម៉ាក់ម៉ា។",
+      explanation_en: "Igneous rocks form when magma or lava cools and solidifies.",
+    },
+    {
+      id: `${lessonId}-g7e-4`,
+      type: "concept_choice",
+      stage_name_km: "ដំណាក់កាលទី៤ • អាកាសធាតុ និងខ្យល់មូសុងកម្ពុជា",
+      stage_name_en: "Stage 4 • Monsoon Winds in Cambodia",
+      prompt_km: "ខ្យល់មូសុងណាដែលបក់នាំសំណើមពីសមុទ្របង្កើតជារដូវវស្សា (ឧសភា–តុលា) នៅកម្ពុជា?",
+      prompt_en: "Which monsoon brings moisture and Cambodia's rainy season (May–October)?",
+      options_km: [
+        "ខ្យល់មូសុងនិរតី (Southwest Monsoon)",
+        "ខ្យល់មូសុងឦសាន (Northeast Monsoon)",
+        "ខ្យល់បក់ពីប៉ូល",
+        "ព្យុះទឹកកក",
+      ],
+      options_en: [
+        "Southwest Monsoon",
+        "Northeast Monsoon",
+        "Polar Easterlies",
+        "Blizzard",
+      ],
+      correct_index: 0,
+      formula_badge: "Southwest = Rainy; Northeast = Dry",
+      socratic_clue_km: "និរតី (ឧសភា-តុលា) = រដូវវស្សា; ឦសាន (វិច្ឆិកា-មេសា) = រដូវប្រាំង។",
+      socratic_clue_en: "Southwest Monsoon (May–Oct) brings rain; Northeast Monsoon brings dry weather.",
+      explanation_km: "ខ្យល់មូសុងនិរតីបក់ពីសមុទ្រនាំភ្លៀងធ្លាក់ក្នុងរដូវវស្សានៅកម្ពុជា។",
+      explanation_en: "The Southwest Monsoon drives Cambodia's May–October wet season.",
+    },
+  ];
+}
+
 export function getGradeStratifiedScienceDeck(
   subjectSlug: string,
   lessonId: string,
@@ -1528,6 +1929,22 @@ export function getGradeStratifiedScienceDeck(
   const grade = lesson?.grade || 12;
   const id = lessonId.toLowerCase();
   const title = ((lesson?.title_km || "") + " " + (lesson?.title_en || "")).toLowerCase();
+
+  // GRADE 7 FOUNDATION SCIENCE BRANCHES (Strictly Grade 7 MoEYS Curriculum)
+  if (grade === 7 || id.includes("g7-")) {
+    if (subjectSlug === "physics" || id.includes("phys")) {
+      return getG7PhysicsDeck(lessonId);
+    }
+    if (subjectSlug === "chemistry" || id.includes("chem")) {
+      return getG7ChemistryDeck(lessonId);
+    }
+    if (subjectSlug === "biology" || id.includes("bio")) {
+      return getG7BiologyDeck(lessonId);
+    }
+    if (subjectSlug === "earth" || id.includes("earth")) {
+      return getG7EarthDeck(lessonId);
+    }
+  }
 
   // PHYSICS (រូបវិទ្យា)
   if (subjectSlug === "physics" || id.includes("phys")) {

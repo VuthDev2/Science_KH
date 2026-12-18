@@ -45,7 +45,6 @@ import {
   Download,
   BookmarkCheck,
   Copy,
-  Sparkles,
   Lightbulb,
   Award,
   CheckCircle2,
@@ -53,7 +52,11 @@ import {
   Eye,
   EyeOff,
   GraduationCap,
+  Printer,
+  PlayCircle,
 } from "lucide-react";
+import { MockExamSimulator } from "@/components/features/exams/mock-exam-simulator";
+import { ExamPrintView } from "@/components/features/exams/exam-print-view";
 import { toast } from "sonner";
 import {
   isExamSavedOffline,
@@ -844,6 +847,8 @@ function ExamsArchivePage() {
     }
     return null;
   });
+  const [simulatorExam, setSimulatorExam] = useState<HistoricalExamPaper | null>(null);
+  const [printExam, setPrintExam] = useState<HistoricalExamPaper | null>(null);
   const [modalTab, setModalTab] = useState<"paper" | "rubric" | "formulas" | "topics">("paper");
   const [expandedQuestionId, setExpandedQuestionId] = useState<number | null>(null);
 
@@ -1771,8 +1776,23 @@ function ExamsArchivePage() {
                             </div>
                           </div>
 
-                          {/* One Clear Primary Action: View Paper */}
-                          <div className="flex items-center gap-1 pl-1 shrink-0">
+                          {/* Actions: Quick Mock Exam & View Paper */}
+                          <div className="flex items-center gap-2 pl-1 shrink-0">
+                            {paper.questions && paper.questions.length > 0 && (
+                              <button
+                                type="button"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  sounds.playPop();
+                                  setSimulatorExam(paper);
+                                }}
+                                title={isKhmer ? "ធ្វើតេស្តសាកល្បង (Timed Mock Exam)" : "Timed Mock Exam"}
+                                className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-[#059669] dark:text-emerald-400 font-bold text-xs hover:bg-emerald-100 transition border border-emerald-200 dark:border-emerald-800 active:scale-95 cursor-pointer shadow-2xs"
+                              >
+                                <Clock className="h-3 w-3" />
+                                <span>{isKhmer ? "តេស្ត" : "Test"}</span>
+                              </button>
+                            )}
                             <span className="text-xs font-bold text-[#059669] dark:text-emerald-400 group-hover:translate-x-0.5 transition-transform flex items-center gap-0.5">
                               <span>{isKhmer ? "បើកវិញ្ញាសា" : "View Paper"}</span>
                               <ChevronRight className="h-3.5 w-3.5" />
@@ -2136,6 +2156,32 @@ function ExamsArchivePage() {
                     </div>
 
                     <div className="flex items-center gap-2 shrink-0">
+                      {activeExam.questions && activeExam.questions.length > 0 && (
+                        <>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              sounds.playVictory();
+                              setSimulatorExam(activeExam);
+                            }}
+                            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#059669] hover:bg-emerald-700 text-white font-bold text-xs shadow-xs border-b-[2px] border-emerald-800 active:border-b-0 active:translate-y-0.5 transition cursor-pointer"
+                          >
+                            <Clock className="w-3.5 h-3.5" />
+                            <span>{isKhmer ? "ធ្វើតេស្តសាកល្បង" : "Mock Exam"}</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              sounds.playPop();
+                              setPrintExam(activeExam);
+                            }}
+                            className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-[#E5EAF0] dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-50 font-bold text-xs shadow-2xs transition active:scale-95 cursor-pointer"
+                          >
+                            <Printer className="w-3.5 h-3.5 text-slate-500" />
+                            <span>{isKhmer ? "បោះពុម្ព A4" : "Print A4"}</span>
+                          </button>
+                        </>
+                      )}
                       <DialogClose asChild>
                         <button
                           type="button"
@@ -2270,7 +2316,7 @@ function ExamsArchivePage() {
                             : "text-[#64748B] hover:text-[#111827] dark:hover:text-white"
                         )}
                       >
-                        <Sparkles className="w-3.5 h-3.5 shrink-0" />
+                        <Lightbulb className="w-3.5 h-3.5 shrink-0" />
                         <span>{isKhmer ? "រូបមន្តគន្លឹះ" : "Formulas"}</span>
                       </button>
                     )}
@@ -2723,7 +2769,33 @@ function ExamsArchivePage() {
 
                 {/* Modal Footer Dock (Minimalist, Apple-style Clean Toolbar) */}
                 <div className="p-3 sm:p-4 border-t border-[#E5EAF0] dark:border-slate-800 bg-white dark:bg-slate-900 shrink-0 flex flex-col sm:flex-row items-center justify-between gap-2.5">
-                  <div className="flex items-center gap-2 w-full sm:w-auto">
+                  <div className="flex items-center gap-2 w-full sm:w-auto flex-wrap">
+                    {activeExam.questions && activeExam.questions.length > 0 && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          sounds.playVictory();
+                          setSimulatorExam(activeExam);
+                        }}
+                        className="h-10 px-4 rounded-xl bg-[#059669] hover:bg-emerald-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition active:scale-95 shadow-xs w-full sm:w-auto cursor-pointer border-b-[2px] border-emerald-800"
+                      >
+                        <Clock className="h-4 w-4" />
+                        <span>{isKhmer ? "ធ្វើតេស្តសាកល្បង (Timed)" : "Start Mock Exam"}</span>
+                      </button>
+                    )}
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        sounds.playPop();
+                        setPrintExam(activeExam);
+                      }}
+                      className="h-10 px-3.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-bold text-xs flex items-center justify-center gap-1.5 transition active:scale-95 border border-[#E5EAF0] dark:border-slate-700 w-full sm:w-auto cursor-pointer shadow-2xs"
+                    >
+                      <Printer className="h-3.5 w-3.5 text-slate-500" />
+                      <span>{isKhmer ? "បោះពុម្ព A4" : "Print A4"}</span>
+                    </button>
+
                     {activeExam.pdfUrl && activeExam.pdfUrl !== "https://moeys.gov.kh/bacii" ? (
                       <a
                         href={activeExam.pdfUrl}
@@ -2984,6 +3056,26 @@ function ExamsArchivePage() {
             </div>
           </DialogContent>
         </Dialog>
+
+        {/* ============================================================ */}
+        {/* 14. TIMED BAC II MOCK EXAM SIMULATOR                         */}
+        {/* ============================================================ */}
+        {simulatorExam && (
+          <MockExamSimulator
+            paper={simulatorExam}
+            onClose={() => setSimulatorExam(null)}
+          />
+        )}
+
+        {/* ============================================================ */}
+        {/* 15. A4 PRINT-READY EXAM PAPER VIEW                           */}
+        {/* ============================================================ */}
+        {printExam && (
+          <ExamPrintView
+            paper={printExam}
+            onClose={() => setPrintExam(null)}
+          />
+        )}
       </div>
     </AppShell>
   );

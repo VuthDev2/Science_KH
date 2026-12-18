@@ -1,0 +1,30 @@
+{
+  "id": "phys-sound-resonance",
+  "slug": "speed-of-sound-resonance-tube",
+  "subject": "physics",
+  "gradeRange": [11, 11],
+  "grades": [11],
+  "title": { "km": "ល្បឿនសំឡេងក្នុងខ្យល់ (បំពង់រ៉េសូណង់)", "en": "Speed of Sound (Resonance Tube)" },
+  "subtitle": { "km": "ស្តាប់សំឡេងរ៉េសូណង់ 512 Hz ផ្ទាល់ និងវាស់ L₁, L₂ ដើម្បីគណនា v = 2f(L₂ - L₁)", "en": "Listen for live 512 Hz resonance peaks at L₁ and L₂ to compute v = 2f(L₂ - L₁)" },
+  "objective": { "km": "កែតម្រូវកម្ពស់ទឹកក្នុងបំពង់រហូតឮសំឡេងរ៉េសូណង់ខ្លាំងបំផុតនៅ L₁ និង L₂ រួចគណនាល្បឿនសំឡេង។", "en": "Adjust the water level to find the first two resonance lengths L₁ and L₂ and calculate sound speed." },
+  "topics": ["sound waves", "resonance", "standing waves", "speed of sound"],
+  "tags": { "km": ["សំឡេង", "រ៉េសូណង់", "រលកជញ្ជ្រំ", "រូបវិទ្យា"], "en": ["sound", "resonance", "tube", "tuning fork", "waves"] },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 18,
+  "prerequisites": [{ "km": "រលកជញ្ជ្រំ និងប្រេកង់ f", "en": "Standing waves & v = fλ" }],
+  "apparatus": [
+    { "id": "fork", "name": { "km": "ឌីយ៉ាប៉ាសុង 512 Hz", "en": "512 Hz Tuning Fork" } },
+    { "id": "tube", "name": { "km": "បំពង់រ៉េសូណង់ និងធុងទឹក", "en": "Glass Resonance Tube & Reservoir" } }
+  ],
+  "parameters": [],
+  "measuredQuantities": [
+    { "id": "L1Cm", "label": { "km": "ប្រវែងរ៉េសូណង់ទី១ L₁", "en": "1st Resonance L₁" }, "symbol": "L₁", "unit": "cm", "studentMeasured": true },
+    { "id": "L2Cm", "label": { "km": "ប្រវែងរ៉េសូណង់ទី២ L₂", "en": "2nd Resonance L₂" }, "symbol": "L₂", "unit": "cm", "studentMeasured": true }
+  ],
+  "steps": [
+    { "id": "sr-1", "order": 1, "title": { "km": "គោះឌីយ៉ាប៉ាសុង និងស្វែងរក L₁, L₂", "en": "Strike Fork & Locate L₁, L₂" }, "instruction": { "km": "ចុចគោះឌីយ៉ាប៉ាសុង រួចអូសកម្រិតទឹករហូតសំឡេងឮខ្លាំងបំផុត និងកត់ត្រា L₁ និង L₂។", "en": "Strike the tuning fork and slide the air column length until the sound peaks loudly at L₁ and L₂." }, "observe": { "km": "ចម្ងាយ L₂ - L₁ ស្មើនឹង λ/2 ដោយមិនបាច់បារម្ភពីកំហុសចុងបំពង់។", "en": "L₂ - L₁ equals λ/2, canceling the tube end-correction error." } }
+  ],
+  "safetyRules": [],
+  "safetyNotes": [{ "km": "បើកសំឡេងឧបករណ៍ក្នុងកម្រិតមធ្យមមុនពេលគោះឌីយ៉ាប៉ាសុង។", "en": "Keep speaker volume moderate when listening for the 512 Hz resonance peak." }],
+  "isFlagshipReady": true
+}

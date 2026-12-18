@@ -1,0 +1,22 @@
+{
+  "id": "chem-gas-tests",
+  "slug": "o2-co2-gas-tests",
+  "subject": "chemistry",
+  "gradeRange": [8, 9],
+  "grades": [8, 9],
+  "title": { "km": "ការផលិត និងតេស្តឧស្ម័ន O₂ និង CO₂", "en": "Preparation & Tests for O₂ and CO₂" },
+  "subtitle": { "km": "តេស្តឈើគូសឆេះឡើងវិញ (O₂) និងទឹកកំបោរថ្លាឡើងល្អក់ (CO₂)", "en": "Gas collection, glowing splint relight & limewater precipitation" },
+  "objective": { "km": "ផលិត និងបែងចែកអត្តសញ្ញាណឧស្ម័ន O₂ និង CO₂ តាមវិធីតេស្តគីមី។", "en": "Prepare O₂ and CO₂ gases and identify them with splint and limewater tests." },
+  "topics": ["oxygen", "carbon dioxide", "gas", "limewater", "splint"],
+  "tags": { "km": ["ឧស្ម័ន", "អុកស៊ីសែន", "កាបូនឌីអុកស៊ីត", "តេស្ត"], "en": ["oxygen", "co2", "gas", "limewater", "test"] },
+  "difficulty": "beginner",
+  "estimatedMinutes": 15,
+  "prerequisites": [{ "km": "ប្រតិកម្មគីមី", "en": "Chemical reactions" }],
+  "apparatus": [{ "id": "flask", "name": { "km": "ដបផលិតឧស្ម័ន", "en": "Generator Flask" } }, { "id": "limewater", "name": { "km": "ទឹកកំបោរថ្លា Ca(OH)₂", "en": "Limewater" } }],
+  "parameters": [],
+  "measuredQuantities": [],
+  "steps": [{ "id": "gas-1", "order": 1, "title": { "km": "បង្កើតឧស្ម័ន និងធ្វើតេស្ត", "en": "Generate & Test Gas" }, "instruction": { "km": "ចុចដបដើម្បីផលិតឧស្ម័ន រួចតេស្តឈើគូស និងទឹកកំបោរ។", "en": "Tap the flask to generate gas, then run the splint and limewater tests." }, "observe": { "km": "O₂ ធ្វើឱ្យឈើគូសឆេះ; CO₂ ធ្វើឱ្យទឹកកំបោរល្អក់។", "en": "O₂ relights a glowing splint; CO₂ turns limewater milky." } }],
+  "safetyRules": [],
+  "safetyNotes": [{ "km": "បិទឆ្នុកដបឱ្យជិតជានិច្ចដើម្បីកុំឱ្យឧស្ម័នលេចធ្លាយ។", "en": "Keep the flask stopper sealed so gas is collected." }],
+  "isFlagshipReady": true
+}

@@ -1,0 +1,22 @@
+{
+  "id": "bio-flower-dissection",
+  "slug": "hibiscus-flower-dissection",
+  "subject": "biology",
+  "gradeRange": [9, 10],
+  "grades": [9, 10],
+  "title": { "km": "ការវះកាត់ផ្ការំយោល (Hibiscus)", "en": "Hibiscus Flower Dissection" },
+  "subtitle": { "km": "បកស្រទាប់ត្របក ស្រទាប់ផ្កា កេសរឈ្មោល និងវះអូវែពិនិត្យអូវុល", "en": "Layered petal peel, ovary longitudinal slice & anatomical inspection" },
+  "objective": { "km": "សម្គាល់សរីរាង្គបន្តពូជឈ្មោល និងញីនៃផ្ការំយោលតាមរយៈការវះកាត់តាមស្រទាប់។", "en": "Identify stamen and pistil structures by peeling layers and slicing the ovary cleanly." },
+  "topics": ["flower", "hibiscus", "dissection", "pistil", "stamen"],
+  "tags": { "km": ["ផ្ការំយោល", "វះកាត់", "សរីរាង្គបន្តពូជ", "សង្កេត"], "en": ["flower", "hibiscus", "dissection", "observe", "biology"] },
+  "difficulty": "beginner",
+  "estimatedMinutes": 12,
+  "prerequisites": [{ "km": "រុក្ខជាតិមានផ្កា", "en": "Flowering plants" }],
+  "apparatus": [{ "id": "forceps", "name": { "km": "ដង្កៀបវះកាត់", "en": "Forceps & Scalpel" } }],
+  "parameters": [],
+  "measuredQuantities": [],
+  "steps": [{ "id": "fl-1", "order": 1, "title": { "km": "បកស្រទាប់ផ្កាតាមលំដាប់", "en": "Peel Layers & Slice Ovary" }, "instruction": { "km": "ចុចលើត្របក ស្រទាប់ផ្កា កេសរឈ្មោល និងវះអូវែដើម្បីមើលអូវុល។", "en": "Tap petals, sepals, and stamens to peel, then slice the ovary to inspect ovules." }, "observe": { "km": "សង្កេតអូវុលពណ៌សនៅខាងក្នុងអូវែ។", "en": "Observe the white ovules inside the bisected ovary." } }],
+  "safetyRules": [],
+  "safetyNotes": [{ "km": "កាត់លើបន្ទះវះកាត់ដោយប្រុងប្រយ័ត្ន។", "en": "Always slice cleanly on the dissection mat." }],
+  "isFlagshipReady": true
+}

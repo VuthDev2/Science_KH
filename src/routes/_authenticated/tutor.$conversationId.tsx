@@ -1,6 +1,6 @@
 // ==============================================================================
-// ScienceKH — RAG AI STEM Tutor Conversation View (លោកគ្រូ វុឌ្ឍ - Kru Vuth)
-// Curriculum-Aware Socratic AI Assistant with KaTeX & Verified MoEYS Citations
+// ScienceKH — STEM Mentor Conversation View (លោកគ្រូ វុឌ្ឍ - Kru Vuth)
+// Curriculum-Aware Socratic Mentor with KaTeX & Verified MoEYS Citations
 // ==============================================================================
 
 import { createFileRoute, useNavigate, getRouteApi, Link } from "@tanstack/react-router";
@@ -10,7 +10,7 @@ import {
   ArrowLeft,
   Loader2,
   Send,
-  Sparkles,
+  GraduationCap,
   BookOpen,
   CheckCircle2,
   Copy,
@@ -372,7 +372,7 @@ function ChatPage() {
         {(!rawMessages || rawMessages.length === 0) && (
           <div className="py-6 text-center space-y-4">
             <div className="grid h-14 w-14 place-items-center rounded-2xl bg-emerald-50 dark:bg-emerald-950/70 border border-emerald-200/80 dark:border-emerald-800 text-emerald-600 dark:text-emerald-400 mx-auto">
-              <Sparkles className="h-7 w-7" />
+              <GraduationCap className="h-7 w-7" />
             </div>
             <div>
               <h2 className="text-lg font-black text-slate-900 dark:text-white">
@@ -444,7 +444,7 @@ function ChatPage() {
                   {/* Tutor Avatar Header */}
                   {!isUser && (
                     <div className="flex items-center gap-1.5 mb-2 pb-1.5 border-b border-slate-100 dark:border-slate-800 text-[11px] font-bold text-emerald-700 dark:text-emerald-400">
-                      <Sparkles className="h-3.5 w-3.5" />
+                      <GraduationCap className="h-3.5 w-3.5" />
                       <span>{isKhmer ? "លោកគ្រូ វុឌ្ឍ (Kru Vuth)" : "Kru Vuth (MoEYS STEM Mentor)"}</span>
                     </div>
                   )}

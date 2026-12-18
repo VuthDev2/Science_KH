@@ -1,0 +1,26 @@
+{
+  "id": "phys-density",
+  "slug": "density-solids",
+  "subject": "physics",
+  "gradeRange": [7, 8],
+  "grades": [7, 8],
+  "title": { "km": "ដង់ស៊ីតេនៃអង្គធាតុរឹង (រូបរាងទៀងទាត់ និងមិនទៀងទាត់)", "en": "Density of Regular & Irregular Solids" },
+  "subtitle": { "km": "ថ្លឹងម៉ាសលើជញ្ជីង និងវាស់មាឌដោយវិធីញែកទឹកក្នុងស៊ីឡាំងក្រិត", "en": "Digital balance & water displacement meniscus reading" },
+  "objective": { "km": "គណនាដង់ស៊ីតេ ρ = m / (V₂ - V₁) ដើម្បីកំណត់អត្តសញ្ញាណវត្ថុធាតុ។", "en": "Measure mass and displaced volume to compute density ρ = m / V." },
+  "topics": ["density", "mass", "volume", "displacement", "meniscus"],
+  "tags": { "km": ["ដង់ស៊ីតេ", "ម៉ាស", "មាឌ", "វាស់"], "en": ["density", "mass", "volume", "measure", "displacement"] },
+  "difficulty": "beginner",
+  "estimatedMinutes": 12,
+  "prerequisites": [{ "km": "ម៉ាស និងមាឌ", "en": "Mass & volume" }],
+  "apparatus": [
+    { "id": "balance", "name": { "km": "ជញ្ជីងឌីជីថល", "en": "Digital Balance" } },
+    { "id": "cylinder", "name": { "km": "ស៊ីឡាំងក្រិត 100 mL", "en": "100 mL Cylinder" } }
+  ],
+  "parameters": [],
+  "measuredQuantities": [{ "id": "density", "label": { "km": "ដង់ស៊ីតេ ρ", "en": "Density ρ" }, "symbol": "ρ", "unit": "g/cm³", "studentMeasured": true }],
+  "steps": [{ "id": "den-1", "order": 1, "title": { "km": "ថ្លឹងម៉ាស រួចទម្លាក់ថ្នមៗក្នុងទឹក", "en": "Weigh & Submerge Gently" }, "instruction": { "km": "ចុចជញ្ជីងដើម្បីថ្លឹង m រួចចុចស៊ីឡាំងដើម្បីអាន V₂។", "en": "Tap the balance to weigh m, then tap the cylinder to measure V₂." }, "observe": { "km": "អានកម្រិតទឹកត្រង់បាតម៉េនីស។", "en": "Read the bottom of the curved meniscus." } }],
+  "safetyRules": [],
+  "safetyNotes": [{ "km": "ទម្លាក់ថ្មថ្នមៗតាមខ្សែ ដើម្បីកុំឱ្យបែកស៊ីឡាំងកែវ។", "en": "Lower heavy solids gently by thread to avoid cracking the glass cylinder." }],
+  "isFlagshipReady": true,
+  "tryNextIds": ["chem-separation", "earth-soil-permeability"]
+}

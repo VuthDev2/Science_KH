@@ -5,11 +5,162 @@
 // ==============================================================================
 
 import type { CuratedLesson, PracticeExercise } from "./types";
+import { getG7MathInlinePractice } from "./grade7-math-practice";
+import { getG7PhysicsInlinePractice } from "./grade7-physics-practice";
+import { getG7ChemistryInlinePractice } from "./grade7-chemistry-practice";
+import { getG7BiologyInlinePractice } from "./grade7-biology-practice";
+import { getG7EarthInlinePractice } from "./grade7-earth-practice";
+import { getG7KhmerInlinePractice } from "./grade7-khmer-practice";
+import { getG7EnglishInlinePractice } from "./grade7-english-practice";
+import { getG7HistoryInlinePractice } from "./grade7-history-practice";
+import { getG7GeographyInlinePractice } from "./grade7-geography-practice";
+import { getG7ICTInlinePractice } from "./grade7-ict-practice";
+import { getG7MoralityInlinePractice } from "./grade7-morality-practice";
+import { getG8MathInlinePractice } from "./grade8-math-practice";
+import { getG8PhysicsInlinePractice } from "./grade8-physics-practice";
+import { getG8ChemistryInlinePractice } from "./grade8-chemistry-practice";
+import { getG8BiologyInlinePractice } from "./grade8-biology-practice";
+import { getG8EarthInlinePractice } from "./grade8-earth-practice";
+import { getG8HistoryInlinePractice } from "./grade8-history-practice";
+import { getG8GeographyInlinePractice } from "./grade8-geography-practice";
+import { getG8KhmerInlinePractice } from "./grade8-khmer-practice";
+import { getG8EnglishInlinePractice } from "./grade8-english-practice";
+import { getG8ICTInlinePractice } from "./grade8-ict-practice";
+import { getG10ICTInlinePractice } from "./grade10-ict-practice";
+import { getG12ICTInlinePractice } from "./grade12-ict-practice";
+import { getG9MathInlinePractice } from "./grade9-math-practice";
+import { getG9PhysicsInlinePractice } from "./grade9-physics-practice";
+import { getG10PhysicsInlinePractice } from "./grade10-physics-practice";
+import { getG11PhysicsInlinePractice } from "./grade11-physics-practice";
+import { getG12PhysicsInlinePractice } from "./grade12-physics-practice";
+import { getG9ChemistryInlinePractice } from "./grade9-chemistry-practice";
+import { getG10ChemistryInlinePractice } from "./grade10-chemistry-practice";
+import { getG11ChemistryInlinePractice } from "./grade11-chemistry-practice";
+import { getG12ChemistryInlinePractice } from "./grade12-chemistry-practice";
+import { getG9BiologyInlinePractice } from "./grade9-biology-practice";
+import { getG10BiologyInlinePractice } from "./grade10-biology-practice";
+import { getG11BiologyInlinePractice } from "./grade11-biology-practice";
+import { getG12BiologyInlinePractice } from "./grade12-biology-practice";
+import { getG9EarthInlinePractice } from "./grade9-earth-practice";
+import { getG10EarthInlinePractice } from "./grade10-earth-practice";
+import { getG11EarthInlinePractice } from "./grade11-earth-practice";
+import { getG12EarthInlinePractice } from "./grade12-earth-practice";
+import { getG9HistoryInlinePractice } from "./grade9-history-practice";
+import { getG10HistoryInlinePractice } from "./grade10-history-practice";
+import { getG11HistoryInlinePractice } from "./grade11-history-practice";
+import { getG12HistoryInlinePractice } from "./grade12-history-practice";
+import { getG9GeographyInlinePractice } from "./grade9-geography-practice";
+import { getG10GeographyInlinePractice } from "./grade10-geography-practice";
+import { getG11GeographyInlinePractice } from "./grade11-geography-practice";
+import { getG12GeographyInlinePractice } from "./grade12-geography-practice";
+import { getG9EnglishInlinePractice } from "./grade9-english-practice";
+import { getG10EnglishInlinePractice } from "./grade10-english-practice";
+import { getG11EnglishInlinePractice } from "./grade11-english-practice";
+import { getG12EnglishInlinePractice } from "./grade12-english-practice";
+import { getG9MoralityInlinePractice } from "./grade9-morality-practice";
+import { getG12MoralityInlinePractice } from "./grade12-morality-practice";
+import { getG9KhmerInlinePractice } from "./grade9-khmer-practice";
+import { getG10MathInlinePractice } from "./grade10-math-practice";
+import { getG11MathInlinePractice } from "./grade11-math-practice";
+import { getG12MathInlinePractice } from "./grade12-math-practice";
+import { getG10KhmerInlinePractice } from "./grade10-khmer-practice";
+import { getG11KhmerInlinePractice } from "./grade11-khmer-practice";
+import { getG12KhmerInlinePractice } from "./grade12-khmer-practice";
 
 /**
  * Curated practice exercises for high-frequency MoEYS examination lessons
  */
 export const CURATED_PRACTICE_BANK: Record<string, PracticeExercise[]> = {
+  // G7 Math 01: Whole Numbers, Square & Cube Roots
+  "les-g7-math-01": [
+    {
+      id: "ex-g7-m01-1",
+      titleKm: "លំហាត់ទី ១ ៖ ឫសការេ និងឫសគូប",
+      titleEn: "Exercise 1: Square & Cube Roots",
+      questionKm: "គណនាតម្លៃកន្សោម៖ √64 + ∛27 - √9",
+      questionEn: "Evaluate the expression: √64 + ∛27 - √9",
+      formulaOrContext: "\\sqrt{a^2} = a, \\quad \\sqrt[3]{b^3} = b",
+      options: [
+        { labelKm: "8 (8 + 3 - 3 = 8)", labelEn: "8 (8 + 3 - 3 = 8)", isCorrect: true },
+        { labelKm: "14", labelEn: "14", isCorrect: false },
+        { labelKm: "11", labelEn: "11", isCorrect: false },
+        { labelKm: "5", labelEn: "5", isCorrect: false },
+      ],
+      stepByStepSolutionKm: `**ជំហានទី ១ (រកឫសនីមួយៗ)៖**
+$\\sqrt{64} = 8$ ($8^2 = 64$), $\\sqrt[3]{27} = 3$ ($3^3 = 27$), $\\sqrt{9} = 3$។
+**ជំហានទី ២ (គណនា)៖**
+$$8 + 3 - 3 = 8$$`,
+      stepByStepSolutionEn: "√64 = 8, ∛27 = 3, √9 = 3 -> 8 + 3 - 3 = 8.",
+      tipKm: "ចងចាំការេប្រាកដ 1..12 និងគូបប្រាកដ 1³=1, 2³=8, 3³=27, 4³=64, 5³=125!",
+    },
+  ],
+
+  // G7 Math 02: Divisors & Multiples (GCD & LCM)
+  "les-g7-math-02": [
+    {
+      id: "ex-g7-m02-1",
+      titleKm: "លំហាត់ទី ១ ៖ រក ប.ម.ធ និង ព.គ.ទ",
+      titleEn: "Exercise 1: GCD & LCM via Prime Factorization",
+      questionKm: "គេមាន 18 = 2 × 3² និង 24 = 2³ × 3។ រក ប.ម.ធ(18, 24) និង ព.គ.ទ(18, 24)៖",
+      questionEn: "Given 18 = 2 × 3² and 24 = 2³ × 3, find GCD(18, 24) and LCM(18, 24):",
+      formulaOrContext: "\\text{GCD} = 2^1 \\cdot 3^1, \\quad \\text{LCM} = 2^3 \\cdot 3^2",
+      options: [
+        { labelKm: "ប.ម.ធ = 6 និង ព.គ.ទ = 72", labelEn: "GCD = 6 and LCM = 72", isCorrect: true },
+        { labelKm: "ប.ម.ធ = 12 និង ព.គ.ទ = 36", labelEn: "GCD = 12 and LCM = 36", isCorrect: false },
+        { labelKm: "ប.ម.ធ = 72 និង ព.គ.ទ = 6", labelEn: "GCD = 72 and LCM = 6", isCorrect: false },
+        { labelKm: "ប.ម.ធ = 3 និង ព.គ.ទ = 48", labelEn: "GCD = 3 and LCM = 48", isCorrect: false },
+      ],
+      stepByStepSolutionKm: `**ប.ម.ធ៖** យកកត្តារួមស្វ័យគុណតូចជាងគេ $= 2^1 \\times 3^1 = 6$។
+**ព.គ.ទ៖** យកកត្តាទាំងអស់ស្វ័យគុណធំជាងគេ $= 2^3 \\times 3^2 = 8 \\times 9 = 72$។`,
+      stepByStepSolutionEn: "GCD = 2 × 3 = 6; LCM = 2³ × 3² = 8 × 9 = 72.",
+      tipKm: "ប.ម.ធ យកកត្តារួមស្វ័យគុណតូច; ព.គ.ទ យកកត្តាទាំងអស់ស្វ័យគុណធំ!",
+    },
+  ],
+
+  // G7 Math 07: Measurements
+  "les-g7-math-07": [
+    {
+      id: "ex-g7-m07-1",
+      titleKm: "លំហាត់ទី ១ ៖ បម្លែងខ្នាតរង្វាស់រង្វាល់",
+      titleEn: "Exercise 1: Metric Unit Conversions",
+      questionKm: "បម្លែងខ្នាត៖ 2.5 m² = _____ cm² និង 1.8 L = _____ mL",
+      questionEn: "Convert: 2.5 m² = _____ cm² and 1.8 L = _____ mL",
+      formulaOrContext: "1\\text{ m}^2 = 10{,}000\\text{ cm}^2, \\quad 1\\text{ L} = 1{,}000\\text{ mL}",
+      options: [
+        { labelKm: "25,000 cm² និង 1,800 mL", labelEn: "25,000 cm² and 1,800 mL", isCorrect: true },
+        { labelKm: "250 cm² និង 180 mL", labelEn: "250 cm² and 180 mL", isCorrect: false },
+        { labelKm: "2,500 cm² និង 1,800 mL", labelEn: "2,500 cm² and 1,800 mL", isCorrect: false },
+        { labelKm: "25,000 cm² និង 18,000 mL", labelEn: "25,000 cm² and 18,000 mL", isCorrect: false },
+      ],
+      stepByStepSolutionKm: `**១. ផ្ទៃក្រឡា៖** $2.5\\text{ m}^2 \\times 10{,}000 = 25{,}000\\text{ cm}^2$។
+**២. ចំណុះ៖** $1.8\\text{ L} \\times 1{,}000 = 1{,}800\\text{ mL}$។`,
+      stepByStepSolutionEn: "2.5 m² × 10,000 = 25,000 cm²; 1.8 L × 1,000 = 1,800 mL.",
+      tipKm: "ខ្នាតផ្ទៃក្រឡា ១ ជំហានគុណ 100 (ពី m² ទៅ cm² មាន 2 ជំហាន = 10,000)!",
+    },
+  ],
+
+  // G7 Physics 03: Density
+  "les-g7-phys-03": [
+    {
+      id: "ex-g7-p03-1",
+      titleKm: "លំហាត់ទី ១ ៖ គណនាម៉ាសមាឌ (ដង់ស៊ីតេ)",
+      titleEn: "Exercise 1: Density D = m / V",
+      questionKm: "ដុំលោហៈមួយមានម៉ាស m = 270 g និងមាឌ V = 100 cm³។ គណនាដង់ស៊ីតេ D និងប្រាប់ថាតើវាអណ្តែតឬលិចក្នុងទឹក៖",
+      questionEn: "A metal block has mass m = 270 g and volume V = 100 cm³. Find density D and flotation behavior:",
+      formulaOrContext: "D = \\frac{m}{V}",
+      options: [
+        { labelKm: "D = 2.7 g/cm³ (លិចក្នុងទឹក)", labelEn: "D = 2.7 g/cm³ (Sinks)", isCorrect: true },
+        { labelKm: "D = 2.7 g/cm³ (អណ្តែតលើទឹក)", labelEn: "D = 2.7 g/cm³ (Floats)", isCorrect: false },
+        { labelKm: "D = 0.37 g/cm³ (អណ្តែត)", labelEn: "D = 0.37 g/cm³ (Floats)", isCorrect: false },
+        { labelKm: "D = 27 g/cm³ (លិច)", labelEn: "D = 27 g/cm³ (Sinks)", isCorrect: false },
+      ],
+      stepByStepSolutionKm: `$$D = \\frac{m}{V} = \\frac{270\\text{ g}}{100\\text{ cm}^3} = 2.7\\text{ g/cm}^3$$
+ដោយសារ $2.7 > 1\\text{ g/cm}^3$ (ដង់ស៊ីតេទឹក) ដុំលោហៈនេះ **លិចក្នុងទឹក** (អាលុយមីញ៉ូម)។`,
+      stepByStepSolutionEn: "D = 270 / 100 = 2.7 g/cm³ > 1 g/cm³ (water), so it sinks.",
+      tipKm: "ដង់ស៊ីតេទឹក = 1 g/cm³ = 1,000 kg/m³!",
+    },
+  ],
+
   // G8 Math 01: Rational & Irrational Numbers
   "les-g8-math-01": [
     {
@@ -782,6 +933,258 @@ $$h = \\sqrt{36} = 6\\text{ cm}$$
  * topic-aligned calculation problems for ANY lesson across Grades 7 to 12.
  */
 export function getLessonPracticeExercises(lesson: CuratedLesson): PracticeExercise[] {
+  // 0. Check bespoke Grade 7 Mathematics & Physics inline drills first
+  const g7MathPractice = getG7MathInlinePractice(lesson.id);
+  if (g7MathPractice && g7MathPractice.length > 0) {
+    return g7MathPractice;
+  }
+  const g7PhysPractice = getG7PhysicsInlinePractice(lesson.id);
+  if (g7PhysPractice && g7PhysPractice.length > 0) {
+    return g7PhysPractice;
+  }
+  const g7ChemPractice = getG7ChemistryInlinePractice(lesson.id);
+  if (g7ChemPractice && g7ChemPractice.length > 0) {
+    return g7ChemPractice;
+  }
+  const g7BioPractice = getG7BiologyInlinePractice(lesson.id);
+  if (g7BioPractice && g7BioPractice.length > 0) {
+    return g7BioPractice;
+  }
+  const g7EarthPractice = getG7EarthInlinePractice(lesson.id);
+  if (g7EarthPractice && g7EarthPractice.length > 0) {
+    return g7EarthPractice;
+  }
+  const g7KhmerPractice = getG7KhmerInlinePractice(lesson.id);
+  if (g7KhmerPractice && g7KhmerPractice.length > 0) {
+    return g7KhmerPractice;
+  }
+  const g7EngPractice = getG7EnglishInlinePractice(lesson.id);
+  if (g7EngPractice && g7EngPractice.length > 0) {
+    return g7EngPractice;
+  }
+  const g7HistPractice = getG7HistoryInlinePractice(lesson.id);
+  if (g7HistPractice && g7HistPractice.length > 0) {
+    return g7HistPractice;
+  }
+  const g7GeoPractice = getG7GeographyInlinePractice(lesson.id);
+  if (g7GeoPractice && g7GeoPractice.length > 0) {
+    return g7GeoPractice;
+  }
+  const g7ICTPractice = getG7ICTInlinePractice(lesson.id);
+  if (g7ICTPractice && g7ICTPractice.length > 0) {
+    return g7ICTPractice;
+  }
+  const g7MoralPractice = getG7MoralityInlinePractice(lesson.id);
+  if (g7MoralPractice && g7MoralPractice.length > 0) {
+    return g7MoralPractice;
+  }
+  const g8MathPractice = getG8MathInlinePractice(lesson.id);
+  if (g8MathPractice && g8MathPractice.length > 0) {
+    return g8MathPractice;
+  }
+  const g8PhysPractice = getG8PhysicsInlinePractice(lesson.id);
+  if (g8PhysPractice && g8PhysPractice.length > 0) {
+    return g8PhysPractice;
+  }
+  const g8ChemPractice = getG8ChemistryInlinePractice(lesson.id);
+  if (g8ChemPractice && g8ChemPractice.length > 0) {
+    return g8ChemPractice;
+  }
+  const g8BioPractice = getG8BiologyInlinePractice(lesson.id);
+  if (g8BioPractice && g8BioPractice.length > 0) {
+    return g8BioPractice;
+  }
+  const g8EarthPractice = getG8EarthInlinePractice(lesson.id);
+  if (g8EarthPractice && g8EarthPractice.length > 0) {
+    return g8EarthPractice;
+  }
+  const g8HistPractice = getG8HistoryInlinePractice(lesson.id);
+  if (g8HistPractice && g8HistPractice.length > 0) {
+    return g8HistPractice;
+  }
+  const g8GeoPractice = getG8GeographyInlinePractice(lesson.id);
+  if (g8GeoPractice && g8GeoPractice.length > 0) {
+    return g8GeoPractice;
+  }
+  const g8KhmerPractice = getG8KhmerInlinePractice(lesson.id);
+  if (g8KhmerPractice && g8KhmerPractice.length > 0) {
+    return g8KhmerPractice;
+  }
+  const g8EngPractice = getG8EnglishInlinePractice(lesson.id);
+  if (g8EngPractice && g8EngPractice.length > 0) {
+    return g8EngPractice;
+  }
+  const g8ICTPractice = getG8ICTInlinePractice(lesson.id);
+  if (g8ICTPractice && g8ICTPractice.length > 0) {
+    return g8ICTPractice;
+  }
+  const g9MathPractice = getG9MathInlinePractice(lesson.id);
+  if (g9MathPractice && g9MathPractice.length > 0) {
+    return g9MathPractice;
+  }
+  const g9PhysicsPractice = getG9PhysicsInlinePractice(lesson.id);
+  if (g9PhysicsPractice && g9PhysicsPractice.length > 0) {
+    return g9PhysicsPractice;
+  }
+  const g10PhysicsPractice = getG10PhysicsInlinePractice(lesson.id);
+  if (g10PhysicsPractice && g10PhysicsPractice.length > 0) {
+    return g10PhysicsPractice;
+  }
+  const g11PhysicsPractice = getG11PhysicsInlinePractice(lesson.id);
+  if (g11PhysicsPractice && g11PhysicsPractice.length > 0) {
+    return g11PhysicsPractice;
+  }
+  const g12PhysicsPractice = getG12PhysicsInlinePractice(lesson.id);
+  if (g12PhysicsPractice && g12PhysicsPractice.length > 0) {
+    return g12PhysicsPractice;
+  }
+  const g9ChemistryPractice = getG9ChemistryInlinePractice(lesson.id);
+  if (g9ChemistryPractice && g9ChemistryPractice.length > 0) {
+    return g9ChemistryPractice;
+  }
+  const g10ChemistryPractice = getG10ChemistryInlinePractice(lesson.id);
+  if (g10ChemistryPractice && g10ChemistryPractice.length > 0) {
+    return g10ChemistryPractice;
+  }
+  const g11ChemistryPractice = getG11ChemistryInlinePractice(lesson.id);
+  if (g11ChemistryPractice && g11ChemistryPractice.length > 0) {
+    return g11ChemistryPractice;
+  }
+  const g12ChemistryPractice = getG12ChemistryInlinePractice(lesson.id);
+  if (g12ChemistryPractice && g12ChemistryPractice.length > 0) {
+    return g12ChemistryPractice;
+  }
+  const g9BiologyPractice = getG9BiologyInlinePractice(lesson.id);
+  if (g9BiologyPractice && g9BiologyPractice.length > 0) {
+    return g9BiologyPractice;
+  }
+
+  const g10BiologyPractice = getG10BiologyInlinePractice(lesson.id);
+  if (g10BiologyPractice && g10BiologyPractice.length > 0) {
+    return g10BiologyPractice;
+  }
+  const g11BiologyPractice = getG11BiologyInlinePractice(lesson.id);
+  if (g11BiologyPractice && g11BiologyPractice.length > 0) {
+    return g11BiologyPractice;
+  }
+  const g12BiologyPractice = getG12BiologyInlinePractice(lesson.id);
+  if (g12BiologyPractice && g12BiologyPractice.length > 0) {
+    return g12BiologyPractice;
+  }
+  const g9EarthPractice = getG9EarthInlinePractice(lesson.id);
+  if (g9EarthPractice && g9EarthPractice.length > 0) {
+    return g9EarthPractice;
+  }
+
+  const g10EarthPractice = getG10EarthInlinePractice(lesson.id);
+  if (g10EarthPractice && g10EarthPractice.length > 0) {
+    return g10EarthPractice;
+  }
+  const g11EarthPractice = getG11EarthInlinePractice(lesson.id);
+  if (g11EarthPractice && g11EarthPractice.length > 0) {
+    return g11EarthPractice;
+  }
+  const g12EarthPractice = getG12EarthInlinePractice(lesson.id);
+  if (g12EarthPractice && g12EarthPractice.length > 0) {
+    return g12EarthPractice;
+  }
+  const g9HistoryPractice = getG9HistoryInlinePractice(lesson.id);
+  if (g9HistoryPractice && g9HistoryPractice.length > 0) {
+    return g9HistoryPractice;
+  }
+
+  const g10HistoryPractice = getG10HistoryInlinePractice(lesson.id);
+  if (g10HistoryPractice && g10HistoryPractice.length > 0) {
+    return g10HistoryPractice;
+  }
+  const g11HistoryPractice = getG11HistoryInlinePractice(lesson.id);
+  if (g11HistoryPractice && g11HistoryPractice.length > 0) {
+    return g11HistoryPractice;
+  }
+  const g12HistoryPractice = getG12HistoryInlinePractice(lesson.id);
+  if (g12HistoryPractice && g12HistoryPractice.length > 0) {
+    return g12HistoryPractice;
+  }
+  const g9GeographyPractice = getG9GeographyInlinePractice(lesson.id);
+  if (g9GeographyPractice && g9GeographyPractice.length > 0) {
+    return g9GeographyPractice;
+  }
+
+  const g10GeographyPractice = getG10GeographyInlinePractice(lesson.id);
+  if (g10GeographyPractice && g10GeographyPractice.length > 0) {
+    return g10GeographyPractice;
+  }
+  const g11GeographyPractice = getG11GeographyInlinePractice(lesson.id);
+  if (g11GeographyPractice && g11GeographyPractice.length > 0) {
+    return g11GeographyPractice;
+  }
+  const g12GeographyPractice = getG12GeographyInlinePractice(lesson.id);
+  if (g12GeographyPractice && g12GeographyPractice.length > 0) {
+    return g12GeographyPractice;
+  }
+  const g9EnglishPractice = getG9EnglishInlinePractice(lesson.id);
+  if (g9EnglishPractice && g9EnglishPractice.length > 0) {
+    return g9EnglishPractice;
+  }
+
+  const g10EnglishPractice = getG10EnglishInlinePractice(lesson.id);
+  if (g10EnglishPractice && g10EnglishPractice.length > 0) {
+    return g10EnglishPractice;
+  }
+  const g11EnglishPractice = getG11EnglishInlinePractice(lesson.id);
+  if (g11EnglishPractice && g11EnglishPractice.length > 0) {
+    return g11EnglishPractice;
+  }
+  const g12EngPractice = getG12EnglishInlinePractice(lesson.id);
+  if (g12EngPractice && g12EngPractice.length > 0) {
+    return g12EngPractice;
+  }
+
+  const g10ICTPractice = getG10ICTInlinePractice(lesson.id);
+  if (g10ICTPractice && g10ICTPractice.length > 0) {
+    return g10ICTPractice;
+  }
+  const g12ICTPractice = getG12ICTInlinePractice(lesson.id);
+  if (g12ICTPractice && g12ICTPractice.length > 0) {
+    return g12ICTPractice;
+  }
+  const g9MoralityPractice = getG9MoralityInlinePractice(lesson.id);
+  if (g9MoralityPractice && g9MoralityPractice.length > 0) {
+    return g9MoralityPractice;
+  }
+  const g12MoralPractice = getG12MoralityInlinePractice(lesson.id);
+  if (g12MoralPractice && g12MoralPractice.length > 0) {
+    return g12MoralPractice;
+  }
+  const g9KhmerPractice = getG9KhmerInlinePractice(lesson.id);
+  if (g9KhmerPractice && g9KhmerPractice.length > 0) {
+    return g9KhmerPractice;
+  }
+  const g10MathPractice = getG10MathInlinePractice(lesson.id);
+  if (g10MathPractice && g10MathPractice.length > 0) {
+    return g10MathPractice;
+  }
+  const g11MathPractice = getG11MathInlinePractice(lesson.id);
+  if (g11MathPractice && g11MathPractice.length > 0) {
+    return g11MathPractice;
+  }
+  const g12MathPractice = getG12MathInlinePractice(lesson.id);
+  if (g12MathPractice && g12MathPractice.length > 0) {
+    return g12MathPractice;
+  }
+  const g10KhmerPractice = getG10KhmerInlinePractice(lesson.id);
+  if (g10KhmerPractice && g10KhmerPractice.length > 0) {
+    return g10KhmerPractice;
+  }
+  const g11KhmerPractice = getG11KhmerInlinePractice(lesson.id);
+  if (g11KhmerPractice && g11KhmerPractice.length > 0) {
+    return g11KhmerPractice;
+  }
+  const g12KhmerPractice = getG12KhmerInlinePractice(lesson.id);
+  if (g12KhmerPractice && g12KhmerPractice.length > 0) {
+    return g12KhmerPractice;
+  }
+
   // 1. Check curated bank first
   if (CURATED_PRACTICE_BANK[lesson.id]) {
     return CURATED_PRACTICE_BANK[lesson.id];
@@ -1244,6 +1647,28 @@ $$m(MgO) = m(Mg) + m(O_2) = 24\\text{ g} + 16\\text{ g} = 40\\text{ g}$$
     }
 
     // Default Chemistry Calculation
+    if (lesson.grade === 7) {
+      return [
+        {
+          id: `ex-gen-${lesson.id}-1`,
+          titleKm: `លំហាត់អនុវត្តគីមី ថ្នាក់ទី ៧ ៖ ${lesson.title_km}`,
+          titleEn: `Grade 7 Chemistry Practice: ${lesson.title_en}`,
+          questionKm: "តើវិធីសាស្ត្រណាមួយសមស្របបំផុតសម្រាប់ញែកអំបិលចេញពីទឹកអំបិល (ល្បាយស្មើសាច់)?",
+          questionEn: "Which separation method recovers dissolved salt from saltwater?",
+          formulaOrContext: "\\text{Saltwater} \\xrightarrow{\\text{Evaporation}} \\text{Salt} + \\text{Water Vapor}",
+          options: [
+            { labelKm: "ការរំហួត (Evaporation)", labelEn: "Evaporation", isCorrect: true },
+            { labelKm: "ការច្រោះដោយក្រដាសច្រោះ (Filtration)", labelEn: "Filtration", isCorrect: false },
+            { labelKm: "ការប្រើដែកឆក់ (Magnetism)", labelEn: "Magnetism", isCorrect: false },
+            { labelKm: "ការសំរាំងទុកឱ្យរង (Decantation)", labelEn: "Decantation", isCorrect: false },
+          ],
+          stepByStepSolutionKm: "អំបិលរលាយសព្វក្នុងទឹក (ឆ្លងកាត់ក្រដាសច្រោះបាន) ដូច្នេះត្រូវប្រើ **ការរំហួត** ដើម្បីឱ្យទឹកហួតអស់ សល់ក្រាមអំបិល។",
+          stepByStepSolutionEn: "Dissolved salt passes through filter paper, so evaporation removes water and leaves salt crystals.",
+          tipKm: "ច្រោះប្រើសម្រាប់រឹងមិនរលាយ (ខ្សាច់+ទឹក); រំហួតប្រើសម្រាប់រឹងរលាយ (អំបិល+ទឹក)!",
+        },
+      ];
+    }
+
     return [
       {
         id: `ex-gen-${lesson.id}-1`,

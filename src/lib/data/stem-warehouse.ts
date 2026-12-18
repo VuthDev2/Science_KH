@@ -593,7 +593,7 @@ export const STEM_WAREHOUSE_DATABASE: StemFundamentalItem[] = [
       7
     ],
     "category": "formulas",
-    "symbol": "6\\text{CO}_2 + 6\\text{H}_2\\text{O} \\rightarrow \\text{C}_6\\text{H}_{12}\text{O}_6 + 6\\text{O}_2",
+    "symbol": "6\\text{CO}_2 + 6\\text{H}_2\\text{O} \\rightarrow \\text{C}_6\\text{H}_{12}\\text{O}_6 + 6\\text{O}_2",
     "isLatex": true,
     "nameKm": "សមីការរស្មីសំយោគ (Photosynthesis Equation)",
     "nameEn": "Photosynthesis Overall Equation",

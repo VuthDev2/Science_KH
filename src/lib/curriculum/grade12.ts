@@ -278,6 +278,7 @@ Expected value $E(X) = \\sum x_i p_i$. Variance $V(X) = E(X^2) - [E(X)]^2$, and 
   // ============================================================================
   {
     id: "les-g12-phys-01",
+    objectiveId: "obj-g12-phys-01",
     grade: 12,
     sort_order: 1,
     title_km: "ច្បាប់ញូតុនទី២ និងឌីណាមិចនៃចលនា (ត្រៀមបាក់ឌុប)",
@@ -288,22 +289,68 @@ Expected value $E(X) = \\sum x_i p_i$. Variance $V(X) = E(X^2) - [E(X)]^2$, and 
     estimated_minutes: 26,
     subject: SUBJECT_METADATA.physics,
     quiz: { id: "quiz-g12-phys-01" },
-    body_km: `## ១. ច្បាប់ញូតុនទី២ ក្នុងទម្រង់វ៉ិចទ័រ
+    body_km: `## ១. គំនិតស្នូល ៖ ហេតុអ្វីវត្ថុផ្លាស់ប្តូរល្បឿន?
+នៅពេលអ្នកជិះម៉ូតូបង្កើនល្បឿន ឬជាន់ហ្វ្រាំង ល្បឿនប្រែប្រួលដោយសារមាន **កម្លាំងផ្គួប ($\\sum \\vec{F}_{\\text{ext}}$)** មិនស្មើសូន្យមកអំពើលើប្រព័ន្ធ។
+
 $$\\sum \\vec{F}_{\\text{ext}} = m \\cdot \\vec{a}$$
 
-## ២. ចលនាលើប្លង់ជម្រាលមុំ $\\alpha$
-នៅពេលទម្លាក់វត្ថុពីលើប្លង់ជម្រាលគ្មានកកិត៖
-- ទម្ងន់បំបែកជាពីរភាគ ៖
-  - តាមទិសកែងនឹងប្លង់ ៖ $P_y = P \\cos\\alpha = mg\\cos\\alpha$
-  - តាមទិសស្របនឹងប្លង់ ៖ $P_x = P \\sin\\alpha = mg\\sin\\alpha$
-- សំទុះចលនា ៖
-  $$a = g \\sin\\alpha$$
+- $\\sum \\vec{F}_{\\text{ext}}$ ៖ ផលបូកវ៉ិចទ័រនៃកម្លាំងក្រៅទាំងអស់ ($N$)
+- $m$ ៖ ម៉ាសរបស់អង្គធាតុ ($kg$)
+- $\\vec{a}$ ៖ វ៉ិចទ័រសំទុះ ($m/s^2$) ដែលមានទិសដៅដូចគ្នានឹងកម្លាំងផ្គួបជានិច្ច
+
+## ២. ការព្យាករណ៍កម្លាំងលើប្លង់ជម្រាលមុំ $\\alpha$
+សម្រាប់អង្គធាតុម៉ាស $m$ រអិលចុះតាមប្លង់ជម្រាលមុំ $\\alpha$ ៖
+1. **ទម្ងន់ $\\vec{P} = m\\vec{g}$** បំបែកជាពីរកុំប៉ូសង់៖
+   - ស្របនឹងប្លង់ជម្រាល (ទាញចុះ) ៖ $P_x = mg\\sin\\alpha$
+   - កែងនឹងប្លង់ជម្រាល ៖ $P_y = mg\\cos\\alpha$
+2. **កម្លាំងប្រតិកម្មកែង $\\vec{N}$** ទប់ទម្ងន់តាមទិសកែង ៖ $N = P_y = mg\\cos\\alpha$
+3. **កម្លាំងកកិតរអិល $\\vec{f}$** ទិសផ្ទុយពីចលនា ៖ $f = \\mu N = \\mu mg\\cos\\alpha$
+4. **សំទុះចុះតាមប្លង់ជម្រាល** ៖
+   $$a = \\frac{P_x - f}{m} = g(\\sin\\alpha - \\mu\\cos\\alpha)$$
+   *(ប្រសិនបើគ្មានកកិត $\\mu = 0$ នោះ $a = g\\sin\\alpha$)*
 
 ## ៣. ច្បាប់រក្សាបរិមាណចលនា (Momentum Conservation)
-ក្នុងប្រព័ន្ធដាច់ខាត ៖
-$$\\vec{p} = m_1 \\vec{v}_1 + m_2 \\vec{v}_2 = \\text{ថេរ (Constant)}$$`,
-    body_en: `## Newton's Second Law
-$\\sum \\vec{F} = m\\vec{a}$. On an inclined frictionless slope, acceleration is $a = g\\sin\\alpha$. Total momentum is conserved in isolated systems.`,
+ក្នុងប្រព័ន្ធដាច់ខាត (គ្មានកម្លាំងក្រៅសរុប) បរិមាណចលនាសរុបមុន និងក្រោយការប៉ះគ្នាមានតម្លៃស្មើគ្នា៖
+$$m_1\\vec{v}_1 + m_2\\vec{v}_2 = m_1\\vec{v}_1' + m_2\\vec{v}_2'$$
+
+## ៤. ឧទាហរណ៍គំរូ (ScienceKH Original)
+ប្រអប់ម៉ាស $m = 5\\text{ kg}$ រអិលចុះពីលើប្លង់ជម្រាលមុំ $\\alpha = 30^\\circ$ ដែលមានមេគុណកកិត $\\mu = 0.2$។ គណនាសំទុះ $a$ (យក $g = 10\\text{ m/s}^2$, $\\sin 30^\\circ = 0.5$, $\\cos 30^\\circ \\approx 0.866$)។
+- **ជំហានទី ១ ៖** គណនាកុំប៉ូសង់ទាញចុះ $P_x = 5 \\times 10 \\times 0.5 = 25\\text{ N}$
+- **ជំហានទី ២ ៖** គណនាកម្លាំងកកិត $f = 0.2 \\times 5 \\times 10 \\times 0.866 \\approx 8.66\\text{ N}$
+- **ជំហានទី ៣ ៖** សំទុះ $a = \\frac{25 - 8.66}{5} = \\frac{16.34}{5} \\approx 3.27\\text{ m/s}^2$
+
+> **គន្លឹះប្រឡងបាក់ឌុប (Bac II Tip):** កុំភ្លេចគូសដ្យាក្រាមកម្លាំង (Free-Body Diagram) មុននឹងសរសេរសមីការ។ សិស្សភាគច្រើនច្រឡំ $\\sin\\alpha$ និង $\\cos\\alpha$ — ចាំថា **កែង ($\\cos$)** ចំពោះប្រតិកម្ម $N$ និង **ស្រប ($\\sin$)** ចំពោះកម្លាំងទាញចុះតាមជម្រាល!`,
+    body_en: `## 1. Core Idea: Why Does Velocity Change?
+Whenever a motorbike speeds up or brakes, its velocity changes because a non-zero **net external force** acts on it:
+
+$$\\sum \\vec{F}_{\\text{ext}} = m \\cdot \\vec{a}$$
+
+- $\\sum \\vec{F}_{\\text{ext}}$: Vector sum of all external forces ($N$)
+- $m$: Mass of the object ($kg$)
+- $\\vec{a}$: Acceleration vector ($m/s^2$), always pointing in the same direction as the net force
+
+## 2. Force Projection on an Inclined Plane (Angle $\\alpha$)
+For a block of mass $m$ sliding down a ramp at angle $\\alpha$:
+1. **Weight $\\vec{P} = m\\vec{g}$** splits into two perpendicular components:
+   - Parallel to the slope (downhill): $P_x = mg\\sin\\alpha$
+   - Perpendicular to the slope: $P_y = mg\\cos\\alpha$
+2. **Normal force $\\vec{N}$** balances $P_y$: $N = mg\\cos\\alpha$
+3. **Kinetic friction $\\vec{f}$** opposes motion: $f = \\mu N = \\mu mg\\cos\\alpha$
+4. **Acceleration along the slope**:
+   $$a = \\frac{P_x - f}{m} = g(\\sin\\alpha - \\mu\\cos\\alpha)$$
+   *(On a frictionless slope where $\\mu = 0$, this simplifies to $a = g\\sin\\alpha$.)*
+
+## 3. Conservation of Linear Momentum
+In an isolated system with zero net external force, total momentum before and after an interaction remains constant:
+$$m_1\\vec{v}_1 + m_2\\vec{v}_2 = m_1\\vec{v}_1' + m_2\\vec{v}_2'$$
+
+## 4. Worked Example (ScienceKH Original)
+A $5\\text{ kg}$ crate slides down a $30^\\circ$ ramp with kinetic friction coefficient $\\mu = 0.2$. Find its acceleration ($g = 10\\text{ m/s}^2$, $\\sin 30^\\circ = 0.5$, $\\cos 30^\\circ \\approx 0.866$).
+- **Step 1:** Downhill gravity component: $P_x = 5 \\times 10 \\times 0.5 = 25\\text{ N}$
+- **Step 2:** Friction force: $f = 0.2 \\times 5 \\times 10 \\times 0.866 \\approx 8.66\\text{ N}$
+- **Step 3:** Acceleration: $a = \\frac{25 - 8.66}{5} = \\frac{16.34}{5} \\approx 3.27\\text{ m/s}^2$
+
+> **Bac II Tip:** Always sketch a Free-Body Diagram before writing equations. Remember: $N$ uses $\\cos\\alpha$ (perpendicular), while the downhill pull uses $\\sin\\alpha$ (parallel).`,
   },
   {
     id: "les-g12-phys-02",
@@ -360,6 +407,7 @@ Impedance $Z = \\sqrt{R^2 + (L\\omega - 1/(C\\omega))^2}$. At resonance $L\\omeg
   },
   {
     id: "les-g12-phys-04",
+    objectiveId: "obj-g12-phys-04",
     grade: 12,
     sort_order: 4,
     title_km: "លំយោលសេរី ៖ ប៉ោលទោល និងប៉ោលអេឡាស្ទិច (ត្រៀមបាក់ឌុប)",
@@ -370,19 +418,54 @@ Impedance $Z = \\sqrt{R^2 + (L\\omega - 1/(C\\omega))^2}$. At resonance $L\\omeg
     estimated_minutes: 26,
     subject: SUBJECT_METADATA.physics,
     quiz: { id: "quiz-g12-phys-04" },
-    body_km: `## ១. ប៉ោលអេឡាស្ទិច (Spring Oscillator)
-$$T = 2\\pi \\sqrt{\\frac{m}{k}}$$
-- $m$ ៖ ម៉ាស ($kg$), $k$ ៖ ថេររឹងរ៉ឺស័រ ($N/m$)
-- ថាមពលមេកានិចសរុប ៖
-  $$E_m = \\frac{1}{2} k X_m^2 = \\text{ថេរ}$$
+    body_km: `## ១. សមីការលំយោលអាម៉ូនិចសាមញ្ញ (SHM)
+ចលនាលំយោលសេរីគ្មានកកិតត្រូវបានពិពណ៌នាដោយអនុគមន៍កូស៊ីនុស៖
+$$x(t) = X_m \\cos(\\omega t + \\varphi)$$
+- $X_m$ ៖ អំព្លីទុដ ($m$) — ចម្ងាយអតិបរមាពីទីតាំងលំនឹង
+- $\\omega = \\frac{2\\pi}{T} = 2\\pi f$ ៖ ពុលសាស្យុង ($rad/s$)
+- $\\varphi$ ៖ ផាសដើម ($rad$)
 
-## ២. ប៉ោលទោល (Simple Pendulum)
+## ២. ប៉ោលអេឡាស្ទិច (Spring-Mass Oscillator)
+សម្រាប់ម៉ាស $m$ ភ្ជាប់នឹងរ៉ឺស័រមានថេររឹង $k$៖
+$$T = 2\\pi \\sqrt{\\frac{m}{k}}, \\qquad \\omega_0 = \\sqrt{\\frac{k}{m}}$$
+**ថាមពលមេកានិចសរុប** រក្សាតម្លៃថេរជានិច្ច៖
+$$E_m = E_c + E_p = \\frac{1}{2}mv^2 + \\frac{1}{2}kx^2 = \\frac{1}{2}kX_m^2$$
+
+## ៣. ប៉ោលទោល (Simple Pendulum)
 ចំពោះមុំលំយោលតូច ($\\alpha_0 \\leq 10^\\circ$) ៖
 $$T = 2\\pi \\sqrt{\\frac{l}{g}}$$
 - $l$ ៖ ប្រវែងខ្សែប៉ោល ($m$), $g$ ៖ សំទុះទំនាញដី ($m/s^2$)
-- ខួបនៃប៉ោលទោល **មិនអាស្រ័យនឹងម៉ាស** នៃដុំប៉ោលឡើយ!`,
-    body_en: `## Harmonic Oscillators
-Spring period $T = 2\\pi\\sqrt{m/k}$. Simple pendulum period $T = 2\\pi\\sqrt{l/g}$ (independent of pendulum mass for small angles).`,
+- **ចំណុចសំខាន់៖** ខួបប៉ោលទោល **មិនអាស្រ័យនឹងម៉ាស** ដុំប៉ោលឡើយ! ប្រសិនបើបង្កើនប្រវែងខ្សែ ៤ ដង នោះខួបកើនឡើងត្រឹម ២ ដង។
+
+## ៤. ឧទាហរណ៍គំរូ (ScienceKH Original)
+ប៉ោលរ៉ឺស័រមួយមានម៉ាស $m = 0.4\\text{ kg}$ និងថេររឹង $k = 40\\text{ N/m}$ យោលដោយអំព្លីទុដ $X_m = 0.05\\text{ m}$។ គណនាខួប $T$ និងថាមពលមេកានិច $E_m$ (យក $\\pi \\approx 3.14$)។
+- **ជំហានទី ១ ៖** $T = 2\\pi\\sqrt{\\frac{0.4}{40}} = 2\\pi\\sqrt{0.01} = 2\\pi(0.1) \\approx 0.628\\text{ s}$
+- **ជំហានទី ២ ៖** $E_m = \\frac{1}{2}kX_m^2 = \\frac{1}{2}(40)(0.05)^2 = 20 \\times 0.0025 = 0.05\\text{ J}$
+
+> **គន្លឹះប្រឡងបាក់ឌុប (Bac II Tip):** ត្រួតពិនិត្យឯកតាជានិច្ច! ម៉ាសត្រូវគិតជា $\\text{kg}$ ប្រវែងជា $\\text{m}$ និងអំព្លីទុដ $X_m$ ត្រូវបំប្លែងពី $\\text{cm}$ ទៅ $\\text{m}$ មុនគណនាថាមពល $E_m$។`,
+    body_en: `## 1. Simple Harmonic Motion (SHM) Equation
+A frictionless free oscillator follows a sinusoidal trajectory around equilibrium:
+$$x(t) = X_m \\cos(\\omega t + \\varphi)$$
+- $X_m$: Amplitude ($m$) — maximum displacement from equilibrium
+- $\\omega = \\frac{2\\pi}{T} = 2\\pi f$: Angular frequency ($rad/s$)
+- $\\varphi$: Initial phase ($rad$)
+
+## 2. Elastic Spring-Mass Oscillator
+For a mass $m$ attached to a spring with stiffness constant $k$:
+$$T = 2\\pi \\sqrt{\\frac{m}{k}}, \\qquad \\omega_0 = \\sqrt{\\frac{k}{m}}$$
+Total **mechanical energy** is conserved throughout the oscillation:
+$$E_m = E_c + E_p = \\frac{1}{2}mv^2 + \\frac{1}{2}kx^2 = \\frac{1}{2}kX_m^2$$
+
+## 3. Simple Pendulum (Small Angles $\\alpha_0 \\leq 10^\\circ$)
+$$T = 2\\pi \\sqrt{\\frac{l}{g}}$$
+- **Key insight:** The period depends only on string length $l$ and gravity $g$—it is **independent of the bob's mass**. Quadrupling the length $l$ only doubles the period $T$.
+
+## 4. Worked Example (ScienceKH Original)
+A $0.4\\text{ kg}$ mass oscillates on a spring ($k = 40\\text{ N/m}$) with amplitude $X_m = 0.05\\text{ m}$. Find the period $T$ and total mechanical energy $E_m$ ($\\pi \\approx 3.14$).
+- **Step 1:** $T = 2\\pi\\sqrt{\\frac{0.4}{40}} = 2\\pi\\sqrt{0.01} = 0.2\\pi \\approx 0.628\\text{ s}$
+- **Step 2:** $E_m = \\frac{1}{2}(40)(0.05)^2 = 20 \\times 0.0025 = 0.05\\text{ J}$
+
+> **Bac II Tip:** Always convert $X_m$ from $\\text{cm}$ to $\\text{m}$ and mass from $\\text{g}$ to $\\text{kg}$ before computing $E_m$ or $T$.`,
   },
   {
     id: "les-g12-phys-05",
@@ -781,15 +864,37 @@ $$\\left[\\frac{0}{0}\\right], \\quad \\left[\\frac{\\infty}{\\infty}\\right], \
 - ប្រើទ្រឹស្តីបទ៖ $\\lim_{x \\to \\pm\\infty} \\frac{1}{x^n} = 0$ ($n > 0$)។
 
 ### គ. លីមីតត្រីកោណមាត្រគ្រឹះ
-$$\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1, \\quad \\lim_{x \\to 0} \\frac{1 - \\cos x}{x^2} = \\frac{1}{2}, \\quad \\lim_{x \\to 0} \\frac{\\tan x}{x} = 1$$
+$$\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1, \\quad \\lim_{x \\to 0} \\frac{1 - \\cos x}{x^2} = \\frac{1}{2}$$
+$$\\lim_{x \\to 0} \\frac{\\tan x}{x} = 1$$
 
 > **ឧទាហរណ៍បាក់ឌុប៖** គណនា $L = \\lim_{x \\to 2} \\frac{\\sqrt{x + 2} - 2}{x - 2}$
 > ជំនួស $x = 2 \\implies \\frac{\\sqrt{4} - 2}{2 - 2} = \\left[\\frac{0}{0}\\right]$
 > គុណកន្សោមកំប្លេ៖
-> $$L = \\lim_{x \\to 2} \\frac{(\\sqrt{x + 2} - 2)(\\sqrt{x + 2} + 2)}{(x - 2)(\\sqrt{x + 2} + 2)} = \\lim_{x \\to 2} \\frac{x + 2 - 4}{(x - 2)(\\sqrt{x + 2} + 2)}$$
-> $$L = \\lim_{x \\to 2} \\frac{x - 2}{(x - 2)(\\sqrt{x + 2} + 2)} = \\lim_{x \\to 2} \\frac{1}{\\sqrt{x + 2} + 2} = \\frac{1}{2 + 2} = \\frac{1}{4}$$`,
-    body_en: `## Limits of Functions
-Evaluating limits with indeterminate forms 0/0 and inf/inf. Conjugate multiplication for radicals and standard trigonometric limit identity lim (sin x)/x = 1 as x approaches 0.`,
+> $$L = \\lim_{x \\to 2} \\frac{(\\sqrt{x + 2} - 2)(\\sqrt{x + 2} + 2)}{(x - 2)(\\sqrt{x + 2} + 2)}$$
+> $$L = \\lim_{x \\to 2} \\frac{x - 2}{(x - 2)(\\sqrt{x + 2} + 2)} = \\lim_{x \\to 2} \\frac{1}{\\sqrt{x + 2} + 2} = \\frac{1}{4}$$`,
+    body_en: `## 1. The Four Fundamental Indeterminate Forms
+In Grade 12 Calculus and Bac II National Examinations, the primary indeterminate forms are:
+$$\\left[\\frac{0}{0}\\right], \\quad \\left[\\frac{\\infty}{\\infty}\\right], \\quad [\\infty - \\infty], \\quad [0 \\times \\infty]$$
+
+## 2. Techniques for Resolving Indeterminate Forms
+### A. Rational & Radical Functions with Form $[\\frac{0}{0}]$
+- **Factorization**: Factor both numerator and denominator into $(x - a)$ and cancel the zero-factor.
+- **Conjugate Multiplication**: For radical expressions, multiply numerator and denominator by the algebraic conjugate:
+  $$(\\sqrt{A} - B)(\\sqrt{A} + B) = A - B^2$$
+
+### B. Polynomial Quotients with Form $[\\frac{\\infty}{\\infty}]$
+- Factor out the highest-power term of $x$ from both the numerator and the denominator, then simplify.
+- Apply the asymptotic limit rule: $\\lim_{x \\to \\pm\\infty} \\frac{1}{x^n} = 0$ for any $n > 0$.
+
+### C. Fundamental Trigonometric Limits
+$$\\lim_{x \\to 0} \\frac{\\sin x}{x} = 1, \\quad \\lim_{x \\to 0} \\frac{1 - \\cos x}{x^2} = \\frac{1}{2}$$
+$$\\lim_{x \\to 0} \\frac{\\tan x}{x} = 1$$
+
+> **Official Examination Worked Example:** Evaluate $L = \\lim_{x \\to 2} \\frac{\\sqrt{x + 2} - 2}{x - 2}$
+> Direct substitution of $x = 2$ yields $\\frac{\\sqrt{4} - 2}{2 - 2} = \\left[\\frac{0}{0}\\right]$ (indeterminate).
+> Multiplying numerator and denominator by the conjugate $(\\sqrt{x + 2} + 2)$:
+> $$L = \\lim_{x \\to 2} \\frac{(\\sqrt{x + 2} - 2)(\\sqrt{x + 2} + 2)}{(x - 2)(\\sqrt{x + 2} + 2)}$$
+> $$L = \\lim_{x \\to 2} \\frac{x - 2}{(x - 2)(\\sqrt{x + 2} + 2)} = \\lim_{x \\to 2} \\frac{1}{\\sqrt{x + 2} + 2} = \\frac{1}{4}$$`,
   },
 
   {
@@ -805,7 +910,20 @@ Evaluating limits with indeterminate forms 0/0 and inf/inf. Conjugate multiplica
     subject: SUBJECT_METADATA.mathematics,
     quiz: { id: "quiz-g12-math-12" },
     body_km: "## ១. និយមន័យភាពជាប់ត្រង់ចំណុចមួយ\nអនុគមន៍ $f(x)$ ជាប់ត្រង់ចំណុច $x = x_0$ លុះត្រាតែបំពេញលក្ខខណ្ឌ ៣ យ៉ាង៖\n1. $f(x_0)$ មានន័យ (កំណត់)\n2. $\\lim_{x \\to x_0} f(x)$ មាន\n3. $\\lim_{x \\to x_0} f(x) = f(x_0)$\n\n> **ចំណាំ៖** $\\lim_{x \\to x_0} f(x)$ មាន លុះត្រាតែ $\\lim_{x \\to x_0^-} f(x) = \\lim_{x \\to x_0^+} f(x)$។\n\n## ២. ទ្រឹស្តីបទតម្លៃកណ្តាល (Intermediate Value Theorem)\nបើអនុគមន៍ $f$ ជាប់លើចន្លោះបិទ $[a, b]$ ហើយ $k$ ជាចំនួនពិតមួយនៅចន្លោះ $f(a)$ និង $f(b)$ នោះយ៉ាងហោចណាស់មានចំនួនពិត $c \\in (a, b)$ មួយដែល៖\n$$f(c) = k$$\n\n### ករណីពិសេស (ការស្រាយបញ្ជាក់ឫសសមីការ)\nបើ $f$ ជាប់លើ $[a, b]$ ហើយ $f(a) \\times f(b) < 0$ នោះសមីការ $f(x) = 0$ យ៉ាងហោចណាស់មានឫសពិត $c$ មួយក្នុងចន្លោះបើក $(a, b)$។ បើ $f$ កើនដាច់ខាត ឬចុះដាច់ខាត នោះឫស $c$ មានតែមួយគត់ (ភាពទោលនៃឫស)។",
-    body_en: "## Continuity & IVT\nCriteria for continuity at a point: defined value, existing bilateral limit, and equality. Intermediate Value Theorem ensures existence of solutions for f(x) = 0 when f(a) * f(b) < 0.",
+    body_en: `## 1. Definition of Continuity at a Point
+A function $f(x)$ is continuous at $x = x_0$ if and only if three conditions are satisfied:
+1. $f(x_0)$ is defined
+2. $\\lim_{x \\to x_0} f(x)$ exists
+3. $\\lim_{x \\to x_0} f(x) = f(x_0)$
+
+> **Note:** The bilateral limit $\\lim_{x \\to x_0} f(x)$ exists if and only if left and right limits are equal: $\\lim_{x \\to x_0^-} f(x) = \\lim_{x \\to x_0^+} f(x)$.
+
+## 2. Intermediate Value Theorem (IVT)
+If $f$ is continuous on the closed interval $[a, b]$ and $k$ is any real value between $f(a)$ and $f(b)$, then there exists at least one real number $c \\in (a, b)$ such that:
+$$f(c) = k$$
+
+### Special Case: Proving the Existence of Roots
+If $f$ is continuous on $[a, b]$ and $f(a) \\times f(b) < 0$, then the equation $f(x) = 0$ has at least one real root $c \\in (a, b)$. If $f$ is strictly monotonic (strictly increasing or decreasing), the root $c$ is unique.`,
   },
 
   {
@@ -821,7 +939,20 @@ Evaluating limits with indeterminate forms 0/0 and inf/inf. Conjugate multiplica
     subject: SUBJECT_METADATA.mathematics,
     quiz: { id: "quiz-g12-math-13" },
     body_km: "## ១. អាស៊ីមតូតឈរ (Vertical Asymptote)\nបន្ទាត់ $x = a$ ជាអាស៊ីមតូតឈរនៃក្រាប $(C)$ បើ៖\n$$\\lim_{x \\to a^-} f(x) = \\pm\\infty \\quad \\text{ឬ} \\quad \\lim_{x \\to a^+} f(x) = \\pm\\infty$$\n\n## ២. អាស៊ីមតូតដេក (Horizontal Asymptote)\nបន្ទាត់ $y = b$ ជាអាស៊ីមតូតដេកនៃក្រាប $(C)$ ខាង $+\\infty$ ឬ $-\\infty$ បើ៖\n$$\\lim_{x \\to +\\infty} f(x) = b \\quad \\text{ឬ} \\quad \\lim_{x \\to -\\infty} f(x) = b$$\n\n## ៣. អាស៊ីមតូតទ្រេត (Oblique Asymptote)\nបន្ទាត់ $y = ax + b$ ($a \\neq 0$) ជាអាស៊ីមតូតទ្រេតនៃក្រាប $(C)$ បើ៖\n$$\\lim_{x \\to \\pm\\infty} [f(x) - (ax + b)] = 0$$\n\n> **វិធីសាស្ត្រគណនា $a$ និង $b$៖**\n> $$a = \\lim_{x \\to \\pm\\infty} \\frac{f(x)}{x}, \\quad b = \\lim_{x \\to \\pm\\infty} [f(x) - ax]$$",
-    body_en: "## Asymptotes of Curves\nVertical asymptote at zeroes of denominator with infinite limits. Horizontal asymptote as x approaches infinity. Oblique asymptote y = ax + b when limit of [f(x) - (ax + b)] equals zero.",
+    body_en: `## 1. Vertical Asymptotes (VA)
+The vertical line $x = a$ is a vertical asymptote of the curve $(C)$ if:
+$$\\lim_{x \\to a^-} f(x) = \\pm\\infty \\quad \\text{or} \\quad \\lim_{x \\to a^+} f(x) = \\pm\\infty$$
+
+## 2. Horizontal Asymptotes (HA)
+The horizontal line $y = b$ is a horizontal asymptote of $(C)$ as $x \\to +\\infty$ or $x \\to -\\infty$ if:
+$$\\lim_{x \\to +\\infty} f(x) = b \\quad \\text{or} \\quad \\lim_{x \\to -\\infty} f(x) = b$$
+
+## 3. Oblique (Slant) Asymptotes
+The line $y = ax + b$ ($a \\neq 0$) is an oblique asymptote of $(C)$ if:
+$$\\lim_{x \\to \\pm\\infty} [f(x) - (ax + b)] = 0$$
+
+> **Formula to find slope $a$ and intercept $b$:**
+> $$a = \\lim_{x \\to \\pm\\infty} \\frac{f(x)}{x}, \\quad b = \\lim_{x \\to \\pm\\infty} [f(x) - ax]$$`,
   },
 
   {
@@ -1114,7 +1245,7 @@ $$\\int f(g(x)) g'(x) dx = \\int f(u) du \\quad (\\text{ដោយ } u = g(x), du
 ## ២. ចំពោះអាំងតេក្រាលកំណត់ (ប្តូរព្រំដែន)
 $$\\int_a^b f(g(x)) g'(x) dx = \\int_{g(a)}^{g(b)} f(u) du$$
 - នៅពេលប្តូរព្រំរួច **មិនបាច់ប្តូរត្រឡប់មកអថេរ $x$ វិញទេ** គឺជំនួសគណនាផ្ទាល់លើអថេរ $u$។`,
-    body_en: "## Integration by Substitution\nu-substitution rule for indefinite and definite integrals with rigorous boundary transposition.",
+    body_en: "## Integration by Substitution\\nu-substitution rule for indefinite and definite integrals with rigorous boundary transposition.",
   },
 
   {
@@ -1445,7 +1576,136 @@ $$x^2 + y^2 + z^2 - 2ax - 2by - 2cz + d = 0 \\quad (\\text{ដោយ } R = \\sqr
   },
 
   {
+    id: "les-g12-math-22",
+    grade: 12,
+    sort_order: 37,
+    title_km: "កោនិក ៖ ប៉ារាបូល (Parabola — កំពូល កំណុំ និងបន្ទាត់ប្រាប់ទិស)",
+    title_en: "Conic Sections: Parabola (Vertex, Focus & Directrix)",
+    summary_km: "សមីការប៉ារាបូល (y-k)² = 4p(x-h) និង (x-h)² = 4p(y-k) កំណុំ F បន្ទាត់ប្រាប់ទិស និងបន្ទាត់ប៉ះ",
+    summary_en: "Standard parabola equations (y-k)² = 4p(x-h) and (x-h)² = 4p(y-k), focus, directrix, latus rectum |4p|, and tangents",
+    xp_reward: 50,
+    estimated_minutes: 25,
+    subject: SUBJECT_METADATA.mathematics,
+    quiz: { id: "quiz-g12-math-22" },
+    body_km: `## ១. និយមន័យប៉ារាបូល (Parabola)
+ប៉ារាបូល គឺជាសំណុំចំណុច $M(x, y)$ ក្នុងប្លង់ដែលមានចម្ងាយស្មើគ្នាពីចំណុចនឹងមួយហៅថា **កំណុំ $F$** និងបន្ទាត់នឹងមួយហៅថា **បន្ទាត់ប្រាប់ទិស $(D)$** ($MF = d(M, D)$)។
+
+## ២. សមីការស្តង់ដានៃប៉ារាបូលកំពូល $S(h, k)$
+- **អ័ក្សឆ្លុះដេក** ($// Ox$)៖ $(y - k)^2 = 4p(x - h)$
+  - កំណុំ $F(h + p, k)$ | បន្ទាត់ប្រាប់ទិស $x = h - p$
+- **អ័ក្សឆ្លុះឈរ** ($// Oy$)៖ $(x - h)^2 = 4p(y - k)$
+  - កំណុំ $F(h, k + p)$ | បន្ទាត់ប្រាប់ទិស $y = k - p$
+- អង្កត់ឆ្លងកំណុំកែងអ័ក្ស (Latus Rectum) មានប្រវែង $|4p|$ និងអិចសង់ទ្រីស៊ីតេ $e = 1$។
+
+> **ឧទាហរណ៍បាក់ឌុប៖** ប៉ារាបូល $(P): y^2 = 12x$ មាន $4p = 12 \\implies p = 3$ ដូចនេះ កំពូល $S(0, 0)$ កំណុំ $F(3, 0)$ និងបន្ទាត់ប្រាប់ទិស $x = -3$។`,
+    body_en: "## Conic Sections: Parabola\nStandard equations $(y-k)^2 = 4p(x-h)$ and $(x-h)^2 = 4p(y-k)$, vertex $S(h,k)$, focus $F$, directrix, and eccentricity $e = 1$.",
+  },
+
+  {
+    id: "les-g12-math-23",
+    grade: 12,
+    sort_order: 38,
+    title_km: "កោនិក ៖ អេលីប (Ellipse — អ័ក្សធំ អ័ក្សតូច កំណុំ និងអិចសង់ទ្រីស៊ីតេ)",
+    title_en: "Conic Sections: Ellipse (Axes, Foci & Eccentricity)",
+    summary_km: "សមីការអេលីប (x-h)²/a² + (y-k)²/b² = 1 ទំនាក់ទំនង c² = a² - b² កំណុំ F₁, F₂ និង e = c/a < 1",
+    summary_en: "Standard ellipse equations, semi-major/minor axes a and b, focal relation c² = a² - b², foci, vertices, and eccentricity e = c/a < 1",
+    xp_reward: 50,
+    estimated_minutes: 26,
+    subject: SUBJECT_METADATA.mathematics,
+    quiz: { id: "quiz-g12-math-23" },
+    body_km: `## ១. និយមន័យអេលីប (Ellipse)
+អេលីប គឺជាសំណុំចំណុច $M(x, y)$ ដែលផលបូកចម្ងាយពី $M$ ទៅកំណុំពីរ $F_1, F_2$ ថេរស្មើ $2a$ ($MF_1 + MF_2 = 2a > 2c$)។
+
+## ២. សមីការស្តង់ដាផ្ចិត $C(h, k)$ ($a > b > 0$)
+- **អ័ក្សធំដេក** ($// Ox$)៖ $\\frac{(x - h)^2}{a^2} + \\frac{(y - k)^2}{b^2} = 1$
+  - កំពូល៖ $(h \\pm a, k)$ | កំណុំ៖ $(h \\pm c, k)$
+- **អ័ក្សធំឈរ** ($// Oy$)៖ $\\frac{(x - h)^2}{b^2} + \\frac{(y - k)^2}{a^2} = 1$
+  - កំពូល៖ $(h, k \\pm a)$ | កំណុំ៖ $(h, k \\pm c)$
+
+## ៣. ទំនាក់ទំនងគ្រឹះ និងអិចសង់ទ្រីស៊ីតេ
+$$c^2 = a^2 - b^2 \\qquad e = \\frac{c}{a} \\quad (0 < e < 1)$$
+
+> **ឧទាហរណ៍បាក់ឌុប៖** $\\frac{x^2}{25} + \\frac{y^2}{9} = 1 \\implies a = 5, b = 3 \\implies c = \\sqrt{25 - 9} = 4$។ កំណុំ $F_1(-4, 0), F_2(4, 0)$ និង $e = \\frac{4}{5}$។`,
+    body_en: "## Conic Sections: Ellipse\nStandard equation $\\frac{(x-h)^2}{a^2} + \\frac{(y-k)^2}{b^2} = 1$, focal distance $c = \\sqrt{a^2 - b^2}$, and eccentricity $0 < e = c/a < 1$.",
+  },
+
+  {
+    id: "les-g12-math-24",
+    grade: 12,
+    sort_order: 39,
+    title_km: "កោនិក ៖ អ៊ីពែបូល (Hyperbola — កំណុំ និងអាស៊ីមតូតទ្រេត)",
+    title_en: "Conic Sections: Hyperbola (Foci, Vertices & Asymptotes)",
+    summary_km: "សមីការអ៊ីពែបូល (x-h)²/a² - (y-k)²/b² = 1 ទំនាក់ទំនង c² = a² + b² អាស៊ីមតូត y-k = ±(b/a)(x-h) និង e > 1",
+    summary_en: "Standard hyperbola equations, focal relation c² = a² + b², asymptote lines y-k = ±(b/a)(x-h), and eccentricity e = c/a > 1",
+    xp_reward: 50,
+    estimated_minutes: 26,
+    subject: SUBJECT_METADATA.mathematics,
+    quiz: { id: "quiz-g12-math-24" },
+    body_km: `## ១. និយមន័យអ៊ីពែបូល (Hyperbola)
+អ៊ីពែបូល គឺជាសំណុំចំណុច $M(x, y)$ ដែលតម្លៃដាច់ខាតនៃផលដកចម្ងាយពី $M$ ទៅកំណុំពីរ $F_1, F_2$ ថេរស្មើ $2a$ ($|MF_1 - MF_2| = 2a < 2c$)។
+
+## ២. សមីការស្តង់ដាផ្ចិត $C(h, k)$
+- **អ័ក្សទទឹងដេក** ($// Ox$)៖ $\\frac{(x - h)^2}{a^2} - \\frac{(y - k)^2}{b^2} = 1$
+  - កំពូល៖ $(h \\pm a, k)$ | កំណុំ៖ $(h \\pm c, k)$
+  - អាស៊ីមតូត៖ $y - k = \\pm \\frac{b}{a}(x - h)$
+- **អ័ក្សទទឹងឈរ** ($// Oy$)៖ $\\frac{(y - k)^2}{a^2} - \\frac{(x - h)^2}{b^2} = 1$
+  - កំពូល៖ $(h, k \\pm a)$ | កំណុំ៖ $(h, k \\pm c)$
+  - អាស៊ីមតូត៖ $y - k = \\pm \\frac{a}{b}(x - h)$
+
+## ៣. ទំនាក់ទំនងគ្រឹះ
+$$c^2 = a^2 + b^2 \\qquad e = \\frac{c}{a} > 1$$`,
+    body_en: "## Conic Sections: Hyperbola\nStandard equation $\\frac{(x-h)^2}{a^2} - \\frac{(y-k)^2}{b^2} = 1$, $c = \\sqrt{a^2 + b^2}$, asymptotes $y - k = \\pm \\frac{b}{a}(x-h)$, and $e > 1$.",
+  },
+
+  {
+    id: "les-g12-math-25",
+    grade: 12,
+    sort_order: 40,
+    title_km: "ស្ថិតិពីរអថេរ ៖ ពពកចំណុច ចំណុចមធ្យម G និងកូវ៉ារ្យង់",
+    title_en: "Two-Variable Statistics: Scatter Plots, Mean Point & Covariance",
+    summary_km: "តារាងស្ថិតិពីរអថេរ (xᵢ, yᵢ) ចំណុចមធ្យម G(x̄, ȳ) វ៉ារ្យង់ V(x) និងកូវ៉ារ្យង់ Cov(x, y)",
+    summary_en: "Bivariate data sets (xᵢ, yᵢ), mean point G(x̄, ȳ), variance V(x), V(y), and covariance Cov(x, y)",
+    xp_reward: 45,
+    estimated_minutes: 22,
+    subject: SUBJECT_METADATA.mathematics,
+    quiz: { id: "quiz-g12-math-25" },
+    body_km: `## ១. ចំណុចមធ្យមនៃពពកចំណុច $G(\\bar{x}, \\bar{y})$
+ចំពោះស៊េរីស្ថិតិពីរអថេរ $(x_1, y_1), (x_2, y_2), \\dots, (x_n, y_n)$៖
+$$\\bar{x} = \\frac{1}{n} \\sum_{i=1}^{n} x_i \\qquad \\bar{y} = \\frac{1}{n} \\sum_{i=1}^{n} y_i$$
+
+## ២. វ៉ារ្យង់ និងកូវ៉ារ្យង់ (Variance & Covariance)
+$$V(x) = \\frac{1}{n} \\sum_{i=1}^{n} x_i^2 - (\\bar{x})^2 \\qquad V(y) = \\frac{1}{n} \\sum_{i=1}^{n} y_i^2 - (\\bar{y})^2$$
+$$\\operatorname{Cov}(x, y) = \\frac{1}{n} \\sum_{i=1}^{n} x_i y_i - \\bar{x} \\cdot \\bar{y}$$
+
+> **ចំណាំ MoEYS៖** កូវ៉ារ្យង់ $\\operatorname{Cov}(x, y) > 0$ បង្ហាញថា $x$ និង $y$ កើនឡើងរួមគ្នា; $\\operatorname{Cov}(x, y) < 0$ បង្ហាញថា $x$ កើន ឯ $y$ ថយចុះ។`,
+    body_en: "## Two-Variable Statistics\nComputing the mean point $G(\\bar{x}, \\bar{y})$, variance $V(x)$, and covariance $\\operatorname{Cov}(x, y) = \\frac{1}{n}\\sum x_i y_i - \\bar{x}\\bar{y}$.",
+  },
+
+  {
+    id: "les-g12-math-26",
+    grade: 12,
+    sort_order: 41,
+    title_km: "បន្ទាត់តម្រែតម្រង់លីនេអ៊ែរ និងកូអេហ្វីស្យង់សហសម្ព័ន្ធ r",
+    title_en: "Linear Regression Line & Pearson Correlation Coefficient",
+    summary_km: "សមីការបន្ទាត់តម្រែតម្រង់ការ៉េតូចបំផុត y = ax + b (a = Cov(x,y)/V(x)) និងសហសម្ព័ន្ធ r",
+    summary_en: "Least-squares regression line y = ax + b passing through G(x̄, ȳ), slope a = Cov(x,y)/V(x), and Pearson correlation r",
+    xp_reward: 50,
+    estimated_minutes: 25,
+    subject: SUBJECT_METADATA.mathematics,
+    quiz: { id: "quiz-g12-math-26" },
+    body_km: `## ១. បន្ទាត់តម្រែតម្រង់លីនេអ៊ែរ (Least-Squares Line)
+បន្ទាត់តម្រែតម្រង់ $y = ax + b$ តែងតែកាត់តាមចំណុចមធ្យម $G(\\bar{x}, \\bar{y})$ ជានិច្ច៖
+$$a = \\frac{\\operatorname{Cov}(x, y)}{V(x)} \\qquad b = \\bar{y} - a\\bar{x}$$
+
+## ២. កូអេហ្វីស្យង់សហសម្ព័ន្ធ (Correlation Coefficient $r$)
+$$r = \\frac{\\operatorname{Cov}(x, y)}{\\sigma_x \\cdot \\sigma_y} = \\frac{\\operatorname{Cov}(x, y)}{\\sqrt{V(x) \\cdot V(y)}} \\qquad (-1 \\le r \\le 1)$$
+- បើ $|r|$ ខិតជិត $1$ (ឧ. $|r| \\ge 0.85$) ទំនាក់ទំនងលីនេអ៊ែររវាង $x$ និង $y$ ខ្លាំងណាស់ ហើយអាចប្រើសមីការ $y = ax + b$ ដើម្បីព្យាករណ៍តម្លៃអនាគតបានត្រឹមត្រូវ។`,
+    body_en: "## Linear Regression & Correlation\nFitting $y = ax + b$ via $a = \\operatorname{Cov}(x, y)/V(x)$, $b = \\bar{y} - a\\bar{x}$, and evaluating linear fit strength with $-1 \\le r \\le 1$.",
+  },
+
+  {
     id: "les-g12-phys-06",
+    objectiveId: "obj-g12-phys-06",
     grade: 12,
     sort_order: 6,
     title_km: "លំយោលបង្ខំ និងបាតុភូតរ៉េសូណង់មេកានិច",
@@ -1456,8 +1716,38 @@ $$x^2 + y^2 + z^2 - 2ax - 2by - 2cz + d = 0 \\quad (\\text{ដោយ } R = \\sqr
     estimated_minutes: 24,
     subject: SUBJECT_METADATA.physics,
     quiz: { id: "quiz-g12-phys-06" },
-    body_km: "## ១. លំយោលបង្ខំ (Forced Oscillations)\nលំយោលបង្ខំ គឺជាលំយោលដែលកើតឡើងក្រោមឥទ្ធិពលនៃកម្លាំងកំហិតក្រៅខួប $F(t) = F_0 \\cos(\\omega t)$។\n- ប្រព័ន្ធលំយោលញ័រតាមប្រេកង់នៃកម្លាំងបង្ខំ $f$ មិនមែនប្រេកង់ផ្ទាល់ $f_0$ ឡើយ។\n\n## ២. បាតុភូតរ៉េសូណង់មេកានិច (Mechanical Resonance)\nបាតុភូតរ៉េសូណង់កើតឡើងនៅពេលប្រេកង់នៃកម្លាំងបង្ខំខិតទៅជិតស្មើនឹងប្រេកង់ផ្ទាល់នៃប្រព័ន្ធ ($f \\approx f_0$)៖\n- អំព្លីទុដនៃលំយោលកើនឡើងដល់កម្រិតអតិបរមា $A_{\\max}$។\n- ការកកិតកាន់តែតូច អំព្លីទុដរ៉េសូណង់កាន់តែស្រួច និងធំ។\n\n> **អនុវត្តជាក់ស្តែង៖** ការរចនាស្ពាន អគារខ្ពស់ៗត្រូវចៀសវាងរ៉េសូណង់ជាមួយកម្លាំងខ្យល់ ឬរញ្ជួយដី (ដូចករណីបាក់ស្ពាន Tacoma Narrows)។",
-    body_en: "## Forced Oscillations & Resonance\nForced harmonic motion driven by periodic external forces. Resonance occurs when driving frequency matches natural frequency, driving oscillation amplitude to maximum.",
+    body_km: `## ១. លំយោលរលត់ និងលំយោលបង្ខំ
+- **លំយោលរលត់ (Damped Oscillation):** ក្នុងជីវិតពិត កម្លាំងកកិតខ្យល់ធ្វើឱ្យអំព្លីទុដថយចុះបន្តិចម្តងៗរហូតឈប់។
+- **លំយោលបង្ខំ (Forced Oscillation):** ដើម្បីរក្សាឱ្យប្រព័ន្ធបន្តញ័រ យើងត្រូវផ្តល់កម្លាំងក្រៅខួប $F(t) = F_0 \\cos(\\omega t)$។ ប្រព័ន្ធនឹងញ័រតាម **ប្រេកង់បង្ខំ $f$** នៃកម្លាំងក្រៅ មិនមែនប្រេកង់ផ្ទាល់ $f_0$ ទេ។
+
+## ២. បាតុភូតរ៉េសូណង់មេកានិច (Mechanical Resonance)
+រ៉េសូណង់កើតឡើងនៅពេលប្រេកង់នៃកម្លាំងបង្ខំស្មើនឹងប្រេកង់ផ្ទាល់នៃប្រព័ន្ធ៖
+$$f = f_0 \\quad \\text{ឬ} \\quad T = T_0$$
+- អំព្លីទុដលំយោលកើនឡើងដល់ **តម្លៃអតិបរមា $A_{\\max}$**។
+- ប្រសិនបើកម្លាំងកកិតកាន់តែតូច ក្រាបរ៉េសូណង់កាន់តែស្រួច និងកំពូលកាន់តែខ្ពស់។
+
+## ៣. ឧទាហរណ៍គំរូ និងការអនុវត្ត (ScienceKH Original)
+រ៉ឺស័រប្រព័ន្ធបូមរថយន្តមួយមានខួបផ្ទាល់ $T_0 = 0.5\\text{ s}$ ($f_0 = 2\\text{ Hz}$)។ ប្រសិនបើរថយន្តបើកកាត់ផ្លូវមានរលករដិបរដុបរៀងរាល់ $6\\text{ m}$ តើល្បឿនណាដែលធ្វើឱ្យរថយន្តញ័រខ្លាំងបំផុត (រ៉េសូណង់)?
+- **ជំហានទី ១ ៖** រ៉េសូណង់កើតឡើងពេល $T = T_0 = 0.5\\text{ s}$
+- **ជំហានទី ២ ៖** ល្បឿន $v = \\frac{d}{T_0} = \\frac{6}{0.5} = 12\\text{ m/s} = 43.2\\text{ km/h}$
+
+> **គន្លឹះប្រឡងបាក់ឌុប (Bac II Tip):** នៅពេលជួបលំហាត់រថយន្ត ឬរទេះភ្លើងបើកកាត់ស្នាមរដិបរដុប រូបមន្តសំខាន់បំផុតគឺ $v_{\\text{resonance}} = \\frac{\\text{ចម្ងាយរវាងរដិបរដុប } d}{\\text{ខួបផ្ទាល់ } T_0}$។`,
+    body_en: `## 1. Damped vs. Forced Oscillations
+- **Damped Oscillation:** In real systems, friction and air resistance dissipate mechanical energy, causing amplitude to decay over time.
+- **Forced Oscillation:** Applying a periodic external driving force $F(t) = F_0 \\cos(\\omega t)$ keeps the system oscillating steadily at the **driving frequency $f$**, rather than its natural frequency $f_0$.
+
+## 2. Mechanical Resonance
+Resonance occurs when the driving frequency matches the system's natural frequency:
+$$f = f_0 \\quad \\text{or} \\quad T = T_0$$
+- Oscillation amplitude spikes to its **maximum $A_{\\max}$**.
+- Lower damping produces a sharper, taller resonance peak.
+
+## 3. Worked Example & Real-World Context (ScienceKH Original)
+A car's suspension has a natural period $T_0 = 0.5\\text{ s}$ ($f_0 = 2\\text{ Hz}$). If the car drives over speed bumps spaced $d = 6\\text{ m}$ apart, at what speed will resonance cause the strongest bouncing?
+- **Step 1:** Resonance occurs when the time between bumps matches $T_0 = 0.5\\text{ s}$.
+- **Step 2:** $v = \\frac{d}{T_0} = \\frac{6}{0.5} = 12\\text{ m/s} = 43.2\\text{ km/h}$.
+
+> **Bac II Tip:** For resonance problems involving vehicles on bumpy roads or train tracks, remember $v_{\\text{resonance}} = \\frac{d}{T_0}$, and always check whether the answer is requested in $\\text{m/s}$ or $\\text{km/h}$ ($\\times 3.6$).`,
   },
 
   {
@@ -1842,5 +2132,1007 @@ $$x^2 + y^2 + z^2 - 2ax - 2by - 2cz + d = 0 \\quad (\\text{ដោយ } R = \\sqr
     quiz: { id: "quiz-g12-earth-07" },
     body_km: "## ១. ច្បាប់ទាំងបីរបស់កែប្លែ (Kepler's Laws)\n1. **ច្បាប់ទី ១ (ច្បាប់គន្លង) ៖** ភពទាំងអស់វិលជុំវិញព្រះអាទិត្យតាមគន្លងរាងពងក្រពើ (Ellipse) ដោយមានព្រះអាទិត្យស្ថិតនៅត្រង់ចំណុចកំណុំមួយ។\n2. **ច្បាប់ទី ២ (ច្បាប់ផ្ទៃក្រឡា) ៖** កាំវ៉ិចទ័រភ្ជាប់ពីព្រះអាទិត្យទៅភពមួយខ្វសបានផ្ទៃក្រឡាស្មើៗគ្នាក្នុងរយៈពេលស្មើគ្នា ($dA/dt = \\text{const}$)។\n3. **ច្បាប់ទី ៣ (ច្បាប់ខួប) ៖** ការ៉េនៃខួបវិលជុំវិញព្រះអាទិត្យ ($T$) សមាមាត្រនឹងគូបនៃកន្លះអ័ក្សធំ ($a$) នៃគន្លង៖\n$$\\frac{T^2}{a^3} = \\frac{4\\pi^2}{G M_S} = \\text{const}$$\n\n## ២. ចំណាត់ថ្នាក់ភពក្នុងប្រព័ន្ធព្រះអាទិត្យ\n- **ភពដី (Terrestrial) ៖** ពុធ សុក្រ ផែនដី អង្គារ (មានផ្ទៃរឹង ដង់ស៊ីតេខ្ពស់)។\n- **ភពឧស្ម័នយក្ស (Jovian) ៖** ព្រហស្បតិ៍ សៅរ៍ អ៊ុយរ៉ានុស ណិបទូន (មាឌធំ សម្បូរឧស្ម័ន H2, He)។",
     body_en: "## Kepler's Laws & Planetary Science\nElliptical orbital paths, equal area sweeping in equal time, and T^2 / a^3 harmonic constant relationship. Contrasting inner rocky terrestrial planets with outer gas giants.",
+  },
+
+  // ============================================================================
+  // GRADE 12 — PHYSICS (MoEYS 2020 Chapters 1, 3 & 4 Additions)
+  // ============================================================================
+  {
+    id: "les-g12-phys-16",
+    objectiveId: "G12-PHYS-C1-L1",
+    grade: 12,
+    sort_order: 16,
+    title_km: "ទ្រឹស្ដីស៊ីនេទិចនៃឧស្ម័ន (Kinetic Theory of Gases)",
+    title_en: "Kinetic Theory of Gases",
+    summary_km: "សមីការឧស្ម័នបរិសុទ្ធ PV = nRT សម្ពាធម៉ូលេគុល និងថាមពលស៊ីនេទិចមធ្យម Ec = (3/2)kBT",
+    summary_en: "Ideal gas law PV = nRT, molecular pressure, RMS speed, and average translational kinetic energy Ec = (3/2)kBT",
+    xp_reward: 50,
+    estimated_minutes: 25,
+    subject: SUBJECT_METADATA.physics,
+    quiz: { id: "quiz-g12-phys-16" },
+    body_km: `## គោលបំណងសិក្សា និងចំណេះដឹងមុន
+- **មុននឹងរៀនមេរៀននេះ៖** ចេះខ្នាតសីតុណ្ហភាពកែលវិន $T(\\text{K}) = t(^\\circ\\text{C}) + 273$ និងចំនួនម៉ូល $n = \\frac{m}{M}$។
+- **គោលបំណង៖** អនុវត្តសមីការភាពនៃឧស្ម័នបរិសុទ្ធ និងគណនាថាមពលស៊ីនេទិចមធ្យមនៃម៉ូលេគុលឧស្ម័ន។
+
+## ១. សមីការឧស្ម័នបរិសុទ្ធ និងថាមពលម៉ូលេគុល
+- **សមីការឧស្ម័នបរិសុទ្ធ៖** $PV = nRT = \\frac{m}{M}RT$ ($R = 8.31\\text{ J/(mol}\\cdot\\text{K)}$)
+- **ថាមពលស៊ីនេទិចមធ្យមក្នុង ១ ម៉ូលេគុល៖** $\\overline{E}_c = \\frac{3}{2}k_B T$ ($k_B = 1.38 \\times 10^{-23}\\text{ J/K}$)
+- **ថាមពលក្នុងនៃឧស្ម័នម៉ូណូអាតូម៖** $U = \\frac{3}{2}nRT$
+
+## ២. ឧទាហរណ៍គំរូ (ScienceKH Original)
+- **គណនាថាមពលក្នុង៖** ឧស្ម័នអេល្យូម $n = 2\\text{ mol}$ នៅសីតុណ្ហភាព $T = 300\\text{ K}$ ($R = 8.31$)៖ $U = \\frac{3}{2}(2)(8.31)(300) = 7{,}479\\text{ J}$។
+
+## ៣. សង្ខេបមេរៀន
+- ត្រូវបំប្លែងសីតុណ្ហភាពទៅ **កែលវិន ($\\text{K}$)** និងសម្ពាធទៅ **ប៉ាស្កាល់ ($\\text{Pa}$)** មុនជំនួសចូល $PV = nRT$។
+
+> **ប្រភពយោង (Layer 1 Curriculum):** រូបវិទ្យា ថ្នាក់ទី ១២ (MoEYS 2020, ISBN 9-789-995-001-155) — ជំពូក 1 ៖ 1. ទ្រឹស្ដីស៊ីនេទិចនៃឧស្ម័ន (ទំព័រ 2–11)។`,
+    body_en: `## Learning Objectives & Prerequisites
+- **Prerequisites:** Kelvin scale $T(\\text{K}) = t(^\\circ\\text{C}) + 273$ and moles $n = m/M$.
+- **Objectives:** Apply the ideal gas equation $PV = nRT$ and relate temperature to molecular kinetic energy.
+
+## 1. Core Equations
+- **Ideal Gas Law:** $PV = nRT$ ($R = 8.31\\text{ J/(mol}\\cdot\\text{K)}$)
+- **Mean Molecular Kinetic Energy:** $\\overline{E}_c = \\frac{3}{2}k_B T$
+- **Internal Energy (Monatomic):** $U = \\frac{3}{2}nRT$
+
+## 2. Worked Example (ScienceKH Original)
+For $2\\text{ mol}$ of helium at $T = 300\\text{ K}$: $U = \\frac{3}{2}(2)(8.31)(300) = 7{,}479\\text{ J}$.
+
+## 3. Lesson Summary
+- Always convert temperature to Kelvin ($\\text{K}$) and pressure to Pascals ($\\text{Pa}$).
+
+> **Reference (Layer 1 Curriculum):** MoEYS Grade 12 Physics (2020 Edition, ISBN 9-789-995-001-155) — Chapter 1, Section 1 (pp. 2–11).`,
+  },
+
+  {
+    id: "les-g12-phys-17",
+    objectiveId: "G12-PHYS-C1-L2",
+    grade: 12,
+    sort_order: 17,
+    title_km: "ច្បាប់ទី១ ទែម៉ូឌីណាមិច",
+    title_en: "First Law of Thermodynamics",
+    summary_km: "បម្រែបម្រួលថាមពលក្នុង ΔU = Q + W លំនាំអ៊ីសូបារ អ៊ីសូករ អ៊ីសូទែម និងអាដ្យាបាទិច",
+    summary_en: "Energy conservation ΔU = Q + W, isobaric, isochoric, isothermal, and adiabatic thermodynamic processes",
+    xp_reward: 50,
+    estimated_minutes: 25,
+    subject: SUBJECT_METADATA.physics,
+    quiz: { id: "quiz-g12-phys-17" },
+    body_km: `## គោលបំណងសិក្សា និងចំណេះដឹងមុន
+- **មុននឹងរៀនមេរៀននេះ៖** ចេះទ្រឹស្តីស៊ីនេទិចនៃឧស្ម័ន (មេរៀនទី ១៦)។
+- **គោលបំណង៖** អនុវត្តច្បាប់ទី ១ ទែម៉ូឌីណាមិច និងកំណត់សញ្ញានៃកម្ដៅ $Q$ និងកម្មន្ត $W$។
+
+## ១. ច្បាប់ទី ១ និងលំនាំពិសេសទាំង ៤
+$$\\Delta U = Q + W$$
+*(ឬ $\\Delta U = Q - W_{\\text{by gas}}$ ដោយ $W_{\\text{by gas}} = P\\Delta V$ ក្នុងលំនាំអ៊ីសូបារ)*
+- **អ៊ីសូករ ($V$ ថេរ)៖** $W = 0 \\implies \\Delta U = Q$
+- **អ៊ីសូទែម ($T$ ថេរ)៖** $\\Delta U = 0 \\implies Q = W_{\\text{by gas}}$
+- **អាដ្យាបាទិច ($Q = 0$)៖** $\\Delta U = W$
+
+## ២. ឧទាហរណ៍គំរូ (ScienceKH Original)
+- ឧស្ម័នស្រូបកម្ដៅ $Q = 500\\text{ J}$ និងរីកមាឌបំពេញកម្មន្ត $W_{\\text{by gas}} = 200\\text{ J}$ នោះ $\\Delta U = 500 - 200 = +300\\text{ J}$។
+
+## ៣. សង្ខេបមេរៀន
+- ពិនិត្យអនុសញ្ញាសញ្ញាជានិច្ច៖ ឧស្ម័ន **ស្រូបកម្ដៅ** $Q > 0$; ឧស្ម័ន **រីកមាឌ** ធ្វើកម្មន្តចេញក្រៅ $W_{\\text{by gas}} > 0$។
+
+> **ប្រភពយោង (Layer 1 Curriculum):** រូបវិទ្យា ថ្នាក់ទី ១២ (MoEYS 2020, ISBN 9-789-995-001-155) — ជំពូក 1 ៖ 2. ច្បាប់ទី១ ទែម៉ូឌីណាមិច (ទំព័រ 12–25)។`,
+    body_en: `## Learning Objectives & Prerequisites
+- **Prerequisites:** Kinetic theory of gases (Lesson 16).
+- **Objectives:** Apply energy conservation $\\Delta U = Q - W_{\\text{by gas}}$ across isobaric, isochoric, isothermal, and adiabatic processes.
+
+## 1. First Law & Thermodynamic Processes
+- **Isochoric ($\\Delta V = 0$):** $W = 0 \\implies \\Delta U = Q$
+- **Isothermal ($\\Delta T = 0$):** $\\Delta U = 0 \\implies Q = W_{\\text{by gas}}$
+- **Adiabatic ($Q = 0$):** $\\Delta U = -W_{\\text{by gas}}$
+
+## 2. Worked Example (ScienceKH Original)
+A gas absorbs $Q = 500\\text{ J}$ and expands doing $W_{\\text{by gas}} = 200\\text{ J}$ of work: $\\Delta U = 500 - 200 = +300\\text{ J}$.
+
+## 3. Lesson Summary
+- Heat added to the gas increases $U$; work done by the gas during expansion decreases $U$.
+
+> **Reference (Layer 1 Curriculum):** MoEYS Grade 12 Physics (2020 Edition, ISBN 9-789-995-001-155) — Chapter 1, Section 2 (pp. 12–25).`,
+  },
+
+  {
+    id: "les-g12-phys-18",
+    objectiveId: "G12-PHYS-C1-L3",
+    grade: 12,
+    sort_order: 18,
+    title_km: "ម៉ាស៊ីនកម្ដៅ និងទិន្នផលកាណូ (Heat Engines)",
+    title_en: "Heat Engines & Carnot Efficiency",
+    summary_km: "វដ្តកាណូ កម្មន្តម៉ាស៊ីន W = Q_H - Q_C ទិន្នផល e = W / Q_H និងទិន្នផលអតិបរមា e_max = 1 - T_C / T_H",
+    summary_en: "Thermal engines, net work W = Q_H - Q_C, actual efficiency e = W/Q_H, and Carnot limit e_max = 1 - T_C/T_H",
+    xp_reward: 50,
+    estimated_minutes: 25,
+    subject: SUBJECT_METADATA.physics,
+    quiz: { id: "quiz-g12-phys-18" },
+    body_km: `## គោលបំណងសិក្សា និងចំណេះដឹងមុន
+- **មុននឹងរៀនមេរៀននេះ៖** ចេះច្បាប់ទី ១ ទែម៉ូឌីណាមិច (មេរៀនទី ១៧)។
+- **គោលបំណង៖** គណនាកម្មន្តម៉ាស៊ីនកម្ដៅ ទិន្នផលពិត និងទិន្នផលអតិបរមាកាណូ។
+
+## ១. រូបមន្តម៉ាស៊ីនកម្ដៅ
+- **កម្មន្តមេកានិច៖** $W = Q_H - Q_C$ ($Q_H$ កម្ដៅស្រូបពីប្រភពក្ដៅ, $Q_C$ កម្ដៅបញ្ចេញទៅប្រភពត្រជាក់)
+- **ទិន្នផលពិត៖** $e = \\frac{W}{Q_H} = 1 - \\frac{Q_C}{Q_H}$
+- **ទិន្នផលកាណូ (អតិបរមា)៖** $e_{\\max} = 1 - \\frac{T_C}{T_H}$ ($T$ គិតជា **កែលវិន**!)
+
+## ២. ឧទាហរណ៍គំរូ (ScienceKH Original)
+- ម៉ាស៊ីនកាណូដំណើរការចន្លោះ $T_H = 600\\text{ K}$ និង $T_C = 300\\text{ K}$៖ $e_{\\max} = 1 - \\frac{300}{600} = 0.50 = 50\\%$។
+
+## ៣. សង្ខេបមេរៀន
+- គ្មានម៉ាស៊ីនកម្ដៅណាមានទិន្នផល $100\\%$ ឡើយ ហើយ $T_C, T_H$ ត្រូវគិតជា $\\text{K}$ ជានិច្ច!
+
+> **ប្រភពយោង (Layer 1 Curriculum):** រូបវិទ្យា ថ្នាក់ទី ១២ (MoEYS 2020, ISBN 9-789-995-001-155) — ជំពូក 1 ៖ 3. ម៉ាស៊ីន (ទំព័រ 26–42)។`,
+    body_en: `## Learning Objectives & Prerequisites
+- **Prerequisites:** First Law of Thermodynamics (Lesson 17).
+- **Objectives:** Calculate net work, thermal efficiency, and the Carnot efficiency limit.
+
+## 1. Core Formulas
+- **Work Output:** $W = Q_H - Q_C$
+- **Thermal Efficiency:** $e = \\frac{W}{Q_H} = 1 - \\frac{Q_C}{Q_H}$
+- **Carnot Limit:** $e_{\\max} = 1 - \\frac{T_C}{T_H}$ ($T$ in **Kelvin**)
+
+## 2. Worked Example (ScienceKH Original)
+A Carnot engine operating between $T_H = 600\\text{ K}$ and $T_C = 300\\text{ K}$ has maximum efficiency $e_{\\max} = 1 - \\frac{300}{600} = 50\\%$.
+
+## 3. Lesson Summary
+- No heat engine can reach $100\\%$ efficiency, and Carnot temperatures must be in Kelvin.
+
+> **Reference (Layer 1 Curriculum):** MoEYS Grade 12 Physics (2020 Edition, ISBN 9-789-995-001-155) — Chapter 1, Section 3 (pp. 26–42).`,
+  },
+
+  {
+    id: "les-g12-phys-19",
+    objectiveId: "G12-PHYS-C3-L1",
+    grade: 12,
+    sort_order: 19,
+    title_km: "ដែនម៉ាញេទិច និងកម្លាំងម៉ាញេទិច (Laplace & Lorentz)",
+    title_en: "Magnetic Fields & Forces (Laplace & Lorentz)",
+    summary_km: "ដែនម៉ាញេទិច B របស់ចរន្តត្រង់ និងសូលេណូអ៊ីត កម្លាំងឡាប្លាស F = BIL sin α និងកម្លាំងឡូរ៉ង់ F = qvB sin α",
+    summary_en: "Magnetic field B of straight wires and solenoids, Laplace force on conductors, and Lorentz force on moving charges",
+    xp_reward: 50,
+    estimated_minutes: 25,
+    subject: SUBJECT_METADATA.physics,
+    quiz: { id: "quiz-g12-phys-19" },
+    body_km: `## គោលបំណងសិក្សា និងចំណេះដឹងមុន
+- **មុននឹងរៀនមេរៀននេះ៖** ចេះចរន្តអគ្គិសនី និងផលគុណវ៉ិចទ័រ។
+- **គោលបំណង៖** គណនាដែនម៉ាញេទិច $B$ និងកម្លាំងម៉ាញេទិចលើខ្សែចម្លង និងបន្ទុកផ្លាស់ទី។
+
+## ១. រូបមន្តដែន និងកម្លាំងម៉ាញេទិច
+- **ចរន្តត្រង់វែង៖** $B = 2 \\times 10^{-7} \\frac{I}{r}$ ($\\text{T}$) | **សូលេណូអ៊ីត៖** $B = 4\\pi \\times 10^{-7} n I$
+- **កម្លាំងឡាប្លាស (លើខ្សែចម្លង)៖** $F = B I L \\sin\\alpha$
+- **កម្លាំងឡូរ៉ង់ (លើបន្ទុក $q$)៖** $F = |q| v B \\sin\\alpha$ (កាំគន្លងរង្វង់ $R = \\frac{mv}{|q|B}$)
+
+## ២. ឧទាហរណ៍គំរូ (ScienceKH Original)
+- ខ្សែចម្លងប្រវែង $L = 0.5\\text{ m}$ មានចរន្ត $I = 4\\text{ A}$ ដាក់កែង ($\\alpha = 90^\\circ$) ក្នុងដែន $B = 0.2\\text{ T}$៖ $F = 0.2 \\times 4 \\times 0.5 \\times 1 = 0.4\\text{ N}$។
+
+## ៣. សង្ខេបមេរៀន
+- កម្លាំងម៉ាញេទិចស្មើសូន្យពេលចរន្ត ឬល្បឿន **ស្រប** នឹងខ្សែដែន $\\vec{B}$ ($\\sin 0^\\circ = 0$)។
+
+> **ប្រភពយោង (Layer 1 Curriculum):** រូបវិទ្យា ថ្នាក់ទី ១២ (MoEYS 2020, ISBN 9-789-995-001-155) — ជំពូក 3 ៖ 1. ដែននិងកម្លាំងម៉ាញេទិច (ទំព័រ 96–117)។`,
+    body_en: `## Learning Objectives & Prerequisites
+- **Prerequisites:** Electric currents and right-hand vector rules.
+- **Objectives:** Compute magnetic fields $B$ and magnetic forces on current-carrying wires and moving charges.
+
+## 1. Core Equations
+- **Long straight wire:** $B = 2 \\times 10^{-7}\\frac{I}{r}$ | **Solenoid:** $B = \\mu_0 n I$
+- **Laplace Force:** $F = B I L \\sin\\alpha$ | **Lorentz Force:** $F = |q|vB\\sin\\alpha$
+
+## 2. Worked Example (ScienceKH Original)
+A $0.5\\text{ m}$ wire carrying $I = 4\\text{ A}$ perpendicular to $B = 0.2\\text{ T}$ experiences $F = 0.2 \\times 4 \\times 0.5 = 0.4\\text{ N}$.
+
+## 3. Lesson Summary
+- Magnetic force vanishes when motion or current is parallel to $\\vec{B}$.
+
+> **Reference (Layer 1 Curriculum):** MoEYS Grade 12 Physics (2020 Edition, ISBN 9-789-995-001-155) — Chapter 3, Section 1 (pp. 96–117).`,
+  },
+
+  {
+    id: "les-g12-phys-20",
+    objectiveId: "G12-PHYS-C3-L2",
+    grade: 12,
+    sort_order: 20,
+    title_km: "អាំងឌុចស្យុងអេឡិចត្រូម៉ាញេទិច និងអូតូអាំងឌុចស្យុង",
+    title_en: "Electromagnetic Induction & Self-Induction",
+    summary_km: "ភ្លុចម៉ាញេទិច Φ = BS cos α ច្បាប់ Faraday-Lenz e = -ΔΦ/Δt អាំងឌុចតង់ L និងថាមពលម៉ាញេទិច",
+    summary_en: "Magnetic flux Φ = BS cos α, Faraday-Lenz law e = -N ΔΦ/Δt, self-inductance L, and magnetic energy (1/2)LI²",
+    xp_reward: 50,
+    estimated_minutes: 25,
+    subject: SUBJECT_METADATA.physics,
+    quiz: { id: "quiz-g12-phys-20" },
+    body_km: `## គោលបំណងសិក្សា និងចំណេះដឹងមុន
+- **មុននឹងរៀនមេរៀននេះ៖** ចេះដែនម៉ាញេទិច $B$ (មេរៀនទី ១៩)។
+- **គោលបំណង៖** គណនាភ្លុចម៉ាញេទិច $\\Phi$, កម្លាំងអគ្គិសនីចលករអាំងឌ្វី $e$ និងថាមពលបូប៊ីន។
+
+## ១. ច្បាប់ Faraday-Lenz និងអូតូអាំងឌុចស្យុង
+- **ភ្លុចម៉ាញេទិច៖** $\\Phi = N B S \\cos\\alpha$ ($\\text{Wb}$)
+- **ច្បាប់ Faraday-Lenz៖** $e = -\\frac{\\Delta \\Phi}{\\Delta t}$ (សញ្ញាដកបញ្ជាក់ថាចរន្តអាំងឌ្វី **ប្រឆាំង** នឹងបម្រែបម្រួលភ្លុច)
+- **អូតូអាំងឌុចស្យុង៖** $e = -L\\frac{\\Delta i}{\\Delta t}$ និង **ថាមពលម៉ាញេទិច៖** $E_L = \\frac{1}{2}L I^2$
+
+## ២. ឧទាហរណ៍គំរូ (ScienceKH Original)
+- បូប៊ីនមានអាំងឌុចតង់ $L = 0.4\\text{ H}$ ឆ្លងកាត់ដោយចរន្ត $I = 5\\text{ A}$ ផ្ទុកថាមពល $E_L = \\frac{1}{2}(0.4)(5^2) = 5\\text{ J}$។
+
+## ៣. សង្ខេបមេរៀន
+- ចរន្តអាំងឌ្វីកើតឡើង **លុះត្រាតែមានបម្រែបម្រួលភ្លុច $\\Delta\\Phi \\ne 0$**។
+
+> **ប្រភពយោង (Layer 1 Curriculum):** រូបវិទ្យា ថ្នាក់ទី ១២ (MoEYS 2020, ISBN 9-789-995-001-155) — ជំពូក 3 ៖ 2–3. អាំងឌុចស្យុង និងអូតូអាំងឌុចស្យុង (ទំព័រ 118–157)។`,
+    body_en: `## Learning Objectives & Prerequisites
+- **Prerequisites:** Magnetic fields (Lesson 19).
+- **Objectives:** Compute magnetic flux, induced EMF via Faraday-Lenz's law, and magnetic energy stored in an inductor.
+
+## 1. Core Equations
+- **Magnetic Flux:** $\\Phi = N B S \\cos\\alpha$ ($\\text{Wb}$)
+- **Faraday-Lenz Law:** $e = -\\frac{\\Delta \\Phi}{\\Delta t}$
+- **Self-Induction & Energy:** $e = -L\\frac{\\Delta i}{\\Delta t}$, $E_L = \\frac{1}{2}L I^2$
+
+## 2. Worked Example (ScienceKH Original)
+An inductor $L = 0.4\\text{ H}$ carrying $I = 5\\text{ A}$ stores $E_L = \\frac{1}{2}(0.4)(25) = 5\\text{ J}$.
+
+## 3. Lesson Summary
+- Induced EMF exists only while magnetic flux is changing ($\\Delta\\Phi \\ne 0$).
+
+> **Reference (Layer 1 Curriculum):** MoEYS Grade 12 Physics (2020 Edition, ISBN 9-789-995-001-155) — Chapter 3, Sections 2–3 (pp. 118–157).`,
+  },
+
+  {
+    id: "les-g12-phys-21",
+    objectiveId: "G12-PHYS-C4-L1",
+    grade: 12,
+    sort_order: 21,
+    title_km: "រូបវិទ្យានៃអង្គធាតុរឹង (Solid-State & Semiconductors)",
+    title_en: "Solid-State Physics & Semiconductors",
+    summary_km: "បង់ថាមពលនៃអង្គធាតុចម្លង អ៊ីសូឡង់ និងសឺមីកុងឌុចទ័រ (ប្រភេទ N និង P) និងឌីយ៉ូត P-N",
+    summary_en: "Energy bands in conductors, insulators, and semiconductors (n-type and p-type doping, p-n junction diodes)",
+    xp_reward: 45,
+    estimated_minutes: 22,
+    subject: SUBJECT_METADATA.physics,
+    quiz: { id: "quiz-g12-phys-21" },
+    body_km: `## គោលបំណងសិក្សា និងចំណេះដឹងមុន
+- **មុននឹងរៀនមេរៀននេះ៖** ស្គាល់អេឡិចត្រុង និងរចនាសម្ព័ន្ធអាតូម។
+- **គោលបំណង៖** បែងចែកអង្គធាតុចម្លង អ៊ីសូឡង់ សឺមីកុងឌុចទ័រ និងគោលការណ៍សន្ទះ P-N។
+
+## ១. បង់ថាមពល និងសឺមីកុងឌុចទ័រ
+- **អង្គធាតុចម្លង (Conductor):** បង់វ៉ាឡង់ និងបង់ចម្លងជាន់គ្នា ($E_g = 0$)។
+- **អ៊ីសូឡង់ (Insulator):** គម្លាតថាមពល $E_g$ ធំខ្លាំង ($> 5\\text{ eV}$)។
+- **សឺមីកុងឌុចទ័រ (Semiconductor, $\\text{Si, Ge}$):** $E_g$ តូច ($\\approx 1\\text{ eV}$)៖
+  - **ប្រភេទ N:** បន្ថែមធាតុវ៉ាឡង់ ៥ ($\\text{P, As}$) $\\rightarrow$ ផ្ទុក **អេឡិចត្រុង** ជាភាគច្រើន។
+  - **ប្រភេទ P:** បន្ថែមធាតុវ៉ាឡង់ ៣ ($\\text{B, Al}$) $\\rightarrow$ ផ្ទុក **ប្រហោង ($+$)** ជាភាគច្រើន។
+
+## ២. សង្ខេបមេរៀន
+- សន្ទះ P-N (Diode) អនុញ្ញាតឱ្យចរន្តឆ្លងកាត់តែ **ទិសដៅមួយ** (ប៉ូលត្រង់ Forward Bias)។
+
+> **ប្រភពយោង (Layer 1 Curriculum):** រូបវិទ្យា ថ្នាក់ទី ១២ (MoEYS 2020, ISBN 9-789-995-001-155) — ជំពូក 4 ៖ 1. រូបវិទ្យានៃអង្គធាតុរឹង (ទំព័រ 200–213)។`,
+    body_en: `## Learning Objectives & Prerequisites
+- **Prerequisites:** Atomic electrons and basic DC circuits.
+- **Objectives:** Distinguish conductors, insulators, and semiconductors via band gaps, and explain n/p doping and diodes.
+
+## 1. Energy Bands & Doping
+- **Conductors:** Overlapping valence and conduction bands. **Insulators:** Large band gap $E_g > 5\\text{ eV}$.
+- **Semiconductors ($\\text{Si}, \\text{Ge}$):** Small gap ($\\approx 1\\text{ eV}$). Group V dopants create **n-type** (electrons); Group III dopants create **p-type** (holes).
+
+## 2. Lesson Summary
+- A p-n junction diode conducts current in one direction (forward bias) and blocks reverse bias.
+
+> **Reference (Layer 1 Curriculum):** MoEYS Grade 12 Physics (2020 Edition, ISBN 9-789-995-001-155) — Chapter 4, Section 1 (pp. 200–213).`,
+  },
+
+  {
+    id: "les-g12-phys-22",
+    objectiveId: "G12-PHYS-C4-L2",
+    grade: 12,
+    sort_order: 22,
+    title_km: "ទម្រង់អាតូម និងវិសាលគមបញ្ចេញ (Atomic Structure)",
+    title_en: "Atomic Structure & Bohr Energy Levels",
+    summary_km: "គំរូអាតូម Bohr កម្រិតថាមពល En = -13.6/n² eV និងការបញ្ចេញ-ស្រូបហ្វូតុង ΔE = hf",
+    summary_en: "Bohr atomic model, quantized hydrogen energy levels En = -13.6/n² eV, and photon emission/absorption ΔE = hf",
+    xp_reward: 50,
+    estimated_minutes: 24,
+    subject: SUBJECT_METADATA.physics,
+    quiz: { id: "quiz-g12-phys-22" },
+    body_km: `## គោលបំណងសិក្សា និងចំណេះដឹងមុន
+- **មុននឹងរៀនមេរៀននេះ៖** ចេះថាមពលហ្វូតុង $E = hf = \\frac{hc}{\\lambda}$ (មេរៀនទី ៥)។
+- **គោលបំណង៖** គណនាកម្រិតថាមពលអាតូមអ៊ីដ្រូសែន និងប្រវែងរលកពន្លឺពេលអេឡិចត្រុងផ្លាស់ប្តូរគន្លង។
+
+## ១. គំរូអាតូម Bohr (អ៊ីដ្រូសែន)
+- **ថាមពលកម្រិតទី $n$៖** $E_n = -\\frac{13.6}{n^2}\\text{ eV}$ ($n = 1, 2, 3, \\dots$)
+- **ការផ្លាស់ទីកម្រិត៖** $\\Delta E = E_{\\text{ខ្ពស់}} - E_{\\text{ទាប}} = hf = \\frac{hc}{\\lambda}$
+
+## ២. ឧទាហរណ៍គំរូ (ScienceKH Original)
+- អេឡិចត្រុងធ្លាក់ពី $n = 2$ ($-3.4\\text{ eV}$) មក $n = 1$ ($-13.6\\text{ eV}$) បញ្ចេញហ្វូតុងថាមពល $\\Delta E = -3.4 - (-13.6) = 10.2\\text{ eV}$។
+
+## ៣. សង្ខេបមេរៀន
+- $n = 1$ ជា **សភាពគ្រឹះ (Ground State)** មានថាមពលទាបបំផុត ($-13.6\\text{ eV}$)។
+
+> **ប្រភពយោង (Layer 1 Curriculum):** រូបវិទ្យា ថ្នាក់ទី ១២ (MoEYS 2020, ISBN 9-789-995-001-155) — ជំពូក 4 ៖ 2. ទម្រង់អាតូម (ទំព័រ 214–223)។`,
+    body_en: `## Learning Objectives & Prerequisites
+- **Prerequisites:** Photon energy $E = hf = hc/\\lambda$ (Lesson 5).
+- **Objectives:** Calculate Bohr hydrogen energy levels and emitted photon energy during orbital transitions.
+
+## 1. Bohr Model Equations
+- **Energy Levels:** $E_n = -\\frac{13.6}{n^2}\\text{ eV}$ ($n = 1, 2, 3, \\dots$)
+- **Transition:** $\\Delta E = E_m - E_n = hf = \\frac{hc}{\\lambda}$
+
+## 2. Worked Example (ScienceKH Original)
+Transition from $n = 2$ ($-3.4\\text{ eV}$) to $n = 1$ ($-13.6\\text{ eV}$) emits a photon of $\\Delta E = 10.2\\text{ eV}$.
+
+## 3. Lesson Summary
+- $n = 1$ is the ground state ($-13.6\\text{ eV}$); jumping up absorbs a photon, dropping down emits one.
+
+> **Reference (Layer 1 Curriculum):** MoEYS Grade 12 Physics (2020 Edition, ISBN 9-789-995-001-155) — Chapter 4, Section 2 (pp. 214–223).`,
+  },
+
+  {
+    id: "les-g12-phys-23",
+    objectiveId: "G12-PHYS-C4-L4",
+    grade: 12,
+    sort_order: 23,
+    title_km: "ភាគល្អិតនៃផង់ (Elementary Particles)",
+    title_en: "Elementary Particles & Fundamental Forces",
+    summary_km: "ក្វាក (Quarks) ឡិបតុង (Leptons) បូសុង (Bosons) អង្គធាតុប្រឆាំង និងកម្លាំងគ្រឹះទាំង ៤ ក្នុងធម្មជាតិ",
+    summary_en: "Standard Model overview: quarks, leptons, force-carrier bosons, antimatter, and the four fundamental forces",
+    xp_reward: 45,
+    estimated_minutes: 20,
+    subject: SUBJECT_METADATA.physics,
+    quiz: { id: "quiz-g12-phys-23" },
+    body_km: `## គោលបំណងសិក្សា និងចំណេះដឹងមុន
+- **មុននឹងរៀនមេរៀននេះ៖** ស្គាល់ប្រូតុង ណឺត្រុង និងអេឡិចត្រុង (មេរៀនទី ១៤–១៥)។
+- **គោលបំណង៖** ស្គាល់ភាគល្អិតគ្រឹះ (Quarks, Leptons, Bosons) និងកម្លាំងគ្រឹះទាំង ៤។
+
+## ១. គំរូស្តង់ដារ (Standard Model)
+1. **ក្វាក (Quarks):** ផ្គុំបង្កើតជាប្រូតុង ($uud$, បន្ទុក $+1$) និងណឺត្រុង ($udd$, បន្ទុក $0$)។
+2. **ឡិបតុង (Leptons):** រួមមាន អេឡិចត្រុង ($e^-$) និងណឺទ្រីណូ ($\\nu$)។
+3. **បូសុង (Bosons):** ភាគល្អិតនាំកម្លាំង (ហ្វូតុង $\\gamma$, ក្លូអុង $g$, $W^\\pm, Z^0$)។
+
+## ២. កម្លាំងគ្រឹះទាំង ៤ ក្នុងធម្មជាតិ
+- **កម្លាំងនុយក្លេអ៊ែរខ្លាំង** (ចងភ្ជាប់ក្វាក/ស្នូល) · **កម្លាំងអេឡិចត្រូម៉ាញេទិច** · **កម្លាំងនុយក្លេអ៊ែរខ្សោយ** (បំបែក $\\beta$) · **កម្លាំងទំនាញសកល**។
+
+## ៣. សង្ខេបមេរៀន
+- ប្រូតុង និងណឺត្រុងមិនមែនជាភាគល្អិតតូចបំផុតទេ—វាផ្គុំឡើងពី **ក្វាក (Quarks)** ចំនួន ៣។
+
+> **ប្រភពយោង (Layer 1 Curriculum):** រូបវិទ្យា ថ្នាក់ទី ១២ (MoEYS 2020, ISBN 9-789-995-001-155) — ជំពូក 4 ៖ 4. ភាគល្អិតនៃផង់ (ទំព័រ 234–250)។`,
+    body_en: `## Learning Objectives & Prerequisites
+- **Prerequisites:** Protons, neutrons, and nuclear decay (Lessons 14–15).
+- **Objectives:** Classify quarks, leptons, and gauge bosons, and compare the four fundamental forces.
+
+## 1. Standard Model Building Blocks
+- **Quarks:** Combine into protons ($uud$) and neutrons ($udd$).
+- **Leptons:** Include electrons ($e^-$) and neutrinos ($\\nu$).
+- **Bosons:** Force carriers (photons $\\gamma$, gluons $g$, $W^\\pm, Z^0$).
+
+## 2. Four Fundamental Forces
+Strong nuclear (strongest, short range), Electromagnetic, Weak nuclear (beta decay), and Gravity (weakest, infinite range).
+
+## 3. Lesson Summary
+- Protons and neutrons are composite hadrons built from three quarks each.
+
+> **Reference (Layer 1 Curriculum):** MoEYS Grade 12 Physics (2020 Edition, ISBN 9-789-995-001-155) — Chapter 4, Section 4 (pp. 234–250).`,
+  },
+
+  // ============================================================================
+  // GRADE 12 — CHEMISTRY (MoEYS 2009 Chapters 2 & 5 Additions)
+  // ============================================================================
+  {
+    id: "les-g12-chem-13",
+    objectiveId: "G12-CHEM-C2-L1",
+    grade: 12,
+    sort_order: 13,
+    title_km: "សមាសធាតុក្នុងសូលុយស្យុងទឹក និងកម្លាំងអន្តរម៉ូលេគុល",
+    title_en: "Aqueous Solutions & Intermolecular Forces",
+    summary_km: "អេឡិចត្រូលីតខ្លាំង-ខ្សោយ កំហាប់ម៉ូល សមីការអ៊ីយ៉ុងសម្រួល កម្លាំងឡុងដុង ឌីប៉ូល-ឌីប៉ូល និងសម្ព័ន្ធអ៊ីដ្រូសែន",
+    summary_en: "Strong/weak electrolytes, molarity, net ionic equations, London dispersion, dipole-dipole, and hydrogen bonding",
+    xp_reward: 50,
+    estimated_minutes: 25,
+    subject: SUBJECT_METADATA.chemistry,
+    quiz: { id: "quiz-g12-chem-13" },
+    body_km: `## គោលបំណងសិក្សា និងចំណេះដឹងមុន
+- **មុននឹងរៀនមេរៀននេះ៖** ចេះថ្លឹងសមីការគីមី និងគណនាចំនួនម៉ូល $n = \\frac{m}{M}$។
+- **គោលបំណង៖** បែងចែកអេឡិចត្រូលីត សរសេរសមីការអ៊ីយ៉ុងសម្រួល និងប្រៀបធៀបកម្លាំងអន្តរម៉ូលេគុល។
+
+## ១. អេឡិចត្រូលីត និងសមីការអ៊ីយ៉ុង
+- **អេឡិចត្រូលីតខ្លាំង (Strong Electrolyte):** បំបែកជាអ៊ីយ៉ុង $100\\%$ ក្នុងទឹក (អាស៊ីតខ្លាំង $\\text{HCl}$, បាសខ្លាំង $\\text{NaOH}$, អំបិលរលាយ $\\text{NaCl}$)។
+- **អេឡិចត្រូលីតខ្សោយ៖** បំបែកដោយផ្នែក ($\\text{CH}_3\\text{COOH}, \\text{NH}_3$)។
+- **កំហាប់ម៉ូល៖** $C = \\frac{n}{V}$ ($\\text{mol/L}$ ឬ $\\text{M}$)។
+
+## ២. កម្លាំងអន្តរម៉ូលេគុល (Intermolecular Forces)
+តាមលំដាប់កម្លាំងកើនឡើង៖
+1. **កម្លាំងឡុងដុង (London Dispersion):** មានក្នុងគ្រប់ម៉ូលេគុល កើនតាមម៉ាសម៉ូល ($\\text{CH}_4 < \\text{C}_2\\text{H}_6$)។
+2. **កម្លាំងឌីប៉ូល-ឌីប៉ូល (Dipole-Dipole):** រវាងម៉ូលេគុលប៉ូលែ ($\\text{HCl}$ )។
+3. **សម្ព័ន្ធអ៊ីដ្រូសែន (Hydrogen Bond):** ខ្លាំងបំផុត ពេល $\\text{H}$ ភ្ជាប់នឹង $\\text{F, O, N}$ (ដូចជា $\\text{H}_2\\text{O}, \\text{NH}_3, \\text{HF}$) — ធ្វើឱ្យចំណុចរំពុះខ្ពស់!
+
+## ៣. សង្ខេបមេរៀន
+- ទឹក ($\\text{H}_2\\text{O}$) មានចំណុចរំពុះ $100^\\circ\\text{C}$ ខ្ពស់ជាង $\\text{H}_2\\text{S}$ ដោយសារ **សម្ព័ន្ធអ៊ីដ្រូសែន**។
+
+> **ប្រភពយោង (Layer 1 Curriculum):** គីមីវិទ្យា ថ្នាក់ទី ១២ (MoEYS 2009) — ជំពូក 2 (ទំព័រ 31–54)។`,
+    body_en: `## Learning Objectives & Prerequisites
+- **Prerequisites:** Balancing chemical equations and mole calculations ($n = m/M$).
+- **Objectives:** Classify electrolytes, write net ionic equations, and rank intermolecular forces.
+
+## 1. Electrolytes in Aqueous Solution
+- **Strong Electrolytes:** Dissociate completely ($\\text{HCl}, \\text{NaOH}, \\text{NaCl}$).
+- **Weak Electrolytes:** Ionize partially ($\\text{CH}_3\\text{COOH}, \\text{NH}_3$).
+
+## 2. Intermolecular Forces (Weakest → Strongest)
+1. **London Dispersion:** Present in all molecules; grows with molar mass.
+2. **Dipole-Dipole:** Between polar molecules ($\\text{HCl}$).
+3. **Hydrogen Bonding:** Strongest; occurs when $\\text{H}$ bonds to $\\text{F, O,}$ or $\\text{N}$ ($\\text{H}_2\\text{O}, \\text{NH}_3, \\text{HF}$), raising boiling points.
+
+## 3. Lesson Summary
+- Water boils at $100^\\circ\\text{C}$ largely due to strong intermolecular hydrogen bonding.
+
+> **Reference (Layer 1 Curriculum):** MoEYS Grade 12 Chemistry (2009) — Chapter 2 (pp. 31–54).`,
+  },
+
+  {
+    id: "les-g12-chem-14",
+    objectiveId: "G12-CHEM-C5-L1",
+    grade: 12,
+    sort_order: 14,
+    title_km: "ឧស្ម័ន ច្បាប់ឧស្ម័ន និងសមាសភាពម៉ូលេគុលឧស្ម័ន",
+    title_en: "Gases, Gas Laws & Molecular Composition",
+    summary_km: "ច្បាប់ Boyle (P1V1 = P2V2) ច្បាប់ Charles (V1/T1 = V2/T2) សមីការ PV = nRT និងច្បាប់ Dalton",
+    summary_en: "Boyle's law, Charles's law, ideal gas equation PV = nRT, molar mass from gas density, and Dalton's partial pressures",
+    xp_reward: 50,
+    estimated_minutes: 25,
+    subject: SUBJECT_METADATA.chemistry,
+    quiz: { id: "quiz-g12-chem-14" },
+    body_km: `## គោលបំណងសិក្សា និងចំណេះដឹងមុន
+- **មុននឹងរៀនមេរៀននេះ៖** ចេះសីតុណ្ហភាពកែលវិន $T(\\text{K}) = t(^\\circ\\text{C}) + 273$ និងម៉ាសម៉ូល $M$។
+- **គោលបំណង៖** អនុវត្តច្បាប់ Boyle, Charles, Avogadro, PV = nRT និងសម្ពាធផ្នែក Dalton។
+
+## ១. ច្បាប់ឧស្ម័នសំខាន់ៗ
+- **Boyle ($T$ ថេរ)៖** $P_1 V_1 = P_2 V_2$ | **Charles ($P$ ថេរ)៖** $\\frac{V_1}{T_1} = \\frac{V_2}{T_2}$
+- **ឧស្ម័នបរិសុទ្ធ៖** $PV = nRT$ ($R = 0.0821\\text{ L}\\cdot\\text{atm/(mol}\\cdot\\text{K)}$)
+- **រកម៉ាសម៉ូលពីដង់ស៊ីតេ៖** $M = \\frac{dRT}{P}$ | **Dalton៖** $P_{\\text{សរុប}} = P_1 + P_2 + \\dots$
+
+## ២. ឧទាហរណ៍គំរូ (ScienceKH Original)
+- **ច្បាប់ Boyle៖** ឧស្ម័ន $4\\text{ L}$ នៅសម្ពាធ $1\\text{ atm}$ ត្រូវបានបង្ហាប់ឱ្យសល់ $2\\text{ L}$ នៅ $T$ ថេរ $\\implies P_2 = \\frac{1 \\times 4}{2} = 2\\text{ atm}$។
+
+## ៣. សង្ខេបមេរៀន
+- សីតុណ្ហភាព $T$ ក្នុងគ្រប់ច្បាប់ឧស្ម័នត្រូវគិតជា **កែលវិន ($\\text{K}$)** ជានិច្ច!
+
+> **ប្រភពយោង (Layer 1 Curriculum):** គីមីវិទ្យា ថ្នាក់ទី ១២ (MoEYS 2009) — ជំពូក 5 ៖ ឧស្ម័ន (ទំព័រ 149–186)។`,
+    body_en: `## Learning Objectives & Prerequisites
+- **Prerequisites:** Kelvin temperature ($T = t(^\\circ\\text{C}) + 273$) and molar mass $M$.
+- **Objectives:** Apply Boyle's, Charles's, and Ideal Gas laws, compute gas molar mass, and apply Dalton's law of partial pressures.
+
+## 1. Core Gas Laws
+- **Boyle (constant $T$):** $P_1 V_1 = P_2 V_2$ | **Charles (constant $P$):** $\\frac{V_1}{T_1} = \\frac{V_2}{T_2}$
+- **Ideal Gas:** $PV = nRT$ ($R = 0.0821\\text{ L}\\cdot\\text{atm/(mol}\\cdot\\text{K)}$)
+- **Molar Mass:** $M = \\frac{dRT}{P}$ | **Dalton:** $P_{\\text{total}} = P_1 + P_2 + \\dots$
+
+## 2. Worked Example (ScienceKH Original)
+Compressing $4\\text{ L}$ of gas at $1\\text{ atm}$ down to $2\\text{ L}$ at constant $T$ gives $P_2 = \\frac{1 \\times 4}{2} = 2\\text{ atm}$.
+
+## 3. Lesson Summary
+- Always convert temperatures to **Kelvin ($\\text{K}$)** before using gas law equations.
+
+> **Reference (Layer 1 Curriculum):** MoEYS Grade 12 Chemistry (2009) — Chapter 5: Gases (pp. 149–186).`,
+  },
+
+  {
+    id: "les-g12-bio-12",
+    grade: 12,
+    sort_order: 12,
+    title_km: "ស៊ីមណូស្ពែម (Gymnosperms)",
+    title_en: "Gymnosperms: Naked-Seed Plants & Conifer Life Cycle",
+    summary_km: "លក្ខណៈទូទៅនៃរុក្ខជាតិស៊ីមណូស្ពែម កោណញី-កោណឈ្មោល និងវដ្តជីវិតនៃដើមស្រល់",
+    summary_en: "Characteristics of gymnosperms, male and female cones, pollination, and conifer alternation of generations",
+    xp_reward: 45,
+    estimated_minutes: 22,
+    subject: SUBJECT_METADATA.biology,
+    quiz: { id: "quiz-g12-bio-12" },
+    body_km: `## ១. លក្ខណៈពិសេសនៃស៊ីមណូស្ពែម (Gymnosperms)
+**ស៊ីមណូស្ពែម** គឺជារុក្ខជាតិមានសរសៃនាំ និងបន្តពូជដោយ **គ្រាប់គ្មានសំបកផ្លែការពារ (Naked Seeds)** ៖
+- ពួកវាមិនមានផ្កាពិតប្រាកដ និងផ្លែដូចអង់ស្យូស្ពែមទេ ប៉ុន្តែមាន **កោណ (Cones)** ជាសរីរាង្គបន្តពូជ។
+- ឧទាហរណ៍នៅកម្ពុជា ៖ ដើមស្រល់ ($Pinus$) ដើមប្រង់ ($Cycas$)។
+
+## ២. កោណឈ្មោល កោណញី និងការបន្តពូជ (ScienceKH Original)
+- **កោណឈ្មោល ៖** តូច ផលិតលម្អងផ្កា (Pollen grains) ដែលហើរតាមខ្យល់។
+- **កោណញី ៖** ធំ រឹង ផ្ទុកអូវុលនៅលើស្រកា។ ក្រោយការបង្កកំណើត អូវុលលូតលាស់ជា **គ្រាប់** ដែលមានស្លាបតូចងាយហើរតាមខ្យល់។
+
+## ៣. សង្ខេបមេរៀន
+- ស៊ីមណូស្ពែមពឹងផ្អែកលើ **ខ្យល់** សម្រាប់ដំណើរលម្អង និងការសាយភាយគ្រាប់។
+
+> **ប្រភពយោង (Layer 1 Curriculum):** ជីវវិទ្យា ថ្នាក់ទី ១២ (MoEYS 2020) — ជំពូក 1 ៖ ស៊ីមណូស្ពែមនិងអង់ស្យូស្ពែម (ទំព័រ 2–7)។`,
+    body_en: `## 1. Key Traits of Gymnosperms
+**Gymnosperms** are vascular plants that produce **naked seeds** not enclosed within an ovary or fruit:
+- Instead of true flowers, they bear reproductive **cones**.
+- Examples include pines ($Pinus$) and cycads ($Cycas$).
+
+## 2. Cones & Life Cycle (ScienceKH Original)
+- **Male cones** produce wind-dispersed pollen grains.
+- **Female cones** house ovules on woody scales; after fertilization, ovules develop into winged seeds dispersed by wind.
+
+## 3. Lesson Summary
+- Gymnosperms rely primarily on **wind** for pollination and seed dispersal.
+
+> **Reference (Layer 1 Curriculum):** MoEYS Grade 12 Biology (2020) — Chapter 1: Gymnosperms & Angiosperms (pp. 2–7).`,
+  },
+
+  {
+    id: "les-g12-bio-13",
+    grade: 12,
+    sort_order: 13,
+    title_km: "អង់ស្យូស្ពែម (Angiosperms)",
+    title_en: "Angiosperms: Flowering Plants, Double Fertilization & Monocots/Dicots",
+    summary_km: "រចនាសម្ព័ន្ធផ្កា ការបង្កកំណើតទ្វេ (Double Fertilization) និងការប្រៀបធៀបរុក្ខជាតិម៉ូណូកូទីលេដូន និងឌីកូទីលេដូន",
+    summary_en: "Floral anatomy, double fertilization forming diploid zygote and triploid endosperm, and monocot vs dicot comparison",
+    xp_reward: 50,
+    estimated_minutes: 25,
+    subject: SUBJECT_METADATA.biology,
+    quiz: { id: "quiz-g12-bio-13" },
+    body_km: `## ១. ផ្កា និងការបង្កកំណើតទ្វេ (Double Fertilization)
+**អង់ស្យូស្ពែម** គឺជារុក្ខជាតិមានផ្កា និងមានគ្រាប់ការពារនៅក្នុង **ផ្លែ** ៖
+- **កេសរឈ្មោល (Stamen) ៖** ផលិតលម្អង (មានស្នូលបន្តពូជ $2$)។
+- **កេសរញី (Pistil) ៖** មានស្ទិចម៉ាត កអូវែ និងអូវែផ្ទុកអូវុល។
+- **ការបង្កកំណើតទ្វេ ៖**
+  1. ស្នូលឈ្មោលទី ១ ($n$) + អូអូស្វែ ($n$) $\\rightarrow$ **ស៊ីហ្កូត ($2n$)** (លូតលាស់ជាអំប្រ៊ីយ៉ុង)។
+  2. ស្នូលឈ្មោលទី ២ ($n$) + ស្នូលប៉ូលែទាំងពីរ ($2n$) $\\rightarrow$ **អាល់ប៊ុយមែន ($3n$)** (អាហារបម្រុង)។
+
+## ២. ម៉ូណូកូទីលេដូន និងឌីកូទីលេដូន (ScienceKH Original)
+| លក្ខណៈ | ម៉ូណូកូទីលេដូន (Monocot) | ឌីកូទីលេដូន (Dicot) |
+|---|---|---|
+| **កូទីលេដូន** | $1$ (ឧ. ស្រូវ ពោត) | $2$ (ឧ. សណ្តែក ស្វាយ) |
+| **ទ្រនុងស្លឹក** | ស្រប | បែកខ្នែងជាបណ្តាញ |
+| **ត្របកផ្កា** | ពហុគុណនៃ $3$ | ពហុគុណនៃ $4$ ឬ $5$ |
+
+## ៣. សង្ខេបមេរៀន
+- ការបង្កកំណើតទ្វេផ្តល់ **ស៊ីហ្កូត $2n$** និង **អាល់ប៊ុយមែន $3n$**។
+
+> **ប្រភពយោង (Layer 1 Curriculum):** ជីវវិទ្យា ថ្នាក់ទី ១២ (MoEYS 2020) — ជំពូក 1 ៖ ស៊ីមណូស្ពែមនិងអង់ស្យូស្ពែម (ទំព័រ 8–20)។`,
+    body_en: `## 1. Flower Structure & Double Fertilization
+**Angiosperms** are flowering plants whose seeds are enclosed within a fruit:
+1. Sperm nucleus 1 ($n$) + Egg ($n$) $\\rightarrow$ **Zygote ($2n$)**
+2. Sperm nucleus 2 ($n$) + 2 Polar nuclei ($2n$) $\\rightarrow$ **Endosperm ($3n$)**
+
+## 2. Monocots vs Dicots (ScienceKH Original)
+- **Monocots** (rice, corn): 1 cotyledon, parallel leaf veins, floral parts in multiples of 3.
+- **Dicots** (beans, mango): 2 cotyledons, netted leaf veins, floral parts in multiples of 4 or 5.
+
+## 3. Lesson Summary
+- Double fertilization is unique to angiosperms, yielding a $2n$ embryo and $3n$ endosperm.
+
+> **Reference (Layer 1 Curriculum):** MoEYS Grade 12 Biology (2020) — Chapter 1: Gymnosperms & Angiosperms (pp. 8–20).`,
+  },
+
+  {
+    id: "les-g12-bio-14",
+    grade: 12,
+    sort_order: 14,
+    title_km: "ដំណឹកនាំ និងការលូតលាស់នៅក្នុងរុក្ខជាតិ",
+    title_en: "Transport & Growth in Plants: Xylem, Phloem & Meristems",
+    summary_km: "ដំណឹកនាំទឹកតាមស៊ីឡែម ដំណឹកនាំរុក្ខរសចម្អិនតាមផ្លូអែម ជាលិកាលូតលាស់ និងការលូតលាស់បឋម-បន្ទាប់",
+    summary_en: "Xylem water transport via transpiration-cohesion, phloem translocation, apical/lateral meristems, and growth rings",
+    xp_reward: 45,
+    estimated_minutes: 24,
+    subject: SUBJECT_METADATA.biology,
+    quiz: { id: "quiz-g12-bio-14" },
+    body_km: `## ១. ប្រព័ន្ធដំណឹកនាំក្នុងរុក្ខជាតិ
+1. **ស៊ីឡែម (Xylem) ៖** ដឹកនាំ **ទឹក និងអំបិលខនិជ** ពីឫសឡើងទៅស្លឹកតាមទិសតែមួយ (ឡើងលើ) ដោយសារកម្លាំងទាញពីការរំភាយចំហាយទឹក (Transpiration) និងភាពស្អិតជាប់នៃម៉ូលេគុលទឹក។
+2. **ផ្លូអែម (Phloem) ៖** ដឹកនាំ **ស្ករសាកាហ្វូស និងសារធាតុសរីរាង្គ** ពីស្លឹក (ប្រភព) ទៅកាន់ឫស ផ្លែ និងផ្នែកលូតលាស់ (ទីកន្លែងស្តុក)។
+
+## ២. ជាលិកាលូតលាស់ (Meristems) (ScienceKH Original)
+- **ការលូតលាស់បឋម (Primary Growth) ៖** កើតនៅចុងឫស និងចុងដើម (Apical Meristem) ធ្វើឱ្យរុក្ខជាតិលូត **វែង**។
+- **ការលូតលាស់បន្ទាប់ (Secondary Growth) ៖** កើតនៅកាំប៊ីយ៉ូម (Cambium) ធ្វើឱ្យដើមរុក្ខជាតិរីក **ធំទទឹង** និងបង្កើតរង្វង់អាយុ (Annual Rings)។
+
+## ៣. សង្ខេបមេរៀន
+- ស៊ីឡែមដឹកនាំទឹកឡើងលើ; ផ្លូអែមដឹកនាំអាហារគ្រប់ទិសដៅ។
+
+> **ប្រភពយោង (Layer 1 Curriculum):** ជីវវិទ្យា ថ្នាក់ទី ១២ (MoEYS 2020) — ជំពូក 2 ៖ ការលូតលាស់និងតំណបរំញោចរុក្ខជាតិ (ទំព័រ 22–37)។`,
+    body_en: `## 1. Vascular Transport
+- **Xylem:** Unidirectional upward transport of water and minerals driven by transpiration pull and cohesion.
+- **Phloem:** Bidirectional translocation of sugars from photosynthetic sources to sinks.
+
+## 2. Plant Growth (ScienceKH Original)
+- **Primary growth** (apical meristems) increases length at root and shoot tips.
+- **Secondary growth** (vascular cambium) increases stem girth and forms annual rings.
+
+## 3. Lesson Summary
+- Xylem moves water upward; phloem distributes organic nutrients throughout the plant.
+
+> **Reference (Layer 1 Curriculum):** MoEYS Grade 12 Biology (2020) — Chapter 2: Plant Growth & Tropism (pp. 22–37).`,
+  },
+
+  {
+    id: "les-g12-bio-15",
+    grade: 12,
+    sort_order: 15,
+    title_km: "តំណបរំញោច និងអ័រម៉ូនរុក្ខជាតិ (Tropisms & Plant Hormones)",
+    title_en: "Plant Responses, Tropisms & Phytohormones",
+    summary_km: "តំណបពន្លឺ តំណបទំនាញផែនដី តំណបប៉ះ និងតួនាទីអ័រម៉ូន អុកស៊ីន ជីបេរេលីន ស៊ីតូគីនីន អេទីឡែន និងអាស៊ីតអាប់ស៊ីស៊ិច",
+    summary_en: "Phototropism, gravitropism, thigmotropism, and the five major plant hormones (Auxin, Gibberellin, Cytokinin, Ethylene, ABA)",
+    xp_reward: 45,
+    estimated_minutes: 24,
+    subject: SUBJECT_METADATA.biology,
+    quiz: { id: "quiz-g12-bio-15" },
+    body_km: `## ១. តំណបរុក្ខជាតិ (Tropisms)
+- **តំណបពន្លឺ (Phototropism) ៖** ដើមលូតលាស់ងាករកពន្លឺ ($+$) ដោយសារអ័រម៉ូន **អុកស៊ីន (Auxin)** ប្រមូលផ្តុំនៅផ្នែកងងឹត ជំរុញឱ្យកោសិកាលូតវែង។
+- **តំណបទំនាញ (Gravitropism) ៖** ឫសដុះចុះក្រោម ($+$) និងដើមដុះឡើងលើ ($-$)។
+- **តំណបប៉ះ (Thigmotropism) ៖** ដៃរុក្ខជាតិវល្លិរុំព័ទ្ធជុំវិញបង្គោល។
+
+## ២. អ័រម៉ូនរុក្ខជាតិសំខាន់ៗទាំង ៥ (ScienceKH Original)
+1. **អុកស៊ីន (Auxin) ៖** ពន្លូតកោសិកា និងលូតលាស់ចុងដើម។
+2. **ជីបេរេលីន (Gibberellins) ៖** ជំរុញដំណុះគ្រាប់ និងពន្លូតថ្នាំងដើម។
+3. **ស៊ីតូគីនីន (Cytokinins) ៖** ជំរុញចំណែកកោសិកា និងពន្យារភាពចាស់នៃស្លឹក។
+4. **អេទីឡែន (Ethylene) ៖** អ័រម៉ូនឧស្ម័នជំរុញឱ្យ **ផ្លែទុំ** និងស្លឹកជ្រុះ។
+5. **អាស៊ីតអាប់ស៊ីស៊ិច (ABA) ៖** ជំរុញភាពសម្រាកនៃគ្រាប់ និងបិទស្តូម៉ាតពេលរាំងស្ងួត។
+
+## ៣. សង្ខេបមេរៀន
+- អុកស៊ីនគ្រប់គ្រងតំណបពន្លឺ; អេទីឡែនជំរុញការទុំផ្លែឈើ; ABA ជួយរុក្ខជាតិទប់ទល់នឹងគ្រោះរាំងស្ងួត។
+
+> **ប្រភពយោង (Layer 1 Curriculum):** ជីវវិទ្យា ថ្នាក់ទី ១២ (MoEYS 2020) — ជំពូក 2 ៖ ការលូតលាស់និងតំណបរំញោចរុក្ខជាតិ (ទំព័រ 38–54)។`,
+    body_en: `## 1. Plant Tropisms
+- **Phototropism:** Shoots bend toward light as **auxin** accumulates on the shaded side.
+- **Gravitropism:** Roots grow downward ($+$) while shoots grow upward ($-$).
+
+## 2. Major Phytohormones (ScienceKH Original)
+- **Auxin:** Cell elongation. **Gibberellins:** Seed germination. **Cytokinins:** Cell division.
+- **Ethylene:** Fruit ripening (gaseous hormone). **Abscisic Acid (ABA):** Seed dormancy & stomatal closure.
+
+## 3. Lesson Summary
+- Hormones coordinate growth, directional tropisms, ripening, and drought stress responses.
+
+> **Reference (Layer 1 Curriculum):** MoEYS Grade 12 Biology (2020) — Chapter 2: Plant Growth & Tropism (pp. 38–54).`,
+  },
+
+  {
+    id: "les-g12-bio-16",
+    grade: 12,
+    sort_order: 16,
+    title_km: "តម្រូវប្រសាទ (Nervous Coordination)",
+    title_en: "Nervous System: Neurons, Action Potentials & Synapses",
+    summary_km: "រចនាសម្ព័ន្ធណឺរ៉ូន ដំណើរអាំងភ្លុចប្រសាទ ស៊ីណាប់ ខួរក្បាល ខួរឆ្អឹងខ្នង និងតម្រូវរ៉េផ្លិច",
+    summary_en: "Neuron anatomy, resting and action potentials, synaptic neurotransmitters, CNS (brain & spinal cord), and reflex arcs",
+    xp_reward: 50,
+    estimated_minutes: 26,
+    subject: SUBJECT_METADATA.biology,
+    quiz: { id: "quiz-g12-bio-16" },
+    body_km: `## ១. ណឺរ៉ូន និងអាំងភ្លុចប្រសាទ
+- **ណឺរ៉ូន (Neuron) ៖** ផ្សំពីដង់ឌ្រីត (ទទួលរំញោច) តួកោសិកា និងអាក់សូន (បញ្ជូនអាំងភ្លុច)។
+- **តង់ស្យុងសម្រាក ៖** ប្រហែល $-70\\text{ mV}$ នៅខាងក្នុងភ្នាសកោសិកា។
+- **តង់ស្យុងសកម្មភាព (Action Potential) ៖** អ៊ីយ៉ុង $\\text{Na}^+$ ហូរចូលក្នុងភ្នាស (បំបែកប៉ូល) រួច $\\text{K}^+$ ហូរចេញ (បង្កើតប៉ូលឡើងវិញ)។
+- **ស៊ីណាប់ (Synapse) ៖** បញ្ជូនសញ្ញាពីណឺរ៉ូនមួយទៅមួយទៀតតាមរយៈ **សារធាតុបញ្ជូនប្រសាទ (Neurotransmitters)** ដូចជា Acetylcholine។
+
+## ២. ប្រព័ន្ធប្រសាទកណ្តាល និងរ៉េផ្លិច (ScienceKH Original)
+- **ខួរក្បាល (Brain) ៖** ខួរធំ (គិត ចងចាំ) ខួរតូច (លំនឹង ចលនា) ខួរកញ្ចឹងក (ដង្ហើម ចង្វាក់បេះដូង)។
+- **ធ្នូរ៉េផ្លិច ៖** ធ្មួលវិញ្ញាណ $\\rightarrow$ ណឺរ៉ូនវិញ្ញាណ $\\rightarrow$ ខួរឆ្អឹងខ្នង $\\rightarrow$ ណឺរ៉ូនចលករ $\\rightarrow$ សរីរាង្គប្រតិកម្ម (សាច់ដុំ)។
+
+## ៣. សង្ខេបមេរៀន
+- អាំងភ្លុចប្រសាទធ្វើដំណើរតាមអាក់សូនជាចរន្តអគ្គិសនី និងឆ្លងស៊ីណាប់ជាសញ្ញាគីមី។
+
+> **ប្រភពយោង (Layer 1 Curriculum):** ជីវវិទ្យា ថ្នាក់ទី ១២ (MoEYS 2020) — ជំពូក 3 ៖ តម្រូវផ្សេងៗរបស់សារពាង្គកាយ (ទំព័រ 56–75)។`,
+    body_en: `## 1. Neurons & Nerve Impulses
+- **Action Potential:** Rapid $\\text{Na}^+$ influx (depolarization) followed by $\\text{K}^+$ efflux (repolarization) from a $-70\\text{ mV}$ resting potential.
+- **Synapse:** Chemical neurotransmitters carry the signal across the synaptic cleft.
+
+## 2. CNS & Reflex Arc (ScienceKH Original)
+- **Brain:** Cerebrum (cognition), Cerebellum (balance), Medulla oblongata (breathing/heart rate).
+- **Reflex Arc:** Receptor $\\rightarrow$ Sensory neuron $\\rightarrow$ Spinal cord $\\rightarrow$ Motor neuron $\\rightarrow$ Effector.
+
+## 3. Lesson Summary
+- Electrical impulses travel along axons and convert to chemical signals at synapses.
+
+> **Reference (Layer 1 Curriculum):** MoEYS Grade 12 Biology (2020) — Chapter 3: Coordination in Organisms (pp. 56–75).`,
+  },
+
+  {
+    id: "les-g12-bio-17",
+    grade: 12,
+    sort_order: 17,
+    title_km: "សរីរាង្គវិញ្ញាណ (Sensory Organs)",
+    title_en: "Sensory Organs: Vision, Hearing, Smell, Taste & Touch",
+    summary_km: "រចនាសម្ព័ន្ធភ្នែក និងកោសិកាកោណ-ដំបង រចនាសម្ព័ន្ធត្រចៀក និងលំនឹង ព្រមទាំងធ្មួលក្លិន រសជាតិ និងស្បែក",
+    summary_en: "Eye anatomy (rods and cones in retina), ear mechanics (cochlea and semicircular canals), and chemoreceptors/mechanoreceptors",
+    xp_reward: 45,
+    estimated_minutes: 24,
+    subject: SUBJECT_METADATA.biology,
+    quiz: { id: "quiz-g12-bio-17" },
+    body_km: `## ១. ភ្នែក និងគំហើញ (Photoreceptors)
+- **កញ្ចក់ភ្នែក (Cornea) និងកែវភ្នែក (Lens) ៖** បំបែរពន្លឺឱ្យធ្លាក់ចំ **រេទីន (Retina)**។
+- **កោសិកាដំបង (Rods) ៖** ទទួលពន្លឺខ្សោយ (មើលឃើញស-ខ្មៅនៅពេលយប់)។
+- **កោសិកាកោណ (Cones) ៖** ទទួលពន្លឺខ្លាំង និងបែងចែក **ពណ៌** (ក្រហម បៃតង ខៀវ)។
+
+## ២. ត្រចៀក និងវិញ្ញាណផ្សេងទៀត (ScienceKH Original)
+- **ការស្តាប់ ៖** រលកសំឡេងរំញ័រក្រដាសត្រចៀក $\\rightarrow$ ឆ្អឹងតូចទាំង ៣ (ញញួរ ទ្រនាប់ ឆ្អឹងឈ្នាន់) $\\rightarrow$ កោសិការោមក្នុង **ខ្យងត្រចៀក (Cochlea)**។
+- **លំនឹង ៖** បំពង់ពាក់កណ្តាលរង្វង់ (Semicircular Canals) ដឹងពីចលនាវិលនៃក្បាល។
+- **ក្លិន និងរសជាតិ ៖** ជាធ្មួលគីមី (Chemoreceptors) នៅក្នុងច្រមុះ និងអណ្តាត។
+
+## ៣. សង្ខេបមេរៀន
+- សរីរាង្គវិញ្ញាណបំប្លែងរំញោចពន្លឺ សំឡេង គីមី និងសម្ពាធ ទៅជាអាំងភ្លុចប្រសាទបញ្ជូនទៅខួរក្បាល។
+
+> **ប្រភពយោង (Layer 1 Curriculum):** ជីវវិទ្យា ថ្នាក់ទី ១២ (MoEYS 2020) — ជំពូក 3 ៖ តម្រូវផ្សេងៗរបស់សារពាង្គកាយ (ទំព័រ 76–95)។`,
+    body_en: `## 1. The Eye & Vision
+- Light focuses onto the **retina**, where **rods** detect dim light and **cones** detect color.
+
+## 2. Hearing, Balance & Chemical Senses (ScienceKH Original)
+- **Hearing:** Tympanic membrane $\\rightarrow$ ossicles $\\rightarrow$ hair cells in the **cochlea**.
+- **Balance:** Semicircular canals detect rotational motion.
+- **Smell & Taste:** Chemoreceptors detect airborne and dissolved molecules.
+
+## 3. Lesson Summary
+- Sensory receptors transduce physical or chemical stimuli into nerve impulses.
+
+> **Reference (Layer 1 Curriculum):** MoEYS Grade 12 Biology (2020) — Chapter 3: Coordination in Organisms (pp. 76–95).`,
+  },
+
+  {
+    id: "les-g12-bio-18",
+    grade: 12,
+    sort_order: 18,
+    title_km: "ប្រព័ន្ធអង់ដូគ្រីន និងអ័រម៉ូន (Endocrine System)",
+    title_en: "Endocrine System: Hormones & Homeostatic Feedback",
+    summary_km: "ក្រពេញគ្មានបំពង់ អ៊ីប៉ូភីស ទីរ៉ូអ៊ីត លំពែង (អាំងស៊ុយលីន-គ្លុយកាកុង) ក្រពេញលើតម្រងនោម និងយន្តការត្រឡប់អវិជ្ជមាន",
+    summary_en: "Ductless endocrine glands, pituitary, thyroid, pancreas (insulin vs glucagon), adrenal glands, and negative feedback loops",
+    xp_reward: 50,
+    estimated_minutes: 25,
+    subject: SUBJECT_METADATA.biology,
+    quiz: { id: "quiz-g12-bio-18" },
+    body_km: `## ១. អ័រម៉ូន និងក្រពេញអង់ដូគ្រីនសំខាន់ៗ
+**អ័រម៉ូន** ជាសារធាតុគីមីដែលបញ្ចេញដោយក្រពេញគ្មានបំពង់ចូលទៅក្នុង **ចរន្តឈាម** ៖
+- **ក្រពេញអ៊ីប៉ូភីស (Pituitary) ៖** ក្រពេញមេ បញ្ចេញអ័រម៉ូនលូតលាស់ (GH) និងអ័រម៉ូនបញ្ជាក្រពេញផ្សេងទៀត។
+- **ក្រពេញទីរ៉ូអ៊ីត (Thyroid) ៖** បញ្ចេញទីរ៉ុកស៊ីន (Thyroxine) គ្រប់គ្រងមេតាបូលីស។
+- **លំពែង (Pancreas) ៖**
+  - **អាំងស៊ុយលីន (Insulin) ៖** បញ្ចុះជាតិស្ករក្នុងឈាម (បំប្លែងគ្លុយកូសទៅជាគ្លីកូសែន)។
+  - **គ្លុយកាកុង (Glucagon) ៖** បង្កើនជាតិស្ករក្នុងឈាម (បំបែកគ្លីកូសែនទៅជាគ្លុយកូស)។
+- **ក្រពេញលើតម្រងនោម (Adrenal) ៖** បញ្ចេញអាដ្រេណាលីនពេលភ័យ ឬមានអាសន្ន។
+
+## ២. លំនឹងសារពាង្គកាយ (Negative Feedback) (ScienceKH Original)
+ពេលជាតិស្ករក្នុងឈាមឡើងខ្ពស់ក្រោយបាយ $\\rightarrow$ លំពែងបញ្ចេញ **អាំងស៊ុយលីន** $\\rightarrow$ កោសិកាស្រូបយកគ្លុយកូស $\\rightarrow$ កម្រិតស្ករចុះមកធម្មតាវិញ។
+
+## ៣. សង្ខេបមេរៀន
+- ប្រព័ន្ធអង់ដូគ្រីនរក្សាលំនឹងក្នុងខ្លួនតាមរយៈអ័រម៉ូន និងយន្តការត្រឡប់អវិជ្ជមាន។
+
+> **ប្រភពយោង (Layer 1 Curriculum):** ជីវវិទ្យា ថ្នាក់ទី ១២ (MoEYS 2020) — ជំពូក 3 ៖ តម្រូវផ្សេងៗរបស់សារពាង្គកាយ (ទំព័រ 96–116)។`,
+    body_en: `## 1. Key Endocrine Glands & Hormones
+- **Pituitary:** Master gland secreting GH and tropic hormones.
+- **Thyroid:** Thyroxine regulates metabolic rate.
+- **Pancreas:** **Insulin** lowers blood glucose; **Glucagon** raises blood glucose.
+- **Adrenal:** Adrenaline mediates fight-or-flight responses.
+
+## 2. Negative Feedback Homeostasis (ScienceKH Original)
+Elevated blood glucose triggers insulin release, promoting cellular uptake and glycogen storage until glucose returns to normal.
+
+## 3. Lesson Summary
+- Endocrine hormones travel via the bloodstream to regulate homeostasis slowly and sustainably.
+
+> **Reference (Layer 1 Curriculum):** MoEYS Grade 12 Biology (2020) — Chapter 3: Coordination in Organisms (pp. 96–116).`,
+  },
+
+  {
+    id: "les-g12-bio-19",
+    grade: 12,
+    sort_order: 19,
+    title_km: "អាស៊ីតអាមីណេ និងប្រូតេអ៊ីន (Amino Acids & Proteins)",
+    title_en: "Amino Acids, Peptide Bonds & Protein Structure",
+    summary_km: "រចនាសម្ព័ន្ធអាស៊ីតអាមីណេ ២០ ប្រភេទ សម្ព័ន្ធប៉ិបទីត និងទម្រង់ ៤ កម្រិតរបស់ប្រូតេអ៊ីន ព្រមទាំងនាទីក្នុងសារពាង្គកាយ",
+    summary_en: "General amino acid structure, peptide bond condensation, primary-to-quaternary protein folding, and biological roles",
+    xp_reward: 45,
+    estimated_minutes: 24,
+    subject: SUBJECT_METADATA.biology,
+    quiz: { id: "quiz-g12-bio-19" },
+    body_km: `## ១. អាស៊ីតអាមីណេ និងសម្ព័ន្ធប៉ិបទីត
+- ប្រូតេអ៊ីនកើតពីម៉ូណូមែហៅថា **អាស៊ីតអាមីណេ** (មាន $20$ ប្រភេទ) ដែលមានរូបមន្តទូទៅ $\\text{H}_2\\text{N}-\\text{CH}(R)-\\text{COOH}$។
+- អាស៊ីតអាមីណេពីរភ្ជាប់គ្នាដោយ **សម្ព័ន្ធប៉ិបទីត ($-\\text{CO}-\\text{NH}-$)** ដោយបញ្ចេញម៉ូលេគុលទឹក $\\text{H}_2\\text{O}$ មួយ។
+
+## ២. ទម្រង់ ៤ កម្រិត និងនាទីប្រូតេអ៊ីន (ScienceKH Original)
+1. **ទម្រង់បឋម ៖** លំដាប់អាស៊ីតអាមីណេជាច្រវាក់ត្រង់។
+2. **ទម្រង់បន្ទាប់ ៖** រមួលអាល់ហ្វា ($\\alpha$-helix) ឬផ្នត់បេតា ($\\beta$-sheet)។
+3. **ទម្រង់ទីបី ៖** រូបរាង 3D ជាក់លាក់ (កំណត់មុខងារប្រូតេអ៊ីន)។
+4. **ទម្រង់ទីបួន ៖** ច្រវាក់ប៉ូលីប៉ិបទីតច្រើនផ្គុំគ្នា (ឧ. អេម៉ូក្លូប៊ីនមាន $4$ ច្រវាក់)។
+- **ការខូចទ្រង់ទ្រាយ (Denaturation) ៖** កម្តៅខ្លាំង ឬ pH ខ្លាំងបំផ្លាញរូបរាង 3D នៃប្រូតេអ៊ីន។
+
+## ៣. សង្ខេបមេរៀន
+- រូបរាង 3D នៃប្រូតេអ៊ីនកំណត់មុខងាររបស់វា (ទ្រទ្រង់ ដឹកនាំ ការពារ កាតាលីករ)។
+
+> **ប្រភពយោង (Layer 1 Curriculum):** ជីវវិទ្យា ថ្នាក់ទី ១២ (MoEYS 2020) — ជំពូក 4 ៖ នាទីរបស់ប្រូតេអ៊ីនក្នុងសារពាង្គកាយ (ទំព័រ 118–131)។`,
+    body_en: `## 1. Amino Acids & Peptide Bonds
+- 20 standard amino acids link via **peptide bonds** ($-\\text{CO}-\\text{NH}-$) through dehydration synthesis.
+
+## 2. Protein Folding & Denaturation (ScienceKH Original)
+- Primary (sequence) $\\rightarrow$ Secondary ($\\alpha$-helix/$\\beta$-sheet) $\\rightarrow$ Tertiary (3D fold) $\\rightarrow$ Quaternary (multi-subunit, e.g. Hemoglobin).
+- Extreme heat or pH causes **denaturation**, destroying 3D structure and function.
+
+## 3. Lesson Summary
+- A protein's 3D conformation dictates its biological function.
+
+> **Reference (Layer 1 Curriculum):** MoEYS Grade 12 Biology (2020) — Chapter 4: Role of Proteins in Organisms (pp. 118–131).`,
+  },
+
+  {
+    id: "les-g12-bio-20",
+    grade: 12,
+    sort_order: 20,
+    title_km: "អង់ស៊ីម និងកត្តាជះឥទ្ធិពលលើល្បឿនប្រតិកម្ម (Enzymes)",
+    title_en: "Enzymes: Biological Catalysts, Active Site & Kinetics",
+    summary_km: "អង់ស៊ីមជាកាតាលីករជីវៈ គំរូសោនិងកូនសោ (Lock & Key) កត្តាសីតុណ្ហភាព pH និងកំហាប់ស៊ុបស្ត្រាត",
+    summary_en: "Activation energy lowering, enzyme-substrate active site specificity, temperature/pH optima, and enzyme inhibition",
+    xp_reward: 50,
+    estimated_minutes: 25,
+    subject: SUBJECT_METADATA.biology,
+    quiz: { id: "quiz-g12-bio-20" },
+    body_km: `## ១. យន្តការសកម្មភាពនៃអង់ស៊ីម
+- **អង់ស៊ីម (Enzymes)** ជាប្រូតេអ៊ីនកាតាលីករជីវៈ ដែលបង្កើនល្បឿនប្រតិកម្មគីមីក្នុងកោសិកា ដោយ **បន្ថយថាមពលសកម្ម (Activation Energy)** និងមិនបាត់បង់ក្រោយប្រតិកម្មទេ។
+- **ទីតាំងសកម្ម (Active Site) ៖** ចងភ្ជាប់ជាមួយ **ស៊ុបស្ត្រាត (Substrate)** ជាក់លាក់តាមគំរូសោ និងកូនសោ (Lock & Key) ៖
+$$E + S \\rightleftharpoons ES \\rightarrow E + P$$
+
+## ២. កត្តាជះឥទ្ធិពលលើសកម្មភាពអង់ស៊ីម (ScienceKH Original)
+- **សីតុណ្ហភាព ៖** អង់ស៊ីមក្នុងខ្លួនមនុស្សដំណើរការល្អបំផុតនៅ $37^\\circ\\text{C}$។ លើសពី $50^\\circ\\text{C}$ អង់ស៊ីមខូចទ្រង់ទ្រាយ (Denatured)។
+- **pH ៖** អង់ស៊ីមនីមួយៗមាន pH ប្រសើរបំផុតរៀងខ្លួន (ឧ. ប៉ិបស៊ីនក្នុងក្រពះ $\\text{pH} \\approx 2$, អាមីឡាសក្នុងមាត់ $\\text{pH} \\approx 7$)។
+
+## ៣. សង្ខេបមេរៀន
+- អង់ស៊ីមបន្ថយថាមពលសកម្ម មានភាពជាក់លាក់ខ្ពស់ និងរងឥទ្ធិពលពី $T$, $\\text{pH}$ និងកំហាប់ស៊ុបស្ត្រាត។
+
+> **ប្រភពយោង (Layer 1 Curriculum):** ជីវវិទ្យា ថ្នាក់ទី ១២ (MoEYS 2020) — ជំពូក 4 ៖ នាទីរបស់ប្រូតេអ៊ីនក្នុងសារពាង្គកាយ (ទំព័រ 132–144)។`,
+    body_en: `## 1. Enzyme Catalysis
+- Enzymes are protein catalysts that lower **activation energy** without being consumed: $E + S \\rightleftharpoons ES \\rightarrow E + P$.
+- Substrates bind specifically at the enzyme's **active site**.
+
+## 2. Factors Affecting Enzyme Activity (ScienceKH Original)
+- **Temperature:** Human enzymes peak around $37^\\circ\\text{C}$ and denature at high heat.
+- **pH:** Pepsin peaks at $\\text{pH} \\approx 2$, salivary amylase at $\\text{pH} \\approx 7$.
+
+## 3. Lesson Summary
+- Enzyme activity depends on intact 3D active sites, optimal temperature, and optimal pH.
+
+> **Reference (Layer 1 Curriculum):** MoEYS Grade 12 Biology (2020) — Chapter 4: Role of Proteins in Organisms (pp. 132–144).`,
+  },
+
+  {
+    id: "les-g12-bio-21",
+    grade: 12,
+    sort_order: 21,
+    title_km: "ពពួក និងសក្ដានុពលនៃកំណើនពពួក (Populations)",
+    title_en: "Population Ecology: Density, Exponential & Logistic Growth",
+    summary_km: "ដង់ស៊ីតេពពួក កំណើនអ៊ិចស្ប៉ូណង់ស្យែល (J-curve) កំណើនឡូជីស្ទីក (S-curve) និងសមត្ថភាពផ្ទុកបរិស្ថាន K",
+    summary_en: "Population density, birth/death/migration rates, exponential (J) vs logistic (S) growth curves, and carrying capacity K",
+    xp_reward: 45,
+    estimated_minutes: 24,
+    subject: SUBJECT_METADATA.biology,
+    quiz: { id: "quiz-g12-bio-21" },
+    body_km: `## ១. ដង់ស៊ីតេ និងកត្តាកំណត់ពពួក
+- **ពពួក (Population) ៖** ក្រុមឯកត្តៈនៃប្រភេទតែមួយរស់នៅតំបន់តែមួយក្នុងពេលតែមួយ។
+- **ដង់ស៊ីតេពពួក ៖** $D = \\frac{N}{S}$ (ចំនួនឯកត្តៈក្នុងមួយខ្នាតផ្ទៃក្រឡា ឬមាឌ)។
+
+## ២. គំរូកំណើនពពួក (ScienceKH Original)
+1. **កំណើនអ៊ិចស្ប៉ូណង់ស្យែល (ខ្សែកោងរាង $J$) ៖** កើតឡើងពេលធនធានគ្មានដែនកំណត់ ($\\frac{dN}{dt} = rN$)។
+2. **កំណើនឡូជីស្ទីក (ខ្សែកោងរាង $S$) ៖** ពិតប្រាកដក្នុងធម្មជាតិ ព្រោះមានកត្តាកម្រិត (អាហារ ទីជម្រក ជំងឺ) និង **សមត្ថភាពផ្ទុក ($K$)** ៖
+$$\\frac{dN}{dt} = rN\\left(1 - \\frac{N}{K}\\right)$$
+
+## ៣. សង្ខេបមេរៀន
+- ពេលចំនួនពពួក $N$ ខិតជិតសមត្ថភាពផ្ទុក $K$ ល្បឿនកំណើនពពួកនឹងថយចុះមកសូន្យ។
+
+> **ប្រភពយោង (Layer 1 Curriculum):** ជីវវិទ្យា ថ្នាក់ទី ១២ (MoEYS 2020) — ជំពូក 7 ៖ ពពួកនិងសហគមន៍ (ទំព័រ 224–231)។`,
+    body_en: `## 1. Population Density
+- A **population** is a group of conspecifics inhabiting the same area; density is $D = N / S$.
+
+## 2. Growth Models (ScienceKH Original)
+- **Exponential (J-curve):** Unlimited resources, $\\frac{dN}{dt} = rN$.
+- **Logistic (S-curve):** Resource limits impose a carrying capacity $K$: $\\frac{dN}{dt} = rN(1 - N/K)$.
+
+## 3. Lesson Summary
+- Real populations stabilize near carrying capacity $K$ due to limiting factors.
+
+> **Reference (Layer 1 Curriculum):** MoEYS Grade 12 Biology (2020) — Chapter 7: Populations & Communities (pp. 224–231).`,
+  },
+
+  {
+    id: "les-g12-bio-22",
+    grade: 12,
+    sort_order: 22,
+    title_km: "អន្តរអំពើក្នុងចំណោមភាវៈរស់ និងសហគមន៍",
+    title_en: "Community Interactions: Predation, Competition & Symbiosis",
+    summary_km: "ការប្រកួតប្រជែង ការបរបាញ់ (Predation) និងសហជីវិត ៣ ប្រភេទ (Mutualism, Commensalism, Parasitism)",
+    summary_en: "Interspecific competition, predator-prey dynamics, mutualism (+/+), commensalism (+/0), and parasitism (+/-)",
+    xp_reward: 45,
+    estimated_minutes: 22,
+    subject: SUBJECT_METADATA.biology,
+    quiz: { id: "quiz-g12-bio-22" },
+    body_km: `## ១. ប្រភេទអន្តរអំពើក្នុងសហគមន៍
+1. **ការប្រកួតប្រជែង ($-/-$) ៖** ភាវៈរស់ដណ្តើមធនធានដូចគ្នា (អាហារ ទឹក ពន្លឺ)។
+2. **ការបរបាញ់ និងការស៊ីរុក្ខជាតិ ($+/-$) ៖** សត្វរំពា-ចំណី ជួយគ្រប់គ្រងតុល្យភាពពពួក។
+
+## ២. សហជីវិតទាំង ៣ ប្រភេទ (Symbiosis) (ScienceKH Original)
+- **ជីវភាពសមប្រយោជន៍ (Mutualism, $+/+$) ៖** ភាគីទាំងពីរទទួលផលប្រយោជន៍ (ឧ. ឃ្មុំនិងផ្កា, បាក់តេរី Rhizobium ក្នុងឫសសណ្តែក)។
+- **ជីវភាពសំណាង្គ (Commensalism, $+/0$) ៖** ម្ខាងបានផល ម្ខាងទៀតមិនចំណេញមិនខាត (ឧ. អ័រគីដេដុះលើដើមឈើធំ)។
+- **បរាសិតភាព (Parasitism, $+/-$) ៖** បរាសិតបានផល ឯម្ចាស់ផ្ទះខាតបង់ (ឧ. ព្រូនក្នុងពោះវៀន មូស)។
+
+## ៣. សង្ខេបមេរៀន
+- អន្តរអំពើរវាងប្រភេទកំណត់រចនាសម្ព័ន្ធ និងជីវចម្រុះនៃសហគមន៍។
+
+> **ប្រភពយោង (Layer 1 Curriculum):** ជីវវិទ្យា ថ្នាក់ទី ១២ (MoEYS 2020) — ជំពូក 7 ៖ ពពួកនិងសហគមន៍ (ទំព័រ 232–240)។`,
+    body_en: `## 1. Community Interactions
+- **Competition ($-/-$):** Two species vie for the same limiting resource.
+- **Predation ($+/-$):** Predator-prey cycles regulate population sizes.
+
+## 2. Three Types of Symbiosis (ScienceKH Original)
+- **Mutualism ($+/+$):** Bees and flowers; *Rhizobium* in legume roots.
+- **Commensalism ($+/0$):** Orchids growing on tall trees.
+- **Parasitism ($+/-$):** Tapeworms or ticks on hosts.
+
+## 3. Lesson Summary
+- Ecological interactions shape species niches and community stability.
+
+> **Reference (Layer 1 Curriculum):** MoEYS Grade 12 Biology (2020) — Chapter 7: Populations & Communities (pp. 232–240).`,
+  },
+
+  {
+    id: "les-g12-bio-23",
+    grade: 12,
+    sort_order: 23,
+    title_km: "បន្ទេរថាមពលក្នុងស្ថានប្រព័ន្ធ (Energy Flow in Ecosystems)",
+    title_en: "Energy Flow, Food Webs & The 10% Trophic Rule",
+    summary_km: "អ្នកផលិត អ្នកប្រើប្រាស់ អ្នកបំបែក ច្រវាក់អាហារ បណ្តាញអាហារ និងច្បាប់ផ្ទេរថាមពល 10% ក្នុងពីរ៉ាមីតអេកូឡូស៊ី",
+    summary_en: "Producers, consumers, decomposers, food webs, and the 10% trophic energy transfer efficiency rule",
+    xp_reward: 45,
+    estimated_minutes: 22,
+    subject: SUBJECT_METADATA.biology,
+    quiz: { id: "quiz-g12-bio-23" },
+    body_km: `## ១. កម្រិតអាហារ (Trophic Levels)
+- **អ្នកផលិត (Producers) ៖** រុក្ខជាតិបៃតង សារាយ (សំយោគអាហារតាមរស្មីសំយោគ)។
+- **អ្នកប្រើប្រាស់ (Consumers) ៖** សត្វស៊ីរុក្ខជាតិ (កម្រិត ១) សត្វស៊ីសាច់ (កម្រិត ២, ៣)។
+- **អ្នកបំបែក (Decomposers) ៖** បាក់តេរី និងផ្សិត (បំបែកសាកសពឱ្យក្លាយជាសារធាតុខនិជវិញ)។
+
+## ២. ច្បាប់ផ្ទេរថាមពល ១០% (10% Rule) (ScienceKH Original)
+មានតែប្រមាណ **$10\\%$** នៃថាមពលប៉ុណ្ណោះដែលត្រូវបានផ្ទេរពីកម្រិតអាហារមួយទៅកម្រិតអាហារបន្ទាប់ ឯ **$90\\%$** បាត់បង់ជាកម្តៅតាមការដកដង្ហើមកោសិកា ៖
+- ឧ. បើរុក្ខជាតិមានថាមពល $10\\,000\\text{ kcal}$ $\\rightarrow$ សត្វស៊ីរុក្ខជាតិទទួលបាន $1\\,000\\text{ kcal}$ $\\rightarrow$ សត្វស៊ីសាច់កម្រិត ១ ទទួលបាន $100\\text{ kcal}$។
+
+## ៣. សង្ខេបមេរៀន
+- ថាមពលហូរក្នុងទិសតែមួយពីព្រះអាទិត្យ $\\rightarrow$ អ្នកផលិត $\\rightarrow$ អ្នកប្រើប្រាស់ និងបាត់បង់ជាកម្តៅ។
+
+> **ប្រភពយោង (Layer 1 Curriculum):** ជីវវិទ្យា ថ្នាក់ទី ១២ (MoEYS 2020) — ជំពូក 8 ៖ អេកូឡូស៊ី (ទំព័រ 242–245)។`,
+    body_en: `## 1. Trophic Levels
+- **Producers:** Photosynthetic autotrophs.
+- **Consumers:** Herbivores (primary), carnivores (secondary/tertiary).
+- **Decomposers:** Bacteria and fungi recycling dead organic matter.
+
+## 2. The 10% Energy Rule (ScienceKH Original)
+Only $\\sim 10\\%$ of energy transfers to the next trophic level; $90\\%$ is lost as metabolic heat.
+
+## 3. Lesson Summary
+- Energy flows unidirectionally through ecosystems and dissipates as heat at each trophic step.
+
+> **Reference (Layer 1 Curriculum):** MoEYS Grade 12 Biology (2020) — Chapter 8: Ecology (pp. 242–245).`,
+  },
+
+  {
+    id: "les-g12-bio-24",
+    grade: 12,
+    sort_order: 24,
+    title_km: "វដ្តរូបធាតុ (Biogeochemical Cycles)",
+    title_en: "Matter Cycles: Water, Carbon & Nitrogen Cycles",
+    summary_km: "វដ្តទឹក វដ្តកាបូន (រស្មីសំយោគ និងការដកដង្ហើម) និងវដ្តអាសូត (ការភ្ជាប់អាសូតដោយបាក់តេរី និងការបំបែកនីត្រាត)",
+    summary_en: "Hydrologic cycle, carbon cycle (photosynthesis vs respiration/combustion), and nitrogen fixation/nitrification/denitrification",
+    xp_reward: 45,
+    estimated_minutes: 24,
+    subject: SUBJECT_METADATA.biology,
+    quiz: { id: "quiz-g12-bio-24" },
+    body_km: `## ១. វដ្តទឹក និងវដ្តកាបូន
+ខុសពីថាមពល រូបធាតុត្រូវបាន **បង្វិលប្រើឡើងវិញ (Recycled)** ជានិច្ចក្នុងស្ថានប្រព័ន្ធ ៖
+- **វដ្តទឹក ៖** រំហួត (Evaporation) $\\rightarrow$ កំណកអាកាស (Condensation) $\\rightarrow$ ទឹកភ្លៀង (Precipitation)។
+- **វដ្តកាបូន ៖** រស្មីសំយោគស្រូប $\\text{CO}_2$ ពីបរិយាកាស; ការដកដង្ហើម និងការដុតឥន្ធនៈហ្វូស៊ីលបញ្ចេញ $\\text{CO}_2$ ត្រឡប់វិញ។
+
+## ២. វដ្តអាសូត (Nitrogen Cycle) (ScienceKH Original)
+បរិយាកាសមានឧស្ម័ន $\\text{N}_2$ ប្រមាណ $78\\%$ ប៉ុន្តែរុក្ខជាតិមិនអាចស្រូបផ្ទាល់បានទេ ៖
+1. **ការភ្ជាប់អាសូត (Nitrogen Fixation) ៖** បាក់តេរី *Rhizobium* បំប្លែង $\\text{N}_2$ ទៅជាអាម៉ូញ៉ាក់ ($\\text{NH}_3$)។
+2. **នីទ្រីតកម្ម (Nitrification) ៖** បាក់តេរីបំប្លែង $\\text{NH}_4^+$ ទៅជានីទ្រីត ($\\text{NO}_2^-$) និង **នីត្រាត ($\\text{NO}_3^-$)** ដែលរុក្ខជាតិស្រូបយកបាន។
+3. **ដេនីទ្រីតកម្ម (Denitrification) ៖** បាក់តេរីបំប្លែងនីត្រាតត្រឡប់ជាឧស្ម័ន $\\text{N}_2$ វិញ។
+
+## ៣. សង្ខេបមេរៀន
+- វដ្តទឹក កាបូន និងអាសូត ផ្សារភ្ជាប់ភាវៈរស់ជាមួយបរិស្ថានគ្មានជីវិតដើម្បីទ្រទ្រង់ជីវិតលើផែនដី។
+
+> **ប្រភពយោង (Layer 1 Curriculum):** ជីវវិទ្យា ថ្នាក់ទី ១២ (MoEYS 2020) — ជំពូក 8 ៖ អេកូឡូស៊ី (ទំព័រ 246–252)។`,
+    body_en: `## 1. Water & Carbon Cycles
+Unlike energy, matter is continuously **recycled**:
+- **Water:** Evaporation $\\rightarrow$ condensation $\\rightarrow$ precipitation.
+- **Carbon:** Photosynthesis fixes $\\text{CO}_2$; respiration and fossil combustion release $\\text{CO}_2$.
+
+## 2. Nitrogen Cycle (ScienceKH Original)
+- **Nitrogen Fixation:** *Rhizobium* bacteria convert $\\text{N}_2$ to $\\text{NH}_3$.
+- **Nitrification:** Converts ammonium to plant-usable **nitrates ($\\text{NO}_3^-$)**.
+- **Denitrification:** Returns $\\text{N}_2$ gas to the atmosphere.
+
+## 3. Lesson Summary
+- Biogeochemical cycles sustain life by recycling essential elements between biotic and abiotic reservoirs.
+
+> **Reference (Layer 1 Curriculum):** MoEYS Grade 12 Biology (2020) — Chapter 8: Ecology (pp. 246–252).`,
   },
 ];

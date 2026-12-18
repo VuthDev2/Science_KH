@@ -1,79 +1,80 @@
 import { Link } from "@tanstack/react-router";
-import { CheckCircle2, ArrowRight, BookOpen } from "lucide-react";
-import type { LandingCopy } from "./types";
-import { HeroDemoConsole } from "./hero-demo-console";
+import { ArrowRight, BookOpen } from "lucide-react";
+import { ScienceMascot } from "@/components/ui/science-mascot";
 import { sounds } from "@/lib/sound-effects";
 
 interface HeroSectionProps {
-  copy: LandingCopy["hero"];
   isKhmer: boolean;
 }
 
-export function HeroSection({ copy, isKhmer }: HeroSectionProps) {
+export function HeroSection({ isKhmer }: HeroSectionProps) {
   return (
-    <section className="relative overflow-hidden pt-8 pb-14 sm:pt-16 sm:pb-24 bg-white">
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6 sm:space-y-7">
-        {/* Academic Trust Badge */}
-        <div>
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-100/90 border border-slate-200/80 text-xs font-semibold text-slate-700 shadow-2xs">
-            <span className="w-2 h-2 rounded-full bg-emerald-500" />
-            <span>{copy.badge}</span>
+    <section className="bg-white pt-10 pb-16 sm:pt-16 sm:pb-24 border-b border-slate-200/70">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+          {/* Left: Strong Headline, Concise Description, Real CTAs */}
+          <div className="lg:col-span-7 text-center lg:text-left space-y-6">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-xs font-semibold text-emerald-800">
+              <span>{isKhmer ? "សម្រាប់សិស្សកម្ពុជា ថ្នាក់ទី ៧–១២" : "For Cambodian Students · Grades 7–12"}</span>
+            </div>
+
+            <h1 className="text-3xl sm:text-5xl lg:text-[52px] font-black text-slate-900 tracking-tight leading-[1.24] sm:leading-[1.18]">
+              {isKhmer
+                ? "រៀនកាន់តែឆ្លាតវៃ ដើម្បីអនាគតកាន់តែប្រសើរ"
+                : "Learn Smarter for a Brighter Future"}
+            </h1>
+
+            <p className="max-w-xl mx-auto lg:mx-0 text-sm sm:text-base lg:text-lg text-slate-600 leading-relaxed">
+              {isKhmer
+                ? "ScienceKH ជួយសិស្សកម្ពុជាថ្នាក់ទី ៧–១២ ស្វែងយល់មេរៀន ហាត់លំហាត់ វិញ្ញាសាប្រឡងជាតិ និងការពិសោធន៍អន្តរកម្មនៅក្នុងកន្លែងតែមួយ។"
+                : "ScienceKH helps Cambodian students in Grades 7–12 explore lessons, practice exercises, national exam resources, and interactive learning experiences in one place."}
+            </p>
+
+            <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3 pt-1">
+              <Link
+                to="/auth"
+                search={{ mode: "signup" }}
+                onClick={() => sounds.playPop()}
+                className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition-colors cursor-pointer"
+              >
+                <span>{isKhmer ? "ចាប់ផ្តើមរៀន" : "Start Learning"}</span>
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
+              </Link>
+
+              <a
+                href="#curriculum"
+                onClick={() => sounds.playPop()}
+                className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-800 font-bold text-sm border border-slate-300 transition-colors cursor-pointer"
+              >
+                <BookOpen className="w-4 h-4 text-slate-600" />
+                <span>{isKhmer ? "ស្វែងយល់ពីកម្មវិធីសិក្សា" : "Explore Curriculum"}</span>
+              </a>
+            </div>
           </div>
-        </div>
 
-        {/* Clean, High-Contrast Headline */}
-        <h1 className="max-w-3xl mx-auto text-3xl sm:text-5xl lg:text-6xl font-black text-slate-900 tracking-tight leading-tight sm:leading-tight">
-          <span>{copy.titleStart} </span>
-          <span className="text-emerald-600 font-black">{copy.titleHighlight}</span>{" "}
-          <span>{copy.titleEnd}</span>
-        </h1>
-
-        {/* Supporting Subtitle */}
-        <p className="max-w-2xl mx-auto text-sm sm:text-base lg:text-lg text-slate-600 leading-relaxed font-normal px-1">
-          {copy.subtitle}
-        </p>
-
-        {/* Two Solid, Production-Grade Action Buttons */}
-        <div className="flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-4 pt-1 w-full max-w-md sm:max-w-none mx-auto">
-          <Link
-            to="/auth"
-            search={{ mode: "signup" }}
-            onClick={() => sounds.playPop()}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow-sm hover:shadow transition-all duration-150 active:scale-98 cursor-pointer"
-          >
-            <span>{copy.primaryCta}</span>
-            <ArrowRight className="w-4 h-4 text-emerald-400 group-hover:translate-x-1 transition-transform" />
-          </Link>
-
-          <a
-            href="#curriculum"
-            onClick={() => sounds.playPop()}
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 font-bold text-sm border border-slate-200 shadow-2xs hover:border-slate-300 transition-all duration-150 active:scale-98 cursor-pointer"
-          >
-            <BookOpen className="w-4 h-4 text-slate-500" />
-            <span>{copy.secondaryCta}</span>
-          </a>
-        </div>
-
-        {/* Clean Trust Ticks in a Single Row */}
-        <div className="flex flex-col xs:flex-row flex-wrap items-center justify-center gap-3 sm:gap-x-7 text-xs sm:text-sm text-slate-600 font-medium pt-1">
-          <div className="flex items-center gap-1.5">
-            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-            <span>{copy.trustMoEYS}</span>
+          {/* Right: ScienceKH Rabbit Mascot Brand Character */}
+          <div className="lg:col-span-5 flex justify-center lg:justify-end">
+            <div className="w-full max-w-sm rounded-3xl border border-slate-200 bg-[#F8FAFC] p-6 sm:p-8 flex flex-col items-center text-center space-y-4">
+              <ScienceMascot
+                pose="hero"
+                size="xl"
+                interactive
+                isKhmer={isKhmer}
+                speechKm="សួស្តី! តោះចាប់ផ្តើមរៀន!"
+                speechEn="Ready to learn?"
+              />
+              <div className="space-y-1">
+                <p className="text-sm font-bold text-slate-900">
+                  {isKhmer ? "ដំណើរនៃការសិក្សារបស់អ្នក" : "Your Learning Journey"}
+                </p>
+                <p className="text-xs text-slate-600 leading-relaxed">
+                  {isKhmer
+                    ? "យល់មេរៀន · ហាត់លំហាត់ · ត្រៀមប្រឡងជាតិ"
+                    : "Understand concepts · Practice · Prepare for exams"}
+                </p>
+              </div>
+            </div>
           </div>
-          <div className="flex items-center gap-1.5">
-            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-            <span>{copy.trustLevels}</span>
-          </div>
-          <div className="flex items-center gap-1.5">
-            <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
-            <span>{copy.trustBilingual}</span>
-          </div>
-        </div>
-
-        {/* Grounded Interactive Product Console */}
-        <div className="pt-4 max-w-4xl mx-auto">
-          <HeroDemoConsole copy={copy} isKhmer={isKhmer} />
         </div>
       </div>
     </section>

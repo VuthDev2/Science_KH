@@ -1,0 +1,173 @@
+{
+  "id": "phys-pendulum",
+  "slug": "simple-pendulum",
+  "subject": "physics",
+  "gradeRange": [10, 12],
+  "grades": [10, 12],
+  "title": {
+    "km": "ប៉ោលទោល និងការវាស់ទំនាញដី",
+    "en": "Simple Pendulum & Measuring Gravity"
+  },
+  "subtitle": {
+    "km": "សង្កេតលំយោល និងវាស់ខួប T ដោយប្រើនាឡិកាកំណត់ពេលពិត",
+    "en": "Measure oscillation period T with a real stopwatch and determine g"
+  },
+  "objective": {
+    "km": "វាស់ខួបលំយោល T នៃប៉ោលទោលតាមប្រវែងខ្សែ L និងមុំទាញ θ₀ ដើម្បីគណនាតម្លៃសំទុះទំនាញដី g។",
+    "en": "Measure the period T of a simple pendulum across string lengths L and release angles θ₀ to determine gravitational acceleration g."
+  },
+  "topics": ["oscillation", "simple harmonic motion", "gravity", "period", "pendulum"],
+  "tags": {
+    "km": ["ប៉ោល", "ទំនាញដី", "ខួប", "លំយោល", "វាស់", "g"],
+    "en": ["pendulum", "gravity", "measure", "period", "oscillation", "shm"]
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 15,
+  "prerequisites": [
+    { "km": "ចលនាខួប និងឯកតា SI", "en": "Periodic motion & SI units" }
+  ],
+  "apparatus": [
+    { "id": "stand", "name": { "km": "ជើងទម្រ និងគៀប", "en": "Retort Stand & Clamp" } },
+    { "id": "bob", "name": { "km": "ប៉ោលលោហៈ", "en": "Metal Pendulum Bob" } },
+    { "id": "ruler", "name": { "km": "បន្ទាត់ម៉ែត្រ", "en": "Meter Ruler" } },
+    { "id": "protractor", "name": { "km": "រ៉ាប៉ទ័រ", "en": "Protractor" } },
+    { "id": "stopwatch", "name": { "km": "នាឡិកាកំណត់ពេល", "en": "Stopwatch" } }
+  ],
+  "parameters": [
+    {
+      "id": "lengthM",
+      "label": { "km": "ប្រវែងខ្សែ L", "en": "String Length L" },
+      "unit": "m",
+      "min": 0.2,
+      "max": 2.0,
+      "step": 0.05,
+      "defaultValue": 1.0,
+      "precision": 2
+    },
+    {
+      "id": "massKg",
+      "label": { "km": "ម៉ាសប៉ោល m", "en": "Bob Mass m" },
+      "unit": "kg",
+      "min": 0.05,
+      "max": 0.5,
+      "step": 0.05,
+      "defaultValue": 0.1,
+      "precision": 2
+    },
+    {
+      "id": "angleDeg",
+      "label": { "km": "មុំទាញ θ₀", "en": "Release Angle θ₀" },
+      "unit": "°",
+      "min": 2,
+      "max": 75,
+      "step": 1,
+      "defaultValue": 10,
+      "precision": 0
+    },
+    {
+      "id": "gravity",
+      "label": { "km": "ទំនាញ g", "en": "Gravity g" },
+      "unit": "m/s²",
+      "min": 1.6,
+      "max": 24.8,
+      "step": 0.1,
+      "defaultValue": 9.81,
+      "precision": 2
+    },
+    {
+      "id": "damping",
+      "label": { "km": "កម្លាំងទប់ខ្យល់ c", "en": "Air Damping c" },
+      "unit": "1/s",
+      "min": 0,
+      "max": 0.2,
+      "step": 0.01,
+      "defaultValue": 0.02,
+      "precision": 2
+    }
+  ],
+  "measuredQuantities": [
+    {
+      "id": "periodS",
+      "label": { "km": "ខួបលំយោល T", "en": "Period T" },
+      "symbol": "T",
+      "unit": "s",
+      "studentMeasured": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "pend-step-1",
+      "order": 1,
+      "title": { "km": "កំណត់ប្រវែងខ្សែ L = 1.00 m", "en": "Set Length L = 1.00 m" },
+      "instruction": {
+        "km": "ប្រើបន្ទាត់ដើម្បីកំណត់ប្រវែងខ្សែពីចំណុចព្យួរទៅផ្ចិតប៉ោលឱ្យបាន 1.00 m និងមុំទាញតូច (10°)។",
+        "en": "Set string length L to 1.00 m and pull the bob to a small angle (10°)."
+      },
+      "observe": {
+        "km": "សង្កេតមើលទំហំមុំនៅលើរ៉ាប៉ទ័រមុនពេលលែង។",
+        "en": "Check the release angle on the protractor before releasing."
+      },
+      "highlightTarget": "protractor",
+      "checkpoint": {
+        "id": "chk-pend-1",
+        "prompt": { "km": "កំណត់ L នៅ 1.00 m", "en": "Set L = 1.00 m" },
+        "hint": { "km": "ទាញរំកិល L ទៅ 1.00 m", "en": "Adjust Length L slider to 1.00 m" },
+        "targetKey": "lengthM",
+        "expectedRange": [0.95, 1.05]
+      }
+    },
+    {
+      "id": "pend-step-2",
+      "order": 2,
+      "title": { "km": "វាស់ពេលវេលាសម្រាប់ ១០ លំយោល", "en": "Time 10 Oscillations" },
+      "instruction": {
+        "km": "ចុច «ចាប់ផ្តើម» រួចចុចនាឡិកាកំណត់ពេលនៅពេលប៉ោលឆ្លងកាត់ទីតាំងលំនឹង ចំនួន ១០ ជុំពេញ។",
+        "en": "Press Play, then start and stop the stopwatch across 10 complete oscillations."
+      },
+      "observe": {
+        "km": "ការវាស់ ១០ លំយោលជួយកាត់បន្ថយកំហុសប្រតិកម្មដៃ (~±0.15 s)។",
+        "en": "Timing 10 swings reduces human reaction-time error (~±0.15 s) by 10×."
+      },
+      "highlightTarget": "stopwatch"
+    },
+    {
+      "id": "pend-step-3",
+      "order": 3,
+      "title": { "km": "គណនា និងបញ្ជូនខួប T", "en": "Calculate & Submit Period T" },
+      "instruction": {
+        "km": "យកពេលសរុបចែកនឹង ១០ ដើម្បីរកខួប T រួចបញ្ចូលតម្លៃរបស់អ្នកដើម្បីពិនិត្យលម្អៀង។",
+        "en": "Divide total time by 10 to find period T, then submit your value to reveal % error."
+      },
+      "observe": {
+        "km": "ប្រៀបធៀបលទ្ធផលជាមួយរូបមន្ត T = 2π√(L/g)។",
+        "en": "Compare your measured period against T = 2π√(L/g)."
+      },
+      "highlightTarget": "notebook"
+    }
+  ],
+  "safetyRules": [
+    {
+      "id": "pend-extreme-angle",
+      "triggerCondition": "angleDeg > 60",
+      "severity": "warning",
+      "title": { "km": "មុំទាញធំពេក (> 60°)", "en": "Extreme Release Angle (> 60°)" },
+      "whyHappened": {
+        "km": "នៅមុំធំ sin(θ) ≠ θ ដូច្នេះរូបមន្តប្រហែល T = 2π√(L/g) លែងត្រឹមត្រូវ ហើយខ្សែអាចយោលបុកជើងទម្រ។",
+        "en": "At large angles, sin(θ) ≠ θ so the small-angle formula breaks down and the bob risks colliding with the stand."
+      },
+      "realLabAdvice": {
+        "km": "នៅក្នុងបន្ទប់ពិសោធន៍ពិត អ្នកគួរប្រើមុំទាញតូច (≤ 15°) និងឈរឱ្យផុតពីគន្លងយោល។",
+        "en": "In a real lab, keep the release angle small (≤ 15°) and stand clear of the swing plane."
+      }
+    }
+  ],
+  "safetyNotes": [
+    {
+      "km": "ពិនិត្យឱ្យប្រាកដថាគៀបជើងទម្ររឹងមាំមុនពេលលែងប៉ោល។",
+      "en": "Ensure the stand clamp is tightened before releasing the pendulum bob."
+    }
+  ],
+  "isFlagshipReady": true,
+  "legacyLabId": "lab-pendulum-shm",
+  "tryNextIds": ["chem-titration", "math-function-grapher"]
+}

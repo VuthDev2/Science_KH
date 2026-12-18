@@ -1,0 +1,23 @@
+{
+  "id": "bio-osmosis",
+  "slug": "potato-osmosis",
+  "subject": "biology",
+  "gradeRange": [8, 12],
+  "grades": [8, 9, 10, 12],
+  "title": { "km": "អូស្មូសក្នុងដំឡូង", "en": "Osmosis in Potato Tissue" },
+  "subtitle": { "km": "ថ្លឹងម៉ាសដំឡូងក្នុងសូលុយស្យុងស្ករផ្សេងៗ", "en": "Measure mass change across hypotonic, isotonic, and hypertonic solutions" },
+  "objective": { "km": "កំណត់កំហាប់អ៊ីសូតូនិចនៃកោសិកាដំឡូងតាមការប្រែប្រួលម៉ាស។", "en": "Determine isotonic sucrose concentration of potato cells from mass change." },
+  "topics": ["osmosis", "diffusion", "tonicity", "cell membrane"],
+  "tags": { "km": ["អូស្មូស", "កោសិកា", "ដំឡូង", "សង្កេត"], "en": ["osmosis", "diffusion", "observe", "cell", "potato"] },
+  "difficulty": "beginner",
+  "estimatedMinutes": 15,
+  "prerequisites": [{ "km": "ភ្នាសកោសិកា", "en": "Cell membrane" }],
+  "apparatus": [{ "id": "balance", "name": { "km": "ជញ្ជីងអេឡិចត្រូនិច", "en": "Digital Balance" } }],
+  "parameters": [{ "id": "solutionMolarity", "label": { "km": "កំហាប់ស្ករ", "en": "Sucrose Molarity" }, "unit": "M", "min": 0, "max": 0.8, "step": 0.1, "defaultValue": 0.3, "precision": 1 }],
+  "measuredQuantities": [{ "id": "percentChange", "label": { "km": "បម្រែបម្រួលម៉ាស", "en": "Mass Change" }, "symbol": "Δm%", "unit": "%", "studentMeasured": true }],
+  "steps": [{ "id": "osm-1", "order": 1, "title": { "km": "សាកល្បងកំហាប់ស្ករ", "en": "Test Sucrose Solutions" }, "instruction": { "km": "សង្កេតការកើន ឬថយម៉ាសនៅ 0.0 M និង 0.6 M។", "en": "Observe mass gain at 0.0 M and mass loss at 0.6 M." }, "observe": { "km": "នៅ 0.30 M ម៉ាសស្ទើរតែមិនប្រែប្រួល (អ៊ីសូតូនិច)។", "en": "Near 0.30 M, mass change is zero (isotonic)." } }],
+  "safetyRules": [],
+  "safetyNotes": [],
+  "isFlagshipReady": false,
+  "tryNextIds": ["bio-microscope"]
+}

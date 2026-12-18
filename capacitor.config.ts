@@ -29,18 +29,11 @@ const config: CapacitorConfig = {
           "10.0.2.2:*",
           "192.168.*.*",
           "10.*.*.*",
-          "*.supabase.co",
-          "*.google.com",
-          "accounts.google.com",
         ],
       }
     : {
         androidScheme: "https",
-        allowNavigation: [
-          "*.supabase.co",
-          "*.google.com",
-          "accounts.google.com",
-        ],
+        allowNavigation: [],
       },
   plugins: {
     SplashScreen: {

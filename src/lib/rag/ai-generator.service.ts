@@ -1,6 +1,11 @@
 // ==============================================================================
 // ScienceKH — Provider-Independent RAG AI Generation Service
-// Multi-Provider Support (Gemini / OpenAI / Socratic Synthesizer)
+// $0 Multi-Provider Fallback Chain:
+//   1. Gemini 2.5 Flash -> 2.5 Flash-Lite (GEMINI_API_KEY)
+//   2. OpenRouter Free (OPENROUTER_API_KEY, default google/gemma-4-26b-a4b-it:free)
+//   3. Groq Free (GROQ_API_KEY, default llama-3.3-70b-versatile)
+//   4. Custom OpenAI-compatible / OpenAI (LLM_API_KEY / OPENAI_API_KEY)
+//   5. Local Grounded MoEYS Socratic Synthesizer
 // Grounded strictly in MoEYS Curriculum Knowledge & 20 Educational Rules
 // ==============================================================================
 
@@ -10,6 +15,102 @@ import type {
   StudentLearningContext,
   TutorPedagogicalMode,
 } from "@/types/rag-tutor";
+
+const CACHE_TTL_MS = 6 * 60 * 60 * 1000; // 6 hours
+const CACHE_MAX_ENTRIES = 300;
+const responseCache = new Map<string, { reply: string; expiresAt: number }>();
+
+function buildCacheKey(params: GenerateParams): string {
+  return JSON.stringify([
+    params.context.grade,
+    params.context.subjectSlug,
+    params.context.language,
+    params.mode,
+    params.query.trim().toLowerCase(),
+    (params.attemptedAnswer || "").trim().toLowerCase(),
+  ]);
+}
+
+function getCachedReply(key: string): string | null {
+  const entry = responseCache.get(key);
+  if (!entry) return null;
+  if (Date.now() > entry.expiresAt) {
+    responseCache.delete(key);
+    return null;
+  }
+  return entry.reply;
+}
+
+function setCachedReply(key: string, reply: string): void {
+  if (!reply) return;
+  if (responseCache.size >= CACHE_MAX_ENTRIES) {
+    const oldestKey = responseCache.keys().next().value;
+    if (oldestKey !== undefined) responseCache.delete(oldestKey);
+  }
+  responseCache.set(key, { reply, expiresAt: Date.now() + CACHE_TTL_MS });
+}
+
+async function callGeminiModel(
+  apiKey: string,
+  model: string,
+  promptText: string
+): Promise<string> {
+  try {
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${apiKey}`;
+    const res = await fetch(endpoint, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      signal: AbortSignal.timeout(20_000),
+      body: JSON.stringify({
+        contents: [{ role: "user", parts: [{ text: promptText }] }],
+        generationConfig: {
+          temperature: 0.2,
+          maxOutputTokens: 1200,
+        },
+      }),
+    });
+    if (!res.ok) return "";
+    const json = await res.json();
+    return json.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || "";
+  } catch {
+    return "";
+  }
+}
+
+async function callOpenAICompatible(options: {
+  url: string;
+  apiKey: string;
+  model: string;
+  systemPrompt: string;
+  userPrompt: string;
+  extraHeaders?: Record<string, string>;
+}): Promise<string> {
+  try {
+    const res = await fetch(options.url, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${options.apiKey}`,
+        ...(options.extraHeaders ?? {}),
+      },
+      signal: AbortSignal.timeout(20_000),
+      body: JSON.stringify({
+        model: options.model,
+        messages: [
+          { role: "system", content: options.systemPrompt },
+          { role: "user", content: options.userPrompt },
+        ],
+        temperature: 0.2,
+        max_tokens: 1200,
+      }),
+    });
+    if (!res.ok) return "";
+    const json = await res.json();
+    return json.choices?.[0]?.message?.content?.trim() || "";
+  } catch {
+    return "";
+  }
+}
 
 interface GenerateParams {
   query: string;
@@ -208,71 +309,84 @@ export async function generateEducationalTutorResponse(
     ? `STUDENT QUESTION: ${query}\nSTUDENT'S ATTEMPTED ANSWER: ${attemptedAnswer || "(none)"}\n\nRETRIEVED MOEYS CURRICULUM CONTEXT:\n${contextBlock}\n\nPlease diagnose the student's answer, pinpoint misconceptions, explain the correct MoEYS method, and provide a practice question.`
     : `STUDENT QUESTION: ${query}\nPEDAGOGICAL MODE: ${mode}\n\nRETRIEVED MOEYS CURRICULUM CONTEXT:\n${contextBlock}\n\nPlease answer accurately grounded in the retrieved curriculum materials.`;
 
-  let replyText = "";
-  let isGrounded = retrieved.chunks.length > 0;
+  const cacheKey = buildCacheKey(params);
+  let replyText = getCachedReply(cacheKey) || "";
+  const isGrounded = retrieved.chunks.length > 0;
 
-  // 1. Try Gemini API if GEMINI_API_KEY is available
-  const geminiKey = process.env.GEMINI_API_KEY;
-  const openAiKey = process.env.OPENAI_API_KEY;
-
-  if (geminiKey) {
-    try {
-      const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${geminiKey}`;
-      const res = await fetch(endpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          contents: [
-            { role: "user", parts: [{ text: `${systemPrompt}\n\n${userPrompt}` }] },
-          ],
-          generationConfig: {
-            temperature: 0.2, // Low temperature for high factual grounding
-            maxOutputTokens: 1200,
-          },
-        }),
-      });
-
-      if (res.ok) {
-        const json = await res.json();
-        replyText = json.candidates?.[0]?.content?.parts?.[0]?.text || "";
-      }
-    } catch {
-      // Fall through to next provider
-    }
-  }
-
-  // 2. Try OpenAI API if OPENAI_API_KEY is available and replyText is still empty
-  if (!replyText && openAiKey) {
-    try {
-      const res = await fetch("https://api.openai.com/v1/chat/completions", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${openAiKey}`,
-        },
-        body: JSON.stringify({
-          model: "gpt-4o-mini",
-          messages: [
-            { role: "system", content: systemPrompt },
-            { role: "user", content: userPrompt },
-          ],
-          temperature: 0.2,
-          max_tokens: 1200,
-        }),
-      });
-
-      if (res.ok) {
-        const json = await res.json();
-        replyText = json.choices?.[0]?.message?.content || "";
-      }
-    } catch {
-      // Fall through to synthesizer
-    }
-  }
-
-  // 3. Fallback to Grounded MoEYS Socratic Synthesizer
   if (!replyText) {
-    replyText = synthesizeGroundedResponse(params);
+    const geminiKey = process.env.GEMINI_API_KEY;
+    const openRouterKey = process.env.OPENROUTER_API_KEY;
+    const groqKey = process.env.GROQ_API_KEY;
+    const customKey = process.env.LLM_API_KEY || process.env.OPENAI_API_KEY;
+    const customUrl =
+      process.env.LLM_BASE_URL || "https://api.openai.com/v1/chat/completions";
+    const customModel = process.env.LLM_MODEL || "gpt-4o-mini";
+
+    // 1. Primary: Google Gemini 2.5 Flash -> 2.5 Flash-Lite
+    if (geminiKey) {
+      const fullPrompt = `${systemPrompt}\n\n${userPrompt}`;
+      replyText = await callGeminiModel(geminiKey, "gemini-2.5-flash", fullPrompt);
+      if (!replyText) {
+        replyText = await callGeminiModel(geminiKey, "gemini-2.5-flash-lite", fullPrompt);
+      }
+    }
+
+    // 2. Fallback: OpenRouter (:free preferred model -> openrouter/free auto-router)
+    if (!replyText && openRouterKey) {
+      const preferredOrModel =
+        process.env.OPENROUTER_MODEL || "google/gemma-4-26b-a4b-it:free";
+      const orHeaders = {
+        "HTTP-Referer": "https://sciencekh.app",
+        "X-Title": "ScienceKH STEM Mentor",
+      };
+      replyText = await callOpenAICompatible({
+        url: "https://openrouter.ai/api/v1/chat/completions",
+        apiKey: openRouterKey,
+        model: preferredOrModel,
+        systemPrompt,
+        userPrompt,
+        extraHeaders: orHeaders,
+      });
+      if (!replyText && preferredOrModel !== "openrouter/free") {
+        replyText = await callOpenAICompatible({
+          url: "https://openrouter.ai/api/v1/chat/completions",
+          apiKey: openRouterKey,
+          model: "openrouter/free",
+          systemPrompt,
+          userPrompt,
+          extraHeaders: orHeaders,
+        });
+      }
+    }
+
+    // 3. Fallback: Groq Free Tier
+    if (!replyText && groqKey) {
+      replyText = await callOpenAICompatible({
+        url: "https://api.groq.com/openai/v1/chat/completions",
+        apiKey: groqKey,
+        model: process.env.GROQ_MODEL || "llama-3.3-70b-versatile",
+        systemPrompt,
+        userPrompt,
+      });
+    }
+
+    // 4. Fallback: Custom OpenAI-compatible endpoint or OpenAI
+    if (!replyText && customKey) {
+      replyText = await callOpenAICompatible({
+        url: customUrl,
+        apiKey: customKey,
+        model: customModel,
+        systemPrompt,
+        userPrompt,
+      });
+    }
+
+    if (replyText) {
+      setCachedReply(cacheKey, replyText);
+    } else {
+      // 5. Final Offline/429 Resilience: Grounded MoEYS Socratic Synthesizer
+      replyText = synthesizeGroundedResponse(params);
+    }
   }
 
   // Suggest 2 relevant follow-up questions

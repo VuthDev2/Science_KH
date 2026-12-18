@@ -1,0 +1,30 @@
+{
+  "id": "bio-stomata",
+  "slug": "microscopic-leaf-stomata-count",
+  "subject": "biology",
+  "gradeRange": [11, 11],
+  "grades": [11],
+  "title": { "km": "ការរាប់ស្តូម៉ាតស្លឹកក្រោមមីក្រូទស្សន៍ 400x", "en": "Microscopic Leaf Stomata Count (400×)" },
+  "subtitle": { "km": "បកស្រទាប់អេពីឌែមស្លឹក និងរាប់ស្តូម៉ាតបើក/បិទលើស្លឹកត្រូវថ្ងៃ ម្លប់ និងខ្វះទឹក", "en": "Peel lower epidermis & tap-count open/closed stomata across sun, shade, and drought leaves" },
+  "objective": { "km": "រៀបចំស្លាយស្តូម៉ាត និងគណនាដង់ស៊ីតេស្តូម៉ាត (ស្តូម៉ាត/mm²) ក្រោមមីក្រូទស្សន៍ 400×។", "en": "Prepare an epidermal peel and compute stomatal density (stomata/mm²) at 400× magnification." },
+  "topics": ["stomata", "transpiration", "guard cells", "microscopy"],
+  "tags": { "km": ["ស្តូម៉ាត", "មីក្រូទស្សន៍", "រំភាយចំហាយទឹក", "ជីវវិទ្យា"], "en": ["stomata", "leaf", "guard cells", "microscope", "density"] },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 15,
+  "prerequisites": [{ "km": "ការប្រើប្រាស់មីក្រូទស្សន៍ និងកោសិការុក្ខជាតិ", "en": "Compound microscope use & plant epidermis" }],
+  "apparatus": [
+    { "id": "polish", "name": { "km": "ថ្នាំលាបក្រចកថ្លា និងស្កុត", "en": "Clear Nail Polish & Tape" } },
+    { "id": "microscope", "name": { "km": "មីក្រូទស្សន៍ 400×", "en": "400× Microscope Objective" } }
+  ],
+  "parameters": [],
+  "measuredQuantities": [
+    { "id": "stomataCount", "label": { "km": "ចំនួនស្តូម៉ាត", "en": "Counted Stomata" }, "symbol": "N", "unit": "cells", "studentMeasured": true },
+    { "id": "density", "label": { "km": "ដង់ស៊ីតេស្តូម៉ាត", "en": "Stomatal Density" }, "symbol": "D", "unit": "/mm²", "studentMeasured": true }
+  ],
+  "steps": [
+    { "id": "st-1", "order": 1, "title": { "km": "បកសំបកអេពីឌែម និងរាប់ស្តូម៉ាត", "en": "Peel Epidermis & Count Stomata" }, "instruction": { "km": "លាបថ្នាំក្រចក បកដាក់លើស្លាយ រួចចុចលើស្តូម៉ាតនីមួយៗក្នុងមីក្រូទស្សន៍ដើម្បីរាប់។", "en": "Apply polish, peel onto slide, and tap each stoma under 400× view to tally density." }, "observe": { "km": "ស្លឹកត្រូវថ្ងៃមានស្តូម៉ាតច្រើនជាងស្លឹកម្លប់ ឯស្លឹកខ្វះទឹកបិទស្តូម៉ាតដើម្បីរក្សាទឹក។", "en": "Sun leaves have higher stomatal density; drought leaves close guard cells to conserve water." } }
+  ],
+  "safetyRules": [],
+  "safetyNotes": [{ "km": "បង្ហាញផ្ទៃខាងក្រោមនៃស្លឹក ដែលមានស្តូម៉ាតច្រើនជាងផ្ទៃខាងលើ។", "en": "Sample the lower (abaxial) leaf epidermis where most stomata are located." }],
+  "isFlagshipReady": true
+}

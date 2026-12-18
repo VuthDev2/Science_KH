@@ -15,18 +15,17 @@ import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
 import katex from "katex";
 import { cleanLatexMathString } from "@/lib/utils";
+import { ScienceMascot } from "@/components/ui/science-mascot";
+import { LESSON_TO_LAB_MAP } from "@/lib/labs/lab-launcher";
 import {
   ArrowLeft,
   CheckCircle2,
   Clock,
-  Sparkles,
   Loader2,
   Check,
   GraduationCap,
   ArrowRight,
-  HelpCircle,
   Volume2,
-  BookOpen,
   Award,
   Layers,
   Calculator,
@@ -44,6 +43,66 @@ import {
   PenTool,
 } from "lucide-react";
 import { getLessonPracticeExercises } from "@/lib/curriculum/practice-exercises";
+import { G7_MATH_CONCEPT_CHECKS } from "@/lib/curriculum/grade7-math-practice";
+import { G7_PHYSICS_CONCEPT_CHECKS } from "@/lib/curriculum/grade7-physics-practice";
+import { G7_CHEMISTRY_CONCEPT_CHECKS } from "@/lib/curriculum/grade7-chemistry-practice";
+import { G7_BIOLOGY_CONCEPT_CHECKS } from "@/lib/curriculum/grade7-biology-practice";
+import { G7_EARTH_CONCEPT_CHECKS } from "@/lib/curriculum/grade7-earth-practice";
+import { G7_KHMER_CONCEPT_CHECKS } from "@/lib/curriculum/grade7-khmer-practice";
+import { G7_ENGLISH_CONCEPT_CHECKS } from "@/lib/curriculum/grade7-english-practice";
+import { G7_HISTORY_CONCEPT_CHECKS } from "@/lib/curriculum/grade7-history-practice";
+import { G7_GEOGRAPHY_CONCEPT_CHECKS } from "@/lib/curriculum/grade7-geography-practice";
+import { G7_ICT_CONCEPT_CHECKS } from "@/lib/curriculum/grade7-ict-practice";
+import { G7_MORALITY_CONCEPT_CHECKS } from "@/lib/curriculum/grade7-morality-practice";
+import { G8_MATH_CONCEPT_CHECKS } from "@/lib/curriculum/grade8-math-practice";
+import { G8_PHYSICS_CONCEPT_CHECKS } from "@/lib/curriculum/grade8-physics-practice";
+import { G8_CHEMISTRY_CONCEPT_CHECKS } from "@/lib/curriculum/grade8-chemistry-practice";
+import { G8_BIOLOGY_CONCEPT_CHECKS } from "@/lib/curriculum/grade8-biology-practice";
+import { G8_EARTH_CONCEPT_CHECKS } from "@/lib/curriculum/grade8-earth-practice";
+import { G8_HISTORY_CONCEPT_CHECKS } from "@/lib/curriculum/grade8-history-practice";
+import { G8_GEOGRAPHY_CONCEPT_CHECKS } from "@/lib/curriculum/grade8-geography-practice";
+import { G8_KHMER_CONCEPT_CHECKS } from "@/lib/curriculum/grade8-khmer-practice";
+import { G8_ENGLISH_CONCEPT_CHECKS } from "@/lib/curriculum/grade8-english-practice";
+import { G8_ICT_CONCEPT_CHECKS } from "@/lib/curriculum/grade8-ict-practice";
+import { G10_ICT_CONCEPT_CHECKS } from "@/lib/curriculum/grade10-ict-practice";
+import { G12_ICT_CONCEPT_CHECKS } from "@/lib/curriculum/grade12-ict-practice";
+import { G9_MATH_CONCEPT_CHECKS } from "@/lib/curriculum/grade9-math-practice";
+import { G9_PHYSICS_CONCEPT_CHECKS } from "@/lib/curriculum/grade9-physics-practice";
+import { G10_PHYSICS_CONCEPT_CHECKS } from "@/lib/curriculum/grade10-physics-practice";
+import { G11_PHYS_CONCEPT_CHECKS } from "@/lib/curriculum/grade11-physics-practice";
+import { G12_PHYS_CONCEPT_CHECKS } from "@/lib/curriculum/grade12-physics-practice";
+import { G9_CHEMISTRY_CONCEPT_CHECKS } from "@/lib/curriculum/grade9-chemistry-practice";
+import { G10_CHEMISTRY_CONCEPT_CHECKS } from "@/lib/curriculum/grade10-chemistry-practice";
+import { G11_CHEM_CONCEPT_CHECKS } from "@/lib/curriculum/grade11-chemistry-practice";
+import { G12_CHEM_CONCEPT_CHECKS } from "@/lib/curriculum/grade12-chemistry-practice";
+import { G9_BIOLOGY_CONCEPT_CHECKS } from "@/lib/curriculum/grade9-biology-practice";
+import { G10_BIOLOGY_CONCEPT_CHECKS } from "@/lib/curriculum/grade10-biology-practice";
+import { G11_BIO_CONCEPT_CHECKS } from "@/lib/curriculum/grade11-biology-practice";
+import { G12_BIO_CONCEPT_CHECKS } from "@/lib/curriculum/grade12-biology-practice";
+import { G9_EARTH_CONCEPT_CHECKS } from "@/lib/curriculum/grade9-earth-practice";
+import { G10_EARTH_CONCEPT_CHECKS } from "@/lib/curriculum/grade10-earth-practice";
+import { G11_EARTH_CONCEPT_CHECKS } from "@/lib/curriculum/grade11-earth-practice";
+import { G12_EARTH_CONCEPT_CHECKS } from "@/lib/curriculum/grade12-earth-practice";
+import { G9_HISTORY_CONCEPT_CHECKS } from "@/lib/curriculum/grade9-history-practice";
+import { G10_HISTORY_CONCEPT_CHECKS } from "@/lib/curriculum/grade10-history-practice";
+import { G11_HISTORY_CONCEPT_CHECKS } from "@/lib/curriculum/grade11-history-practice";
+import { G12_HISTORY_CONCEPT_CHECKS } from "@/lib/curriculum/grade12-history-practice";
+import { G9_GEOGRAPHY_CONCEPT_CHECKS } from "@/lib/curriculum/grade9-geography-practice";
+import { G10_GEOGRAPHY_CONCEPT_CHECKS } from "@/lib/curriculum/grade10-geography-practice";
+import { G11_GEOGRAPHY_CONCEPT_CHECKS } from "@/lib/curriculum/grade11-geography-practice";
+import { G12_GEOGRAPHY_CONCEPT_CHECKS } from "@/lib/curriculum/grade12-geography-practice";
+import { G9_ENGLISH_CONCEPT_CHECKS } from "@/lib/curriculum/grade9-english-practice";
+import { G10_ENGLISH_CONCEPT_CHECKS } from "@/lib/curriculum/grade10-english-practice";
+import { G12_ENGLISH_CONCEPT_CHECKS } from "@/lib/curriculum/grade12-english-practice";
+import { G9_MORALITY_CONCEPT_CHECKS } from "@/lib/curriculum/grade9-morality-practice";
+import { G12_MORALITY_CONCEPT_CHECKS } from "@/lib/curriculum/grade12-morality-practice";
+import { G9_KHMER_CONCEPT_CHECKS } from "@/lib/curriculum/grade9-khmer-practice";
+import { G10_MATH_CONCEPT_CHECKS } from "@/lib/curriculum/grade10-math-practice";
+import { G11_MATH_CONCEPT_CHECKS } from "@/lib/curriculum/grade11-math-practice";
+import { G12_MATH_CONCEPT_CHECKS } from "@/lib/curriculum/grade12-math-practice";
+import { G10_KHMER_CONCEPT_CHECKS } from "@/lib/curriculum/grade10-khmer-practice";
+import { G11_KHMER_CONCEPT_CHECKS } from "@/lib/curriculum/grade11-khmer-practice";
+import { G12_KHMER_CONCEPT_CHECKS } from "@/lib/curriculum/grade12-khmer-practice";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/lib/auth-context";
 import { useProfile } from "@/lib/use-profile";
@@ -53,6 +112,14 @@ import { toast } from "sonner";
 import { getCuratedLesson, isUUID } from "@/lib/curated-lessons";
 import { sounds } from "@/lib/sound-effects";
 import { launchConfetti } from "@/lib/confetti";
+import { LessonContentRenderer } from "@/components/features/curriculum/lesson-content-renderer";
+import { LessonNavigationSidebar } from "@/components/features/curriculum/lesson-navigation-sidebar";
+import { LessonCompletionFooter } from "@/components/features/curriculum/lesson-completion-footer";
+import {
+  extractLessonOutline,
+  findLessonUnitContext,
+} from "@/components/features/curriculum/lesson-toc";
+import { ReferenceRepository } from "@/services/supabase/reference.repository";
 
 export const Route = createFileRoute("/_authenticated/lessons/$lessonId")({
   ssr: false,
@@ -136,13 +203,14 @@ function SafeMathBlock({ math, className }: { math: string; className?: string }
   }, [math]);
 
   if (!html) {
-    return (
-      <div className={cn("font-mono text-xs sm:text-sm overflow-x-auto", className)}>
-        {math || ""}
-      </div>
-    );
+    return <div className={cn("max-w-full overflow-x-auto font-mono text-sm", className)}>{math || ""}</div>;
   }
-  return <div className={className} dangerouslySetInnerHTML={{ __html: html }} />;
+  return (
+    <div
+      className={cn("max-w-full overflow-x-auto overflow-y-hidden text-[0.9em] sm:text-[1em]", className)}
+      dangerouslySetInnerHTML={{ __html: html }}
+    />
+  );
 }
 
 function LessonErrorComponent({ error, reset }: { error: unknown; reset: () => void }) {
@@ -269,28 +337,48 @@ function getSubjectTheme(slug?: string) {
 }
 
 // Real-World Pedagogical Insights & Practical Application
-function getLessonPracticalInsight(titleEn: string, titleKm: string, isKhmer: boolean): string {
+function getLessonPracticalInsight(titleEn: string, titleKm: string, isKhmer: boolean): string | null {
   const text = `${titleEn} ${titleKm}`.toLowerCase();
 
+  if (text.includes("limit") || text.includes("លីមីត")) {
+    return isKhmer
+      ? "លីមីត គឺជាគ្រឹះនៃគណិតវិទ្យាវិភាគទំនើប! វិស្វករប្រើវាដើម្បីគណនាអត្រាបម្រែបម្រួលភ្លាមៗ ដូចជាល្បឿនរថយន្ត និងចរន្តអគ្គិសនីឆ្លាស់។"
+      : "Limits form the foundation of modern calculus, allowing engineers to determine instantaneous rates of change, velocity curves, and alternating currents.";
+  }
+  if (text.includes("asymptote") || text.includes("អាស៊ីមតូត")) {
+    return isKhmer
+      ? "អាស៊ីមតូតជួយយើងទស្សន៍ទាយនិន្នាការនៃប្រព័ន្ធនៅពេលតម្លៃកើនឡើងដល់អនន្ត ដូចជាទិន្នផលសេដ្ឋកិច្ច ឬកំហាប់ថ្នាំក្នុងរាងកាយ។"
+      : "Asymptotes model long-term equilibrium as variables approach infinity, such as pharmacological clearance rates in human physiology.";
+  }
+  if (text.includes("continuity") || text.includes("ភាពជាប់")) {
+    return isKhmer
+      ? "ភាពជាប់នៃអនុគមន៍ធានាថាគ្មានការដាច់ទិន្នន័យឡើយ! ទ្រឹស្តីបទតម្លៃកណ្តាលជួយបញ្ជាក់ពីអត្ថិភាពនៃចំណុចតុល្យភាពក្នុងធម្មជាតិ។"
+      : "Continuity ensures unbroken physical states; the Intermediate Value Theorem mathematically guarantees the existence of equilibrium points in nature.";
+  }
+  if (text.includes("derivative") || text.includes("ដេរីវេ")) {
+    return isKhmer
+      ? "ដេរីវេ គឺជាការគណនាល្បឿននៃបម្រែបម្រួល! គ្រប់ប្រព័ន្ធ GPS និងរ៉ុក្កែតសុទ្ធតែប្រើដេរីវេដើម្បីកែសម្រួលគន្លងធ្វើដំណើរក្នុងពេលជាក់ស្តែង។"
+      : "Derivatives measure rates of change; GPS routing and aerospace guidance systems continuously apply derivatives for real-time trajectory adjustments.";
+  }
   if (text.includes("integer") || text.includes("ចំនួនគត់") || text.includes("algebraic")) {
     return isKhmer
-      ? "ហេតុអ្វីត្រូវរៀនលេខអវិជ្ជមាន? ក្នុងជីវិតពិត នៅពេលសីតុណ្ហភាពធ្លាក់ចុះក្រោមសូន្យ (-5°C) ឬក្នុងធនាគារនៅពេលមានបំណុល ចំនួនអវិជ្ជមានជួយយើងគណនាយ៉ាងសុក្រឹតបំផុត!"
-      : "Why do negative numbers exist? In the real world, sub-zero temperatures (-5°C) and financial balances rely on negative integers for precise mathematical accounting.";
+      ? "ក្នុងជីវិតពិត នៅពេលសីតុណ្ហភាពធ្លាក់ចុះក្រោមសូន្យ (-5°C) ឬក្នុងគណនេយ្យ ចំនួនអវិជ្ជមានជួយយើងគណនាយ៉ាងសុក្រឹតបំផុត។"
+      : "Sub-zero temperatures (-5°C) and financial balances rely on negative integers for mathematically precise balance sheets.";
   }
   if (text.includes("fraction") || text.includes("ប្រភាគ") || text.includes("percentage")) {
     return isKhmer
-      ? "ប្រភាគ និងភាគរយ គឺជាភាសារបស់វិស្វករ និងពាណិជ្ជករ! ការដឹងពីសមាមាត្រជួយយើងលាយសារធាតុគីមី ឬគណនាការប្រាក់បានយ៉ាងត្រឹមត្រូវ!"
-      : "Fractions and percentages are the universal language of ratios, chemical mixing, and financial growth calculations.";
+      ? "ប្រភាគ និងភាគរយ គឺជាភាសារបស់វិស្វករ និងពាណិជ្ជករ! ការដឹងពីសមាមាត្រជួយយើងលាយសារធាតុ ឬគណនាទិន្នផលបានយ៉ាងត្រឹមត្រូវ។"
+      : "Fractions and percentages are the universal language of ratios, chemical formulations, and financial calculations.";
   }
   if (text.includes("equation") || text.includes("សមីការ")) {
     return isKhmer
-      ? "សមីការ គឺជាឧបករណ៍ស្វែងរកចម្លើយអាថ៌កំបាំង! រាល់ពេលដែលអ្នកចង់ដឹងពីតម្លៃមិនស្គាល់ (x) ក្នុងវិទ្យាសាស្ត្រ ឬជីវិតប្រចាំថ្ងៃ សមីការដោះស្រាយវាភ្លាម!"
-      : "Equations turn unknown questions into definite mathematical solutions across engineering, business, and science.";
+      ? "សមីការ គឺជាឧបករណ៍ស្វែងរកចម្លើយមិនស្គាល់ (x) ក្នុងវិទ្យាសាស្ត្រ និងវិស្វកម្ម ដោយបម្លែងបញ្ហាស្មុគស្មាញទៅជាដំណោះស្រាយជាក់លាក់។"
+      : "Equations turn unknown questions into definite mathematical solutions across engineering and natural sciences.";
   }
   if (text.includes("integral") || text.includes("អាំងតេក្រាល")) {
     return isKhmer
-      ? "អាំងតេក្រាល គឺជាវិធីបូកបញ្ចូលបំណែកតូចៗគ្មានដែនកំណត់! វិស្វករអវកាសប្រើវាដើម្បីគណនាគន្លងផ្លូវ និងកម្លាំងរុញរបស់គ្រាប់រ៉ុក្កែត SpaceX!"
-      : "Integrals sum infinitely small slices, allowing aerospace engineers to calculate rocket thrust curves and orbital trajectories.";
+      ? "អាំងតេក្រាល គឺជាវិធីបូកបញ្ចូលបំណែកតូចៗគ្មានដែនកំណត់! វិស្វករអវកាសប្រើវាដើម្បីគណនាគន្លងផ្លូវ និងកម្លាំងរុញរបស់គ្រាប់រ៉ុក្កែត។"
+      : "Integrals sum infinitesimal slices, enabling aerospace engineers to compute total thrust and orbital trajectories.";
   }
   if (
     text.includes("newton") ||
@@ -299,18 +387,17 @@ function getLessonPracticalInsight(titleEn: string, titleKm: string, isKhmer: bo
     text.includes("ចលនា")
   ) {
     return isKhmer
-      ? "ច្បាប់ញូតុន F = m·a បង្ហាញថាកម្លាំងបង្កើតបម្រែបម្រួលល្បឿន! រថយន្តទំនើប និងយន្តហោះសុទ្ធតែរចនាតាមសមីការនេះ!"
+      ? "ច្បាប់ញូតុន F = m·a បង្ហាញថាកម្លាំងបង្កើតបម្រែបម្រួលល្បឿន! រថយន្តទំនើប និងយន្តហោះសុទ្ធតែរចនាតាមសមីការនេះ។"
       : "Newton's F = m·a is the fundamental bedrock of mechanical design, vehicle safety, and aeronautical lift.";
   }
   if (text.includes("acid") || text.includes("ph") || text.includes("អាស៊ីត")) {
     return isKhmer
-      ? "កម្រិត pH ក្នុងឈាមមនុស្សត្រូវតែរក្សាឱ្យបានចន្លោះ 7.35–7.45 យ៉ាងតឹងរ៉ឹង! បើប្រែប្រួលបន្តិចបន្តួច អង់ស៊ីមជីវិតនឹងឈប់ដំណើរការ!"
+      ? "កម្រិត pH ក្នុងឈាមមនុស្សត្រូវតែរក្សាឱ្យបានចន្លោះ 7.35–7.45 យ៉ាងតឹងរ៉ឹង ដើម្បីឱ្យអង់ស៊ីមជីវិតដំណើរការប្រក្រតី។"
       : "Human blood pH is strictly maintained at 7.35–7.45; chemical buffer systems keep our cellular enzymes functioning.";
   }
 
-  return isKhmer
-    ? "ការយល់ដឹងច្បាស់ពីនិយមន័យ និងការអនុវត្តលំហាត់គំរូជាប្រចាំ ជួយពង្រឹងមូលដ្ឋានគ្រឹះសម្រាប់ការប្រឡងថ្នាក់ជាតិ។"
-    : "A solid grasp of core definitions and regular problem-solving builds strong foundations for national examinations.";
+  // Return null if no specific pedagogical insight is curated — avoids generic AI-style placeholder text!
+  return null;
 }
 
 // Quick Concept Check Questions
@@ -323,68 +410,66 @@ interface ConceptCheckData {
 }
 
 const CONCEPT_CHECKS: Record<string, ConceptCheckData> = {
-  "les-g7-math-01": {
-    questionKm: "គណនាប្រមាណវិធី៖ (-7) + (+15) = ?",
-    questionEn: "Calculate: (-7) + (+15) = ?",
-    options: [
-      { labelKm: "+8", labelEn: "+8", isCorrect: true },
-      { labelKm: "-8", labelEn: "-8", isCorrect: false },
-      { labelKm: "+22", labelEn: "+22", isCorrect: false },
-      { labelKm: "-22", labelEn: "-22", isCorrect: false },
-    ],
-    explanationKm:
-      "ត្រឹមត្រូវណាស់! យកតម្លៃដាច់ខាតធំដកតូច (15 - 7 = 8) រួចរក្សាសញ្ញាតាមចំនួនធំជាង (+15) ដូច្នេះចម្លើយគឺ +8!",
-    explanationEn:
-      "Correct! Subtract magnitudes (15 - 7 = 8) and keep the sign of the larger absolute value (+15), giving +8!",
-  },
-  "les-g7-math-02": {
-    questionKm: "តើប្រភាគ 3/4 ស្មើនឹងប៉ុន្មានភាគរយ?",
-    questionEn: "What is 3/4 converted to a percentage?",
-    options: [
-      { labelKm: "75%", labelEn: "75%", isCorrect: true },
-      { labelKm: "50%", labelEn: "50%", isCorrect: false },
-      { labelKm: "25%", labelEn: "25%", isCorrect: false },
-      { labelKm: "34%", labelEn: "34%", isCorrect: false },
-    ],
-    explanationKm: "ពិតជាត្រឹមត្រូវ! 3/4 × 100% = 75%!",
-    explanationEn: "Spot on! 3/4 × 100% = 75%!",
-  },
-  "les-g8-math-01": {
-    questionKm: "តើចំនួនណាខាងក្រោមជាចំនួនអសនិទាន?",
-    questionEn: "Which of the following is an irrational number?",
-    options: [
-      { labelKm: "√2", labelEn: "√2", isCorrect: true },
-      { labelKm: "3/5", labelEn: "3/5", isCorrect: false },
-      { labelKm: "0.45", labelEn: "0.45", isCorrect: false },
-      { labelKm: "√9", labelEn: "√9", isCorrect: false },
-    ],
-    explanationKm: "ត្រឹមត្រូវ! √2 ជាទសភាគមិនកំណត់ និងមិនខួប (1.414...) ដូច្នេះវាជាចំនួនអសនិទាន។",
-    explanationEn: "Correct! √2 is non-terminating and non-repeating, so it is an irrational number.",
-  },
-  "les-g8-math-02": {
-    questionKm: "គណនាពន្លាត៖ (2x + 3)² = ?",
-    questionEn: "Calculate the expansion: (2x + 3)² = ?",
-    options: [
-      { labelKm: "4x² + 12x + 9", labelEn: "4x² + 12x + 9", isCorrect: true },
-      { labelKm: "4x² + 9", labelEn: "4x² + 9", isCorrect: false },
-      { labelKm: "2x² + 6x + 9", labelEn: "2x² + 6x + 9", isCorrect: false },
-      { labelKm: "4x² + 6x + 9", labelEn: "4x² + 6x + 9", isCorrect: false },
-    ],
-    explanationKm: "ពិតជាត្រឹមត្រូវ! (2x + 3)² = (2x)² + 2(2x)(3) + 3² = 4x² + 12x + 9!",
-    explanationEn: "Spot on! (2x + 3)² = (2x)² + 2(2x)(3) + 3² = 4x² + 12x + 9!",
-  },
-  "les-g8-math-06": {
-    questionKm: "ដាក់ជាផលគុណកត្តា៖ x² - 25 = ?",
-    questionEn: "Factor the expression: x² - 25 = ?",
-    options: [
-      { labelKm: "(x - 5)(x + 5)", labelEn: "(x - 5)(x + 5)", isCorrect: true },
-      { labelKm: "(x - 5)²", labelEn: "(x - 5)²", isCorrect: false },
-      { labelKm: "(x - 25)(x + 25)", labelEn: "(x - 25)(x + 25)", isCorrect: false },
-      { labelKm: "x(x - 25)", labelEn: "x(x - 25)", isCorrect: false },
-    ],
-    explanationKm: "ត្រឹមត្រូវ! រូបមន្ត a² - b² = (a - b)(a + b) ដោយ 25 = 5² នាំឱ្យបាន (x - 5)(x + 5)។",
-    explanationEn: "Correct! a² - b² = (a - b)(a + b) with 25 = 5² gives (x - 5)(x + 5).",
-  },
+  ...G7_MATH_CONCEPT_CHECKS,
+  ...G7_PHYSICS_CONCEPT_CHECKS,
+  ...G7_CHEMISTRY_CONCEPT_CHECKS,
+  ...G7_BIOLOGY_CONCEPT_CHECKS,
+  ...G7_EARTH_CONCEPT_CHECKS,
+  ...G7_KHMER_CONCEPT_CHECKS,
+  ...G7_ENGLISH_CONCEPT_CHECKS,
+  ...G7_HISTORY_CONCEPT_CHECKS,
+  ...G7_GEOGRAPHY_CONCEPT_CHECKS,
+  ...G7_ICT_CONCEPT_CHECKS,
+  ...G7_MORALITY_CONCEPT_CHECKS,
+  ...G8_MATH_CONCEPT_CHECKS,
+  ...G8_PHYSICS_CONCEPT_CHECKS,
+  ...G8_CHEMISTRY_CONCEPT_CHECKS,
+  ...G8_BIOLOGY_CONCEPT_CHECKS,
+  ...G8_EARTH_CONCEPT_CHECKS,
+  ...G8_HISTORY_CONCEPT_CHECKS,
+  ...G8_GEOGRAPHY_CONCEPT_CHECKS,
+  ...G8_KHMER_CONCEPT_CHECKS,
+  ...G8_ENGLISH_CONCEPT_CHECKS,
+  ...G8_ICT_CONCEPT_CHECKS,
+  ...G9_MATH_CONCEPT_CHECKS,
+  ...G9_PHYSICS_CONCEPT_CHECKS,
+  ...G9_CHEMISTRY_CONCEPT_CHECKS,
+  ...G9_BIOLOGY_CONCEPT_CHECKS,
+  ...G9_EARTH_CONCEPT_CHECKS,
+  ...G9_HISTORY_CONCEPT_CHECKS,
+  ...G9_GEOGRAPHY_CONCEPT_CHECKS,
+  ...G9_ENGLISH_CONCEPT_CHECKS,
+  ...G9_MORALITY_CONCEPT_CHECKS,
+  ...G9_KHMER_CONCEPT_CHECKS,
+  ...G10_MATH_CONCEPT_CHECKS,
+  ...G11_MATH_CONCEPT_CHECKS,
+  ...G12_MATH_CONCEPT_CHECKS,
+  ...G10_KHMER_CONCEPT_CHECKS,
+  ...G11_KHMER_CONCEPT_CHECKS,
+  ...G12_KHMER_CONCEPT_CHECKS,
+  ...G10_PHYSICS_CONCEPT_CHECKS,
+  ...G11_PHYS_CONCEPT_CHECKS,
+  ...G12_PHYS_CONCEPT_CHECKS,
+  ...G10_CHEMISTRY_CONCEPT_CHECKS,
+  ...G11_CHEM_CONCEPT_CHECKS,
+  ...G12_CHEM_CONCEPT_CHECKS,
+  ...G10_BIOLOGY_CONCEPT_CHECKS,
+  ...G11_BIO_CONCEPT_CHECKS,
+  ...G12_BIO_CONCEPT_CHECKS,
+  ...G10_EARTH_CONCEPT_CHECKS,
+  ...G11_EARTH_CONCEPT_CHECKS,
+  ...G12_EARTH_CONCEPT_CHECKS,
+  ...G10_HISTORY_CONCEPT_CHECKS,
+  ...G11_HISTORY_CONCEPT_CHECKS,
+  ...G12_HISTORY_CONCEPT_CHECKS,
+  ...G10_GEOGRAPHY_CONCEPT_CHECKS,
+  ...G11_GEOGRAPHY_CONCEPT_CHECKS,
+  ...G12_GEOGRAPHY_CONCEPT_CHECKS,
+  ...G10_ENGLISH_CONCEPT_CHECKS,
+  ...G12_ENGLISH_CONCEPT_CHECKS,
+  ...G10_ICT_CONCEPT_CHECKS,
+  ...G12_ICT_CONCEPT_CHECKS,
+  ...G12_MORALITY_CONCEPT_CHECKS,
 };
 
 function LessonPage() {
@@ -406,6 +491,7 @@ function LessonPage() {
   // Interactive Concept Check state
   const [selectedOptionIdx, setSelectedOptionIdx] = useState<number | null>(null);
   const [hasAnsweredCheck, setHasAnsweredCheck] = useState(false);
+  const [hasPassedConceptCheck, setHasPassedConceptCheck] = useState(false);
 
   // Short Practice Exercises & Calculation State
   const [activeExerciseIdx, setActiveExerciseIdx] = useState(0);
@@ -413,6 +499,24 @@ function LessonPage() {
   const [hasAnsweredExercise, setHasAnsweredExercise] = useState(false);
   const [showExerciseSolution, setShowExerciseSolution] = useState(false);
   const [completedExerciseIds, setCompletedExerciseIds] = useState<Set<string>>(new Set());
+  const [activeSectionId, setActiveSectionId] = useState<string>("lesson-intro");
+  const [scrollProgress, setScrollProgress] = useState<number>(0);
+  const [showMobileOutline, setShowMobileOutline] = useState<boolean>(false);
+  const [isDesktopOutlineOpen, setIsDesktopOutlineOpen] = useState<boolean>(true);
+
+  useEffect(() => {
+    setSelectedOptionIdx(null);
+    setHasAnsweredCheck(false);
+    setHasPassedConceptCheck(false);
+    setActiveExerciseIdx(0);
+    setSelectedExerciseOptionIdx(null);
+    setHasAnsweredExercise(false);
+    setShowExerciseSolution(false);
+    setCompletedExerciseIds(new Set());
+    setActiveSectionId("lesson-intro");
+    setScrollProgress(0);
+    setShowMobileOutline(false);
+  }, [lessonId]);
 
   const { data: lesson, isLoading } = useQuery({
     queryKey: ["lesson", lessonId],
@@ -445,6 +549,96 @@ function LessonPage() {
       return [];
     }
   }, [lesson]);
+
+  const unitContext = useMemo(
+    () => findLessonUnitContext(lessonId, lesson?.grade, lesson?.subject?.slug),
+    [lessonId, lesson?.grade, lesson?.subject?.slug],
+  );
+
+  const { data: relatedReferences = [] } = useQuery({
+    queryKey: ["lesson-related-refs", lessonId, lesson?.grade, lesson?.subject?.slug],
+    enabled: !!lesson?.grade && !!lesson?.subject?.slug,
+    queryFn: async () => {
+      if (!lesson?.grade || !lesson?.subject?.slug) return [];
+      const refs = await ReferenceRepository.getReferences({
+        grade: lesson.grade,
+        stream: "all",
+        subjectSlug: lesson.subject.slug,
+        referenceType: "all",
+        searchQuery: "",
+      });
+
+      // Rank references by keyword relevance to current lesson & unit
+      const keywords = `${lesson.title_en} ${lesson.title_km} ${unitContext.unit?.title_en || ""} ${unitContext.unit?.title_km || ""}`
+        .toLowerCase()
+        .split(/[\s,&:·/()-]+/)
+        .filter((w) => w.length >= 4 && !["functions", "grade", "lesson", "unit", "forms"].includes(w));
+
+      const scored = refs
+        .map((r) => {
+          const hay = `${r.titleEn} ${r.originalTitleKh} ${(r.keyTerms || []).join(" ")} ${(r.tags || []).join(" ")}`.toLowerCase();
+          const score = keywords.reduce((acc, kw) => (hay.includes(kw) ? acc + 1 : acc), 0);
+          return { ref: r, score };
+        })
+        .filter((item) => item.score > 0)
+        .sort((a, b) => b.score - a.score)
+        .map((item) => item.ref);
+
+      return scored.slice(0, 3);
+    },
+  });
+
+  const tocItems = useMemo(() => {
+    const activeBody = lesson ? (isKhmer ? lesson.body_km : lesson.body_en) : "";
+    const hasCheck = lesson ? Boolean(CONCEPT_CHECKS[lesson.id]) : false;
+    return extractLessonOutline(activeBody, {
+      isKhmer,
+      hasConceptCheck: hasCheck,
+      hasPracticeExercises: practiceExercises.length > 0,
+    });
+  }, [lesson, isKhmer, practiceExercises.length]);
+
+  useEffect(() => {
+    if (typeof window === "undefined" || tocItems.length === 0) return;
+
+    const handleScroll = () => {
+      const doc = document.documentElement;
+      const scrollTop = window.scrollY || doc.scrollTop;
+      const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
+      setScrollProgress(Math.min(100, Math.round((scrollTop / maxScroll) * 100)));
+
+      let currentId = tocItems[0]?.id || "lesson-intro";
+      for (const item of tocItems) {
+        const el = document.getElementById(item.id);
+        if (el?.getClientRects().length) {
+          const rect = el.getBoundingClientRect();
+          if (rect.top <= 140) {
+            currentId = item.id;
+          }
+        }
+      }
+      setActiveSectionId(currentId);
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, [tocItems]);
+
+  const scrollToSection = (id: string) => {
+    sounds.playPop();
+    setActiveSectionId(id);
+    setShowMobileOutline(false);
+    if (typeof document !== "undefined") {
+      const target = document.getElementById(id);
+      const section = target?.closest<HTMLDetailsElement>("details[data-lesson-section]");
+      if (section) section.open = true;
+      target?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    }
+  };
 
   const { data: progress } = useQuery({
     queryKey: ["progress", user?.id, lessonId],
@@ -642,648 +836,602 @@ function LessonPage() {
   const practicalInsight = getLessonPracticalInsight(lesson.title_en, lesson.title_km, isKhmer);
   const checkData = CONCEPT_CHECKS[lesson.id] || null;
   const currentExercise = practiceExercises[activeExerciseIdx] || practiceExercises[0] || null;
+  const hasVerifiedInlineMastery =
+    (!checkData && practiceExercises.length === 0) ||
+    hasPassedConceptCheck ||
+    completedExerciseIds.size > 0;
+
+  const handleMarkUnderstood = () => {
+    if (!hasVerifiedInlineMastery) {
+      sounds.playWrong();
+      toast.info(
+        isKhmer
+          ? "សូមឆ្លើយសំណួរពិចារណា ឬលំហាត់អនុវត្តខាងក្រោមឱ្យត្រូវយ៉ាងតិច ១ ជាមុនសិន!"
+          : "Please solve the Concept Check or at least 1 Practice Exercise below first!",
+      );
+      if (typeof document !== "undefined") {
+        document.getElementById("lesson-mastery-check")?.scrollIntoView({
+          behavior: "smooth",
+          block: "center",
+        });
+      }
+      return;
+    }
+    complete.mutate();
+  };
 
   return (
-    <AppShell
-      breadcrumbs={[
-        { label: isKhmer ? "ទំព័រដើម" : "Home", href: "/home" },
-        { label: isKhmer ? "កម្មវិធីសិក្សា" : "Curriculum", href: "/lessons" },
-        {
-          label: lesson.subject
-            ? isKhmer
-              ? lesson.subject.name_km
-              : lesson.subject.name_en
-            : "STEM",
-        },
-        { label: isKhmer ? lesson.title_km : lesson.title_en },
-      ]}
-      rightSidebar={
-        <div className="space-y-4">
-          {/* Lesson Actions Card */}
-          <div className="p-4 rounded-3xl border border-[#E5EAF0] dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xs space-y-3">
-            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
-              {isKhmer ? "សកម្មភាពសិក្សា" : "Lesson Mastery"}
-            </span>
-
-            {/* Mark as Complete Button */}
-            {!isCompleted ? (
-              <button
-                type="button"
-                onClick={() => complete.mutate()}
-                disabled={complete.isPending}
-                className="w-full h-11 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold text-xs flex items-center justify-center gap-1.5 transition active:scale-95 cursor-pointer border border-slate-200 dark:border-slate-700 shadow-xs"
-              >
-                {complete.isPending ? (
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                ) : (
-                  <Check className="h-4 w-4 text-emerald-600" />
-                )}
-                <span>{isKhmer ? "បានយល់មេរៀននេះ" : "Mark as Understood"}</span>
-              </button>
-            ) : (
-              <div className="w-full h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-bold text-xs flex items-center justify-center gap-1.5 border border-emerald-200 dark:border-emerald-800 shadow-xs">
-                <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-                <span>{isKhmer ? "✓ បានបញ្ចប់ (+35 XP)" : "✓ Mastered (+35 XP)"}</span>
-              </div>
-            )}
-
-            {/* Quiz Button — Every lesson has an interactive laboratory quiz */}
-            <button
-              type="button"
-              onClick={() => {
-                sounds.playPop();
-                navigate({ to: "/lessons/$lessonId/quiz", params: { lessonId } });
-              }}
-              className="w-full h-11 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs flex items-center justify-center gap-1.5 shadow-md shadow-emerald-600/30 transition active:scale-[0.98] cursor-pointer"
-            >
-              <HelpCircle className="h-4 w-4" />
-              <span>{isKhmer ? "ធ្វើតេស្ត Quiz (+50 XP)" : "Take Quiz (+50 XP)"}</span>
-              <ArrowRight className="h-4 w-4" />
-            </button>
-          </div>
-
-          {/* Ask Tutor about this lesson */}
-          <div className="p-4 rounded-3xl border border-[#E5EAF0] dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xs space-y-3">
-            <div className="flex items-center gap-2.5">
-              <div className="h-8 w-8 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 grid place-items-center shrink-0 border border-emerald-200/60 dark:border-emerald-800/60">
-                <GraduationCap className="h-4.5 w-4.5" />
-              </div>
-              <div>
-                <h4 className="text-xs font-bold text-slate-900 dark:text-white leading-tight">
-                  {isKhmer ? "លោកគ្រូ វុឌ្ឍ" : "Kru Vuth — STEM Mentor"}
-                </h4>
-                <span className="text-[10.5px] text-slate-400 font-medium">
-                  {isKhmer ? "ជំនួយការដោះស្រាយមេរៀន MoEYS" : "Instant MoEYS Lesson Guidance"}
-                </span>
-              </div>
-            </div>
-            <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
-              {isKhmer
-                ? `មានចម្ងល់លើមេរៀន "${lesson.title_km}" មែនទេ? សួរលោកគ្រូ វុឌ្ឍ ដើម្បីទទួលបានការពន្យល់។`
-                : `Have questions about "${lesson.title_en}"? Ask Kru Vuth for instant clarification.`}
-            </p>
-            <Link
-              to="/tutor"
-              search={{
-                initialPrompt: isKhmer
-                  ? `ពន្យល់ខ្ញុំអំពីមេរៀន "${lesson.title_km}" ថ្នាក់ទី ${lesson.grade}`
-                  : `Please explain the lesson "${lesson.title_en}" Grade ${lesson.grade}`,
-              }}
-              className="w-full h-9 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs tracking-wide transition flex items-center justify-center gap-1.5 shadow-2xs active:scale-95 cursor-pointer"
-            >
-              <GraduationCap className="h-3.5 w-3.5" />
-              <span>{isKhmer ? "សួរអំពីមេរៀននេះ" : "Ask About Lesson"}</span>
-            </Link>
-          </div>
-
-          {/* Lesson Metadata Card */}
-          <div className="p-4 rounded-3xl border border-[#E5EAF0] dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xs space-y-2 text-xs">
-            <span className="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">
-              {isKhmer ? "ព័ត៌មានមេរៀន MoEYS" : "Lesson Details"}
-            </span>
-            <div className="flex items-center justify-between text-slate-600 dark:text-slate-300">
-              <span>{isKhmer ? "មុខវិជ្ជា" : "Subject"}</span>
-              <span className="font-bold text-slate-900 dark:text-white">
-                {lesson.subject ? (isKhmer ? lesson.subject.name_km : lesson.subject.name_en) : "STEM"}
-              </span>
-            </div>
-            <div className="flex items-center justify-between text-slate-600 dark:text-slate-300">
-              <span>{isKhmer ? "កម្រិតថ្នាក់" : "Grade Level"}</span>
-              <span className="font-bold text-slate-900 dark:text-white">Grade {lesson.grade}</span>
-            </div>
-            <div className="flex items-center justify-between text-slate-600 dark:text-slate-300">
-              <span>{isKhmer ? "រយៈពេលសិក្សា" : "Est. Time"}</span>
-              <span className="font-bold text-slate-900 dark:text-white">
-                {lesson.estimated_minutes} {isKhmer ? "នាទី" : "mins"}
-              </span>
-            </div>
-          </div>
-        </div>
-      }
-    >
-      <div className="space-y-6">
-        {/* ================================================================== */}
-        {/* 1. STICKY LESSON HEADER: BACK, BREADCRUMB & BILINGUAL TOGGLE       */}
-        {/* ================================================================== */}
-        <header
-          className="lg:hidden sticky top-0 z-30 border-b border-slate-200/80 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md transition-colors header-safe-top px-4 pb-2.5"
-          style={{ paddingTop: "max(3.25rem, calc(env(safe-area-inset-top, 0px) + 0.5rem))" }}
-        >
-          <div className="mx-auto w-full max-w-md px-4 sm:px-6 py-2.5 flex items-center justify-between gap-2">
-            {/* Back Button to Roadmap */}
+    <div className="min-h-screen overflow-x-clip bg-white dark:bg-slate-950 text-[#111827] dark:text-slate-100 selection:bg-emerald-500 selection:text-white flex flex-col">
+      {/* ================================================================== */}
+      {/* 1. DISTRACTION-FREE FULL-SCREEN READER BAR                         */}
+      {/* ================================================================== */}
+      <header className="sticky top-0 z-30 border-b border-[#E5EAF0] dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md pt-[max(3.25rem,calc(env(safe-area-inset-top,0px)+0.5rem))] max-[441px]:pt-[max(1rem,calc(env(safe-area-inset-top,0px)+0.25rem))] px-5 sm:px-8 lg:px-12 lg:pt-2">
+        <div className="mx-auto w-full max-w-[1360px] h-13 max-[441px]:h-12 flex items-center justify-between gap-3">
+          {/* Left: Back to Curriculum & Compact Context */}
+          <div className="flex items-center gap-3 min-w-0">
             <Link
               to="/lessons"
               onClick={() => sounds.playPop()}
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-emerald-600 transition cursor-pointer py-1"
-              aria-label="Back to STEM Roadmap"
+              className="inline-flex items-center gap-1.5 rounded-lg px-2 text-xs font-semibold leading-relaxed sm:leading-normal text-[#64748B] hover:text-[#111827] dark:hover:text-white transition min-h-[44px] shrink-0"
+              aria-label={isKhmer ? "ត្រឡប់ទៅកម្មវិធីសិក្សា" : "Back to Curriculum"}
             >
-              <div className="grid h-8 w-8 place-items-center rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 shadow-2xs">
-                <ArrowLeft className="h-4 w-4" />
-              </div>
-              <span className="hidden sm:inline font-semibold">
-                {isKhmer ? "កម្មវិធីសិក្សា" : "Roadmap"}
-              </span>
+              <ArrowLeft className="h-4 w-4" />
+              <span>{isKhmer ? "កម្មវិធីសិក្សា" : "Curriculum"}</span>
             </Link>
 
-            {/* Middle: Subject Pill */}
-            <div className="flex items-center gap-1.5 min-w-0">
-              <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-50 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-800 truncate">
-                <IconComp className="h-3 w-3 shrink-0" />
-                <span>
-                  {lesson.subject
-                    ? isKhmer
-                      ? lesson.subject.name_km
-                      : lesson.subject.name_en
-                    : "STEM"}
-                </span>
-                <span>·</span>
-                <span>{isKhmer ? `ថ្នាក់ទី ${lesson.grade}` : `Grade ${lesson.grade}`}</span>
-              </span>
-            </div>
+            <span className="hidden sm:inline text-[#E5EAF0] dark:text-slate-700">/</span>
 
-            {/* Right: Instant 1-Tap Bilingual Switcher */}
-            <div className="flex items-center gap-1">
-              <div className="inline-flex p-0.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-850 text-xs">
-                <button
-                  type="button"
-                  onClick={() => {
-                    sounds.playPop();
-                    setViewLang("km");
-                    setLanguage("km");
-                  }}
-                  className={cn(
-                    "px-2 py-0.5 rounded-lg font-bold text-[11px] transition cursor-pointer",
-                    viewLang === "km"
-                      ? "bg-white dark:bg-slate-800 text-emerald-600 shadow-2xs font-extrabold"
-                      : "text-slate-500 hover:text-slate-900",
-                  )}
-                  title="មើលជាភាសាខ្មែរ"
-                >
-                  🇰🇭 ខ្មែរ
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    sounds.playPop();
-                    setViewLang("en");
-                    setLanguage("en");
-                  }}
-                  className={cn(
-                    "px-2 py-0.5 rounded-lg font-bold text-[11px] transition cursor-pointer",
-                    viewLang === "en"
-                      ? "bg-white dark:bg-slate-800 text-emerald-600 shadow-2xs font-extrabold"
-                      : "text-slate-500 hover:text-slate-900",
-                  )}
-                  title="View in English"
-                >
-                  🇬🇧 EN
-                </button>
-              </div>
-            </div>
-          </div>
-        </header>
-
-        {/* ================================================================== */}
-        {/* 2. EDITORIAL ARTICLE (SINGLE UNIFIED SURFACE WITHOUT BOX OVERLOAD) */}
-        {/* ================================================================== */}
-        <LessonContentErrorBoundary>
-          <article className="mx-auto w-full max-w-md sm:max-w-lg md:max-w-xl lg:max-w-none px-4 sm:px-6 lg:px-0 pt-5 pb-32 lg:pb-8 space-y-6">
-          {/* Article Header */}
-          <div className="space-y-2 pb-5 border-b border-slate-200/80 dark:border-slate-800">
-            <div className="flex items-center justify-between gap-2">
-              <span className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400">
-                {lesson.subject
-                  ? isKhmer
-                    ? lesson.subject.name_km
-                    : lesson.subject.name_en
-                  : "STEM"}{" "}
-                ·{" "}
-                {isKhmer
-                  ? `ថ្នាក់ទី ${lesson.grade} · មេរៀនទី ${lesson.sort_order}`
-                  : `Grade ${lesson.grade} · Lesson ${lesson.sort_order}`}
-              </span>
-
-              {isCompleted ? (
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
-                  <Check className="h-3 w-3 stroke-[3]" />
-                  <span>{isKhmer ? "បានបញ្ចប់" : "Mastered"}</span>
-                </span>
-              ) : (
-                <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border border-amber-200/80 dark:border-amber-800">
-                  <Zap className="h-3 w-3 fill-current text-amber-500" />
-                  <span>{isKhmer ? "កំពុងរៀន" : "In Progress"}</span>
-                </span>
-              )}
-            </div>
-
-            <h1 className="font-display text-2xl sm:text-3xl font-black text-slate-900 dark:text-white leading-tight tracking-tight">
-              {title}
-            </h1>
-
-            {summary && (
-              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed pt-0.5">
-                {summary}
-              </p>
-            )}
-
-            {/* Minimal Inline Metadata Row (No nested boxes!) */}
-            <div className="flex items-center gap-3 text-xs text-slate-500 pt-1">
-              <span className="inline-flex items-center gap-1 font-semibold">
-                <Clock className="h-3.5 w-3.5 text-slate-400" />
-                <span>
-                  {lesson.estimated_minutes} {isKhmer ? "នាទី" : "mins"}
-                </span>
-              </span>
-              <span>•</span>
-              <span className="inline-flex items-center gap-1 font-bold text-amber-600 dark:text-amber-400">
-                <Sparkles className="h-3.5 w-3.5" />
-                <span>+{lesson.xp_reward || 35} XP</span>
-              </span>
-            </div>
+            <span className="hidden sm:inline text-xs text-[#64748B] truncate">
+              {lesson.subject
+                ? isKhmer
+                  ? lesson.subject.name_km
+                  : lesson.subject.name_en
+                : "STEM"}{" "}
+              · {isKhmer ? `ថ្នាក់ទី ${lesson.grade}` : `Grade ${lesson.grade}`}
+            </span>
           </div>
 
-          {/* Real-World Context & Application */}
-          <section className="rounded-2xl border border-emerald-200/90 dark:border-emerald-800/80 bg-emerald-50/40 dark:bg-emerald-950/20 p-4 space-y-1.5 shadow-2xs">
-            <div className="flex items-center gap-2 text-xs font-bold text-emerald-800 dark:text-emerald-300">
-              <Compass className="h-4 w-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
-              <span>
-                {isKhmer
-                  ? "ការអនុវត្តជាក់ស្តែងក្នុងជីវិតពិត"
-                  : "Real-World Application & Concept Context"}
-              </span>
-            </div>
-            <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed font-normal">
-              {practicalInsight}
-            </p>
-          </section>
-
-          {/* Core Markdown Body */}
-          <div className="prose prose-slate dark:prose-invert max-w-none text-foreground pt-1">
-            {body ? (
-              <SafeMarkdownBoundary fallbackText={body}>
-                <ReactMarkdown
-                  remarkPlugins={[remarkGfm, remarkMath]}
-                  rehypePlugins={[[rehypeKatex, { throwOnError: false, strict: false }]]}
-                  components={{
-                    h2: ({ children }) => (
-                      <div className="mt-8 mb-3 pb-2 border-b border-slate-200 dark:border-slate-800">
-                        <h2 className="font-display text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-snug m-0">
-                          {children}
-                        </h2>
-                      </div>
-                    ),
-                    h3: ({ children }) => (
-                      <h3 className="font-display text-sm sm:text-base font-bold text-slate-800 dark:text-slate-200 mt-5 mb-2">
-                        {children}
-                      </h3>
-                    ),
-                    p: ({ children }) => (
-                      <p className="text-xs sm:text-sm leading-relaxed text-slate-700 dark:text-slate-300 my-2">
-                        {children}
-                      </p>
-                    ),
-                    ul: ({ children }) => (
-                      <ul className="my-3 space-y-2 pl-1 list-none">{children}</ul>
-                    ),
-                    li: ({ children }) => (
-                      <li className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-                        <span className="mt-2 h-1.5 w-1.5 rounded-full bg-slate-400 dark:bg-slate-500 shrink-0" />
-                        <div className="flex-1">{children}</div>
-                      </li>
-                    ),
-                    blockquote: ({ children }) => (
-                      <div className="my-4 rounded-2xl border border-amber-200 dark:border-amber-900/60 bg-amber-50/60 dark:bg-amber-950/20 p-4 text-xs sm:text-sm text-slate-800 dark:text-slate-200 space-y-1">
-                        <div className="flex items-center gap-1.5 font-bold text-xs text-amber-700 dark:text-amber-400">
-                          <Lightbulb className="h-4 w-4 text-amber-500 shrink-0" />
-                          <span>
-                            {isKhmer
-                              ? "ឧទាហរណ៍ជាក់ស្តែង & គន្លឹះដោះស្រាយ"
-                              : "Worked Example & Concept Tip"}
-                          </span>
-                        </div>
-                        <div className="leading-relaxed not-italic">{children}</div>
-                      </div>
-                    ),
-                  }}
-                >
-                  {body}
-                </ReactMarkdown>
-              </SafeMarkdownBoundary>
-            ) : (
-              <p className="text-slate-400 text-xs">មិនទាន់មានទិន្នន័យមេរៀននេះនៅឡើយទេ។</p>
-            )}
-          </div>
-
-          {/* Interactive Concept Quick-Check */}
-          {checkData && (
-            <div className="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-850/50 p-4 sm:p-5 space-y-3">
-              <div className="flex items-center gap-2">
-                <Brain className="h-5 w-5 text-indigo-500 shrink-0" />
-                <div>
-                  <h3 className="font-display text-sm font-bold text-slate-900 dark:text-white leading-tight">
-                    {isKhmer ? "សំណួរពិចារណាលើមេរៀន" : "Lesson Concept Check"}
-                  </h3>
-                  <p className="text-[10px] text-slate-500">
-                    {isKhmer
-                      ? "ជ្រើសរើសចម្លើយដើម្បីផ្ទៀងផ្ទាត់ការយល់ដឹងរបស់អ្នក"
-                      : "Select an answer to verify your understanding"}
-                  </p>
-                </div>
-              </div>
-
-              <p className="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-200 bg-white dark:bg-slate-800 p-3 rounded-xl border border-slate-200/60 dark:border-slate-700">
-                {isKhmer ? checkData.questionKm : checkData.questionEn}
-              </p>
-
-              <div className="grid grid-cols-2 gap-2">
-                {checkData.options.map((opt, optIdx) => {
-                  const isSelected = selectedOptionIdx === optIdx;
-                  const isCorrect = opt.isCorrect;
-
-                  return (
-                    <button
-                      key={opt.labelEn}
-                      type="button"
-                      onClick={() => {
-                        setSelectedOptionIdx(optIdx);
-                        setHasAnsweredCheck(true);
-                        if (isCorrect) {
-                          sounds.playCorrect();
-                        } else {
-                          sounds.playWrong();
-                        }
-                      }}
-                      className={cn(
-                        "p-2.5 rounded-xl border-b-[3px] text-xs font-bold transition-all active:border-b-0 active:translate-y-1 cursor-pointer flex items-center justify-center gap-1.5 shadow-2xs",
-                        isSelected
-                          ? isCorrect
-                            ? "bg-emerald-600 text-white border-emerald-800 shadow-emerald-500/30"
-                            : "bg-red-600 text-white border-red-800 shadow-red-500/30"
-                          : "bg-white dark:bg-slate-800 border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:border-emerald-500",
-                      )}
-                    >
-                      <span>{isKhmer ? opt.labelKm : opt.labelEn}</span>
-                      {isSelected && isCorrect && <Check className="h-3.5 w-3.5 stroke-[3]" />}
-                    </button>
-                  );
-                })}
-              </div>
-
-              {hasAnsweredCheck && selectedOptionIdx !== null && (
-                <div
-                  className={cn(
-                    "p-3 rounded-xl text-xs leading-relaxed animate-in fade-in duration-200 border",
-                    checkData.options[selectedOptionIdx].isCorrect
-                      ? "bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800"
-                      : "bg-amber-50 dark:bg-amber-950/40 text-amber-800 dark:text-amber-300 border-amber-200 dark:border-amber-800",
-                  )}
-                >
-                  <p className="font-bold mb-0.5">
-                    {checkData.options[selectedOptionIdx].isCorrect
-                      ? isKhmer
-                        ? "ត្រឹមត្រូវអស្ចារ្យណាស់!"
-                        : "Spot on! Excellent!"
-                      : isKhmer
-                        ? "សូមសាកល្បងពិចារណាម្តងទៀត!"
-                        : "Almost there, keep trying!"}
-                  </p>
-                  <p>{isKhmer ? checkData.explanationKm : checkData.explanationEn}</p>
-                </div>
-              )}
-            </div>
-          )}
-
-          {/* ============================================================== */}
-          {/* 3. INTERACTIVE SHORT PRACTICE EXERCISES & CALCULATION LAB      */}
-          {/* ============================================================== */}
-          {currentExercise && (
-            <section className="rounded-3xl border border-emerald-200/90 dark:border-emerald-800/80 bg-white dark:bg-slate-900 p-5 sm:p-6 space-y-4 shadow-sm">
-              <div className="flex items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
-                <div className="flex items-center gap-2.5">
-                  <div className="h-8 w-8 rounded-xl bg-emerald-100 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300 grid place-items-center">
-                    <PenTool className="h-4 w-4" />
-                  </div>
-                  <div>
-                    <h3 className="font-display text-sm sm:text-base font-bold text-slate-900 dark:text-white leading-tight">
-                      {isKhmer ? "លំហាត់អនុវត្តខ្លីៗ & គណនាជាក់ស្តែង" : "Short Practice & Calculation Exercises"}
-                    </h3>
-                    <p className="text-[11px] text-slate-500">
-                      {isKhmer
-                        ? "អនុវត្តទ្រឹស្តីជាមួយលំហាត់ជាក់ស្តែងដើម្បីពង្រឹងការយល់ដឹង"
-                        : "Apply theory with step-by-step problem calculations"}
-                    </p>
-                  </div>
-                </div>
-
-                {practiceExercises.length > 1 && (
-                  <span className="text-[11px] font-bold text-slate-500 bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-full shrink-0">
-                    {activeExerciseIdx + 1} / {practiceExercises.length}
-                  </span>
-                )}
-              </div>
-
-              {/* Exercise Title & Problem Statement */}
-              <div className="space-y-2">
-                <div className="flex items-center gap-2">
-                  <span className="text-xs font-black text-emerald-700 dark:text-emerald-400">
-                    {isKhmer ? currentExercise.titleKm : currentExercise.titleEn}
-                  </span>
-                  {completedExerciseIds.has(currentExercise.id) && (
-                    <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300">
-                      ✓ {isKhmer ? "ឆ្លើយត្រូវ" : "Solved"}
-                    </span>
-                  )}
-                </div>
-
-                <p className="text-xs sm:text-sm font-semibold text-slate-800 dark:text-slate-200 leading-relaxed">
-                  {isKhmer ? currentExercise.questionKm : currentExercise.questionEn}
-                </p>
-
-                {/* KaTeX Problem Expression Box */}
-                {currentExercise.formulaOrContext && (
-                  <div className="my-2 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-850 border border-slate-200/80 dark:border-slate-800 text-center font-bold text-emerald-700 dark:text-emerald-300 text-base sm:text-lg overflow-x-auto whitespace-nowrap scrollbar-none">
-                    <SafeMathBlock math={currentExercise.formulaOrContext} />
-                  </div>
-                )}
-              </div>
-
-              {/* 4 Interactive Answer Options */}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-1">
-                {currentExercise.options?.map((opt: any, optIdx: number) => {
-                  const isSelected = selectedExerciseOptionIdx === optIdx;
-                  const isCorrect = opt.isCorrect;
-
-                  return (
-                    <button
-                      key={optIdx}
-                      type="button"
-                      onClick={() => {
-                        setSelectedExerciseOptionIdx(optIdx);
-                        setHasAnsweredExercise(true);
-                        if (isCorrect) {
-                          sounds.playCorrect();
-                          if (!completedExerciseIds.has(currentExercise.id)) {
-                            setCompletedExerciseIds((prev) => new Set([...prev, currentExercise.id]));
-                            toast.success(isKhmer ? "+10 XP! ចម្លើយត្រឹមត្រូវអស្ចារ្យណាស់" : "+10 XP! Spot on answer!");
-                          }
-                        } else {
-                          sounds.playWrong();
-                          toast.error(isKhmer ? "មិនទាន់ត្រឹមត្រូវទេ! សាកល្បងម្តងទៀត ឬមើលរបៀបដោះស្រាយ" : "Not quite! Try again or view solution");
-                        }
-                      }}
-                      className={cn(
-                        "p-3 rounded-2xl border-b-[3px] text-xs font-bold transition-all text-left flex items-center justify-between gap-2 cursor-pointer shadow-2xs",
-                        isSelected
-                          ? isCorrect
-                            ? "bg-emerald-600 text-white border-emerald-800 shadow-emerald-500/25 active:translate-y-0.5 active:border-b-0"
-                            : "bg-red-600 text-white border-red-800 shadow-red-500/25 active:translate-y-0.5 active:border-b-0"
-                          : "bg-slate-50 dark:bg-slate-800/80 border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:border-emerald-400 active:translate-y-0.5 active:border-b-0"
-                      )}
-                    >
-                      <span>{isKhmer ? opt.labelKm : opt.labelEn}</span>
-                      {isSelected && isCorrect && <Check className="h-4 w-4 stroke-[3]" />}
-                    </button>
-                  );
-                })}
-              </div>
-
-              {/* Tip Callout */}
-              {currentExercise.tipKm && (
-                <div className="p-3 rounded-2xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-200/80 dark:border-amber-800/60 flex items-start gap-2 text-xs text-amber-950 dark:text-amber-200">
-                  <Lightbulb className="h-4 w-4 text-amber-500 shrink-0 mt-0.5" />
-                  <p className="leading-relaxed">
-                    <strong className="font-bold">{isKhmer ? "គន្លឹះដោះស្រាយ៖ " : "Tip: "}</strong>
-                    {currentExercise.tipKm}
-                  </p>
-                </div>
-              )}
-
-              {/* Expandable Step-by-Step Solution Breakdown */}
-              <div className="pt-1 space-y-2">
-                <button
-                  type="button"
-                  onClick={() => {
-                    sounds.playPop();
-                    setShowExerciseSolution(!showExerciseSolution);
-                  }}
-                  className="w-full py-2.5 px-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-850 hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-300 flex items-center justify-between transition cursor-pointer"
-                >
-                  <span className="flex items-center gap-2">
-                    <BookOpen className="h-3.5 w-3.5 text-emerald-600" />
-                    <span>
-                      {showExerciseSolution
-                        ? isKhmer ? "លាក់របៀបដោះស្រាយលម្អិត" : "Hide Step-by-Step Solution"
-                        : isKhmer ? "មើលរបៀបដោះស្រាយលម្អិតមួយជំហានម្តងៗ" : "View Step-by-Step Solution"}
-                    </span>
-                  </span>
-                  {showExerciseSolution ? <ChevronUp className="h-4 w-4" /> : <ChevronDown className="h-4 w-4" />}
-                </button>
-
-                {showExerciseSolution && (
-                  <div className="p-4 rounded-2xl bg-slate-50/90 dark:bg-slate-850/80 border border-slate-200/80 dark:border-slate-800 text-xs sm:text-sm text-slate-800 dark:text-slate-200 space-y-2 animate-in fade-in duration-200">
-                    <SafeMarkdownBoundary fallbackText={isKhmer ? currentExercise.stepByStepSolutionKm : currentExercise.stepByStepSolutionEn}>
-                      <ReactMarkdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[[rehypeKatex, { throwOnError: false, strict: false }]]}>
-                        {isKhmer ? currentExercise.stepByStepSolutionKm : currentExercise.stepByStepSolutionEn}
-                      </ReactMarkdown>
-                    </SafeMarkdownBoundary>
-                  </div>
-                )}
-              </div>
-
-              {/* Next Exercise Navigation */}
-              {practiceExercises.length > 1 && (
-                <div className="pt-2 flex items-center justify-between border-t border-slate-100 dark:border-slate-800 text-xs">
-                  <span className="text-slate-400">
-                    {isKhmer
-                      ? `បានដោះស្រាយ ${completedExerciseIds.size}/${practiceExercises.length} លំហាត់`
-                      : `Solved ${completedExerciseIds.size}/${practiceExercises.length}`}
-                  </span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      sounds.playPop();
-                      const nextIdx = (activeExerciseIdx + 1) % practiceExercises.length;
-                      setActiveExerciseIdx(nextIdx);
-                      setSelectedExerciseOptionIdx(null);
-                      setHasAnsweredExercise(false);
-                      setShowExerciseSolution(false);
-                    }}
-                    className="px-3.5 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 font-bold flex items-center gap-1.5 hover:bg-emerald-100 dark:hover:bg-emerald-900 transition cursor-pointer"
-                  >
-                    <span>{isKhmer ? "លំហាត់បន្ទាប់" : "Next Exercise"}</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
-                  </button>
-                </div>
-              )}
-            </section>
-          )}
-
-          {/* Academic Study Assistant Link */}
-          <div className="pt-2 flex items-center justify-center">
-            <Link
-              to="/tutor"
-              search={{
-                initialPrompt: lesson
-                  ? `សូមជួយពន្យល់មេរៀន «${lesson.title_km}» មុខវិជ្ជា ${lesson.subject ? (isKhmer ? lesson.subject.name_km : lesson.subject.name_en) : "STEM"} ថ្នាក់ទី ${lesson.grade} ឱ្យខ្ញុំយល់ច្បាស់បន្តិច។`
-                  : undefined,
-              }}
-              onClick={() => sounds.playPop()}
-              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-200 dark:hover:bg-slate-700 transition"
-            >
-              <GraduationCap className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-              <span>
-                {isKhmer
-                  ? "សួរលោកគ្រូ វុឌ្ឍ អំពីមេរៀននេះ →"
-                  : "Ask Kru Vuth about this lesson →"}
-              </span>
-            </Link>
-          </div>
-        </article>
-      </LessonContentErrorBoundary>
-
-        {/* ================================================================== */}
-        {/* 7. HIGH-IMPACT TACTILE ACTION DOCK (STICKY BOTTOM BAR - MOBILE ONLY) */}
-        {/* ================================================================== */}
-        <aside className="lg:hidden fixed bottom-16 sm:bottom-18 left-0 right-0 z-20 mx-auto max-w-md px-4 pointer-events-none">
-          <div className="p-3 rounded-3xl bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border border-slate-200/90 dark:border-slate-800 shadow-2xl flex items-center gap-2 pointer-events-auto">
-            {/* Mark as Complete Button */}
-            {!isCompleted ? (
+          {/* Right: Outline Toggle (when collapsed) & 1-Tap Bilingual Switcher */}
+          <div className="flex items-center gap-2.5 shrink-0">
+            {!isDesktopOutlineOpen && (
               <button
                 type="button"
-                onClick={() => complete.mutate()}
-                disabled={complete.isPending}
-                className="flex-1 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold text-xs flex items-center justify-center gap-1.5 transition active:scale-95 cursor-pointer border border-slate-200 dark:border-slate-700 shadow-xs"
+                onClick={() => {
+                  sounds.playPop();
+                  setIsDesktopOutlineOpen(true);
+                }}
+                className="hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-[#E5EAF0] dark:border-slate-800 bg-[#F8FAFC] dark:bg-slate-900 text-xs font-semibold text-[#111827] dark:text-slate-200 hover:border-[#059669] transition cursor-pointer"
               >
-                {complete.isPending ? (
-                  <Loader2 className="h-4 w-4 animate-spin" />
-                ) : (
-                  <Check className="h-4 w-4 text-emerald-600" />
-                )}
-                <span>{isKhmer ? "បានយល់មេរៀននេះ" : "Mark as Understood"}</span>
+                <span>{isKhmer ? "មាតិកាមេរៀន" : "Outline"}</span>
               </button>
-            ) : (
-              <div className="flex-1 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-bold text-xs flex items-center justify-center gap-1.5 border border-emerald-200 dark:border-emerald-800 shadow-xs">
-                <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-                <span>{isKhmer ? "✓ បានបញ្ចប់មេរៀន (+35 XP)" : "✓ Mastered (+35 XP)"}</span>
-              </div>
             )}
 
-            {/* Direct Quiz Challenge Button */}
-            <button
-              type="button"
-              onClick={() => {
-                sounds.playPop();
-                navigate({ to: "/lessons/$lessonId/quiz", params: { lessonId } });
-              }}
-              className="flex-1 h-12 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-black text-xs sm:text-sm flex items-center justify-center gap-1.5 shadow-lg shadow-emerald-600/30 transition active:scale-[0.98] cursor-pointer border-b-[4px] border-emerald-800 active:border-b-0 active:translate-y-1"
-            >
-              <HelpCircle className="h-4 w-4" />
-              <span>{isKhmer ? "ធ្វើតេស្ត Quiz" : "Take Quiz"}</span>
-              <ArrowRight className="h-4 w-4" />
-            </button>
+            <div className="inline-flex p-0.5 rounded-xl border border-[#E5EAF0] dark:border-slate-800 bg-[#F8FAFC] dark:bg-slate-800 shrink-0">
+              <button
+                type="button"
+                onClick={() => {
+                  sounds.playPop();
+                  setViewLang("km");
+                  setLanguage("km");
+                }}
+                className={cn(
+                  "inline-flex min-h-11 min-w-11 items-center justify-center px-2 rounded-lg font-semibold text-xs leading-relaxed transition cursor-pointer",
+                  viewLang === "km"
+                    ? "bg-white dark:bg-slate-900 text-[#059669] shadow-2xs"
+                    : "text-[#64748B] hover:text-[#111827]",
+                )}
+              >
+                ខ្មែរ
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  sounds.playPop();
+                  setViewLang("en");
+                  setLanguage("en");
+                }}
+                className={cn(
+                  "inline-flex min-h-11 min-w-11 items-center justify-center px-2 rounded-lg font-semibold text-xs leading-relaxed transition cursor-pointer",
+                  viewLang === "en"
+                    ? "bg-white dark:bg-slate-900 text-[#059669] shadow-2xs"
+                    : "text-[#64748B] hover:text-[#111827]",
+                )}
+              >
+                EN
+              </button>
+            </div>
           </div>
-        </aside>
+        </div>
+      </header>
+
+      {/* ================================================================== */}
+      {/* 2. FULL-SCREEN TEXTBOOK WORKSPACE                                  */}
+      {/* ================================================================== */}
+      <div className="flex-1 w-full max-w-[1360px] mx-auto px-6 sm:px-8 lg:px-12 py-3 sm:py-6 lg:py-10 flex items-start justify-center gap-12">
+        <LessonContentErrorBoundary>
+          <article
+            lang={isKhmer ? "km" : "en"}
+            className="w-full max-w-[820px] min-w-0 pb-8 lg:pb-16"
+          >
+            <div className="space-y-2.5 sm:space-y-8">
+              {/* Compact Lesson Header */}
+              <header
+                id="lesson-intro"
+                className="scroll-mt-24 space-y-1.5 sm:space-y-3 pb-2 sm:pb-6 border-b-0 sm:border-b border-[#E5EAF0] dark:border-slate-800"
+              >
+                <div className="flex items-center gap-2 text-xs font-semibold text-[#059669] dark:text-emerald-400">
+                  <span>
+                    {lesson.subject
+                      ? isKhmer
+                        ? lesson.subject.name_km
+                        : lesson.subject.name_en
+                      : "STEM"}
+                  </span>
+                  <span className="text-[#E5EAF0] dark:text-slate-700">·</span>
+                  <span>
+                    {isKhmer ? `ថ្នាក់ទី ${lesson.grade}` : `Grade ${lesson.grade}`}
+                  </span>
+                  <span className="text-[#E5EAF0] dark:text-slate-700">·</span>
+                  <span>
+                    {isKhmer ? `មេរៀនទី ${lesson.sort_order}` : `Lesson ${lesson.sort_order}`}
+                  </span>
+                </div>
+
+                <h1 className="font-display text-[23px] sm:text-[30px] font-semibold sm:font-extrabold text-[#111827] dark:text-white leading-relaxed sm:leading-snug tracking-tight">
+                  {title}
+                </h1>
+
+                {summary && (
+                  <p className="font-sans text-[15px] sm:text-[16.5px] text-[#64748B] dark:text-slate-400 leading-[1.65] sm:leading-[1.7]">
+                    {summary}
+                  </p>
+                )}
+
+                <div className="flex items-center gap-3 text-[11px] sm:text-xs leading-relaxed sm:leading-normal text-[#64748B] pt-0.5 flex-wrap">
+                  <span className="inline-flex items-center gap-1.5">
+                    <Clock className="h-3.5 w-3.5" />
+                    <span>
+                      {lesson.estimated_minutes} {isKhmer ? "នាទីអាន" : "min read"}
+                    </span>
+                  </span>
+                  {unitContext.unit && (
+                    <>
+                      <span className="text-[#E5EAF0] dark:text-slate-700">·</span>
+                      <span className="truncate max-w-[360px]">
+                        {isKhmer ? unitContext.unit.title_km : unitContext.unit.title_en}
+                      </span>
+                    </>
+                  )}
+                </div>
+
+                {/* Two-Layer Curriculum Attribution Badge */}
+                {(() => {
+                  const objectiveId =
+                    "objectiveId" in lesson ? lesson.objectiveId : undefined;
+                  return (
+                    <div className="flex items-center gap-2 pt-1 flex-wrap">
+                      <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200/80 dark:border-emerald-800/60 px-2.5 py-0.5 text-[11px] font-semibold leading-relaxed text-emerald-700 dark:text-emerald-300">
+                        <GraduationCap className="h-3.5 w-3.5 shrink-0" />
+                        <span>
+                          {isKhmer ? "ស្របតាមកម្មវិធីសិក្សា MoEYS" : "Aligned with MoEYS Curriculum"}
+                          {objectiveId ? ` · ${objectiveId}` : ""}
+                        </span>
+                      </span>
+                      {objectiveId && (
+                        <span className="inline-flex items-center gap-1 rounded-full bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 px-2.5 py-0.5 text-[11px] font-medium leading-relaxed text-slate-600 dark:text-slate-300">
+                          <CheckCircle2 className="h-3 w-3 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                          <span>{isKhmer ? "អត្ថបទដើម ScienceKH" : "ScienceKH Original"}</span>
+                        </span>
+                      )}
+                    </div>
+                  );
+                })()}
+              </header>
+
+              {/* Mobile & Tablet Collapsible Lesson Contents */}
+              <div className="xl:hidden border-y border-[#E5EAF0] dark:border-slate-800">
+                <button
+                  type="button"
+                  onClick={() => {
+                    sounds.playPop();
+                    setShowMobileOutline(!showMobileOutline);
+                  }}
+                  className="w-full min-h-11 px-1 py-2 flex items-center justify-between text-xs font-bold leading-relaxed text-[#111827] dark:text-white cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#059669]"
+                  aria-expanded={showMobileOutline}
+                  aria-controls="lesson-contents-panel"
+                >
+                  <span>{isKhmer ? "ក្នុងមេរៀននេះ" : "On This Lesson"}</span>
+                  {showMobileOutline ? (
+                    <ChevronUp className="h-4 w-4 text-[#64748B]" />
+                  ) : (
+                    <ChevronDown className="h-4 w-4 text-[#64748B]" />
+                  )}
+                </button>
+                <ul
+                  id="lesson-contents-panel"
+                  hidden={!showMobileOutline}
+                  className="px-1 pb-2 pt-2 border-t border-[#E5EAF0] dark:border-slate-800 space-y-0.5"
+                >
+                  {tocItems.map((item) => (
+                    <li key={item.id}>
+                      <button
+                        type="button"
+                        onClick={() => scrollToSection(item.id)}
+                        className={cn(
+                          "w-full min-h-11 text-left py-2 rounded-lg text-xs leading-relaxed cursor-pointer transition",
+                          item.level === 3 ? "pl-5 pr-2" : "px-2",
+                          item.id === activeSectionId
+                            ? "text-[#059669] font-semibold bg-[#ECFDF5] dark:bg-emerald-950/40"
+                            : "text-[#64748B] hover:text-[#111827]",
+                        )}
+                      >
+                        {item.title}
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+
+              {/* Why This Matters (Compact, only shown when lesson-specific) */}
+              {practicalInsight && (
+                <section className="border-l-2 border-[#059669] rounded-r-lg bg-[#F8FAFC] dark:bg-slate-900/50 px-3 py-1 sm:rounded-none sm:bg-transparent sm:dark:bg-transparent sm:px-0 sm:py-1 space-y-1">
+                  <h2 className="text-xs font-bold uppercase tracking-wider text-[#059669] dark:text-emerald-400">
+                    {isKhmer ? "ហេតុអ្វីមេរៀននេះសំខាន់" : "Why This Matters"}
+                  </h2>
+                  <p className="font-sans text-[15px] sm:text-[15.5px] leading-[1.65] sm:leading-[1.7] text-[#111827]/90 dark:text-slate-300">
+                    {practicalInsight}
+                  </p>
+                </section>
+              )}
+
+              {/* Main Textbook Body */}
+              <LessonContentRenderer key={lesson.id} body={body} isKhmer={isKhmer} />
+
+              {/* Review Question (Only rendered when supported by lesson data) */}
+              {checkData && (
+                <section
+                  id="lesson-concept-check"
+                  className="scroll-mt-24 pt-5 border-t border-[#E5EAF0] dark:border-slate-800 space-y-3 sm:space-y-4"
+                >
+                  <div className="space-y-1">
+                    <h2 className="font-display text-[18px] sm:text-lg font-semibold sm:font-bold text-[#111827] dark:text-white leading-relaxed">
+                      {isKhmer ? "សំណួរត្រួតពិនិត្យការយល់ដឹង" : "Review Question"}
+                    </h2>
+                    <p className="text-xs text-[#64748B]">
+                      {isKhmer
+                        ? "ជ្រើសរើសចម្លើយដើម្បីផ្ទៀងផ្ទាត់ចំណុចគន្លឹះ"
+                        : "Check your understanding of the key concept above"}
+                    </p>
+                  </div>
+
+                  <div className="space-y-3.5">
+                    <div className="text-[15.5px] font-semibold text-[#111827] dark:text-slate-100 leading-relaxed">
+                      <SafeMarkdownBoundary fallbackText={isKhmer ? checkData.questionKm : checkData.questionEn}>
+                        <ReactMarkdown
+                          remarkPlugins={[remarkGfm, remarkMath]}
+                          rehypePlugins={[[rehypeKatex, { throwOnError: false, strict: false }]]}
+                          components={{ p: ({ children }) => <span className="block">{children}</span> }}
+                        >
+                          {isKhmer ? checkData.questionKm : checkData.questionEn}
+                        </ReactMarkdown>
+                      </SafeMarkdownBoundary>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      {checkData.options.map((opt, optIdx) => {
+                        const isSelected = selectedOptionIdx === optIdx;
+                        const isCorrect = opt.isCorrect;
+
+                        return (
+                          <button
+                            key={opt.labelEn}
+                            type="button"
+                            onClick={() => {
+                              setSelectedOptionIdx(optIdx);
+                              setHasAnsweredCheck(true);
+                              if (isCorrect) {
+                                setHasPassedConceptCheck(true);
+                                sounds.playCorrect();
+                              } else {
+                                sounds.playWrong();
+                              }
+                            }}
+                            className={cn(
+                              "min-h-11 px-3 py-2 rounded-lg border text-sm font-semibold transition-colors cursor-pointer flex items-center justify-between gap-2 text-left",
+                              isSelected
+                                ? isCorrect
+                                  ? "bg-[#059669] text-white border-[#059669]"
+                                  : "bg-red-600 text-white border-red-600"
+                                : "bg-white dark:bg-slate-900 border-[#E5EAF0] dark:border-slate-700 text-[#111827] dark:text-slate-200 hover:border-[#059669]",
+                            )}
+                          >
+                            <span>{isKhmer ? opt.labelKm : opt.labelEn}</span>
+                            {isSelected && isCorrect && <Check className="h-4 w-4 shrink-0" />}
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    {hasAnsweredCheck && selectedOptionIdx !== null && (
+                      <div
+                        className={cn(
+                          "p-3 rounded-lg text-sm leading-relaxed border flex items-start gap-3",
+                          checkData.options[selectedOptionIdx].isCorrect
+                            ? "bg-[#ECFDF5] dark:bg-emerald-950/40 text-emerald-900 dark:text-emerald-200 border-[#059669]/30"
+                            : "bg-amber-50 dark:bg-amber-950/40 text-amber-900 dark:text-amber-200 border-amber-200 dark:border-amber-800",
+                        )}
+                      >
+                        <ScienceMascot
+                          pose={checkData.options[selectedOptionIdx].isCorrect ? "great" : "need-help"}
+                          size="xs"
+                          className="shrink-0 mt-0.5"
+                        />
+                        <div className="min-w-0">
+                          <p className="font-bold mb-0.5">
+                            {checkData.options[selectedOptionIdx].isCorrect
+                              ? isKhmer
+                                ? "ត្រឹមត្រូវ!"
+                                : "Correct!"
+                              : isKhmer
+                                ? "មិនទាន់ត្រឹមត្រូវទេ"
+                                : "Not quite right"}
+                          </p>
+                          <p>{isKhmer ? checkData.explanationKm : checkData.explanationEn}</p>
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </section>
+              )}
+
+              {/* Practice Exercises (Only rendered when supported by lesson data) */}
+              {currentExercise && (
+                <section
+                  id="lesson-practice-exercises"
+                  className="scroll-mt-24 pt-5 border-t border-[#E5EAF0] dark:border-slate-800 space-y-3 sm:space-y-4"
+                >
+                  <div className="flex items-center justify-between gap-3">
+                    <div className="space-y-1">
+                      <h2 className="font-display text-[18px] sm:text-lg font-semibold sm:font-bold text-[#111827] dark:text-white leading-relaxed">
+                        {isKhmer ? "លំហាត់អនុវត្ត" : "Practice Exercise"}
+                      </h2>
+                      <p className="text-xs text-[#64748B]">
+                        {isKhmer ? currentExercise.titleKm : currentExercise.titleEn}
+                      </p>
+                    </div>
+
+                    {practiceExercises.length > 1 && (
+                      <span className="text-xs font-semibold text-[#64748B] bg-[#F8FAFC] dark:bg-slate-800 px-3 py-1 rounded-full border border-[#E5EAF0] dark:border-slate-700 shrink-0">
+                        {activeExerciseIdx + 1} / {practiceExercises.length}
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="space-y-3.5">
+                    <p className="text-[15.5px] font-semibold text-[#111827] dark:text-slate-100 leading-relaxed">
+                      {isKhmer ? currentExercise.questionKm : currentExercise.questionEn}
+                    </p>
+
+                    {currentExercise.formulaOrContext && (
+                      <div className="min-w-0 max-w-full overflow-x-auto border-l-2 border-[#059669]/50 pl-3 py-2">
+                        <SafeMathBlock math={currentExercise.formulaOrContext} />
+                      </div>
+                    )}
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                      {currentExercise.options?.map((opt: any, optIdx: number) => {
+                        const isSelected = selectedExerciseOptionIdx === optIdx;
+                        const isCorrect = opt.isCorrect;
+
+                        return (
+                          <button
+                            key={optIdx}
+                            type="button"
+                            onClick={() => {
+                              setSelectedExerciseOptionIdx(optIdx);
+                              setHasAnsweredExercise(true);
+                              if (isCorrect) {
+                                sounds.playCorrect();
+                                if (!completedExerciseIds.has(currentExercise.id)) {
+                                  setCompletedExerciseIds((prev) => new Set([...prev, currentExercise.id]));
+                                  toast.success(isKhmer ? "ត្រឹមត្រូវ!" : "Correct!");
+                                }
+                              } else {
+                                sounds.playWrong();
+                                toast.error(
+                                  isKhmer
+                                    ? "មិនទាន់ត្រឹមត្រូវទេ សូមសាកល្បងម្តងទៀត"
+                                    : "Not quite, try again or view the solution",
+                                );
+                              }
+                            }}
+                            className={cn(
+                              "min-h-11 px-3 py-2 rounded-lg border text-sm font-semibold transition-colors text-left flex items-center justify-between gap-2 cursor-pointer",
+                              isSelected
+                                ? isCorrect
+                                  ? "bg-[#059669] text-white border-[#059669]"
+                                  : "bg-red-600 text-white border-red-600"
+                                : "bg-white dark:bg-slate-900 border-[#E5EAF0] dark:border-slate-700 text-[#111827] dark:text-slate-200 hover:border-[#059669]",
+                            )}
+                          >
+                            <span>{isKhmer ? opt.labelKm : opt.labelEn}</span>
+                            {isSelected && isCorrect && <Check className="h-4 w-4 shrink-0" />}
+                          </button>
+                        );
+                      })}
+                    </div>
+
+                    {currentExercise.tipKm && (
+                      <p className="text-xs text-[#64748B] leading-relaxed">
+                        <strong className="text-[#111827] dark:text-slate-200">
+                          {isKhmer ? "គន្លឹះ៖ " : "Hint: "}
+                        </strong>
+                        {currentExercise.tipKm}
+                      </p>
+                    )}
+
+                    <div className="space-y-2">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          sounds.playPop();
+                          setShowExerciseSolution(!showExerciseSolution);
+                        }}
+                        className="w-full min-h-11 px-3 py-2 rounded-lg border border-[#E5EAF0] dark:border-slate-700 text-xs font-semibold text-[#111827] dark:text-slate-200 flex items-center justify-between hover:border-[#059669] transition cursor-pointer"
+                      >
+                        <span>
+                          {showExerciseSolution
+                            ? isKhmer
+                              ? "លាក់ដំណោះស្រាយលម្អិត"
+                              : "Hide Step-by-Step Solution"
+                            : isKhmer
+                              ? "មើលដំណោះស្រាយលម្អិត"
+                              : "View Step-by-Step Solution"}
+                        </span>
+                        {showExerciseSolution ? (
+                          <ChevronUp className="h-4 w-4 text-[#64748B]" />
+                        ) : (
+                          <ChevronDown className="h-4 w-4 text-[#64748B]" />
+                        )}
+                      </button>
+
+                      {showExerciseSolution && (
+                        <div className="border-l-2 border-[#E5EAF0] dark:border-slate-700 pl-3 py-2 text-[15px] leading-relaxed text-[#111827] dark:text-slate-200">
+                          <SafeMarkdownBoundary
+                            fallbackText={
+                              isKhmer
+                                ? currentExercise.stepByStepSolutionKm
+                                : currentExercise.stepByStepSolutionEn
+                            }
+                          >
+                            <ReactMarkdown
+                              remarkPlugins={[remarkGfm, remarkMath]}
+                              rehypePlugins={[[rehypeKatex, { throwOnError: false, strict: false }]]}
+                            >
+                              {isKhmer
+                                ? currentExercise.stepByStepSolutionKm
+                                : currentExercise.stepByStepSolutionEn}
+                            </ReactMarkdown>
+                          </SafeMarkdownBoundary>
+                        </div>
+                      )}
+                    </div>
+
+                    {practiceExercises.length > 1 && (
+                      <div className="pt-2 flex items-center justify-between border-t border-[#E5EAF0] dark:border-slate-800 text-xs">
+                        <span className="text-[#64748B]">
+                          {isKhmer
+                            ? `ដោះស្រាយបាន ${completedExerciseIds.size}/${practiceExercises.length}`
+                            : `Solved ${completedExerciseIds.size}/${practiceExercises.length}`}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            sounds.playPop();
+                            const nextIdx = (activeExerciseIdx + 1) % practiceExercises.length;
+                            setActiveExerciseIdx(nextIdx);
+                            setSelectedExerciseOptionIdx(null);
+                            setHasAnsweredExercise(false);
+                            setShowExerciseSolution(false);
+                          }}
+                          className="px-3.5 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-[#E5EAF0] dark:border-slate-700 text-[#059669] font-semibold flex items-center gap-1 hover:border-[#059669] transition cursor-pointer"
+                        >
+                          <span>{isKhmer ? "លំហាត់បន្ទាប់" : "Next Exercise"}</span>
+                          <ArrowRight className="h-3.5 w-3.5" />
+                        </button>
+                      </div>
+                    )}
+                  </div>
+                </section>
+              )}
+
+              {/* Lesson Completion & Progression Section */}
+              <LessonCompletionFooter
+                summary={summary}
+                isCompleted={isCompleted}
+                isCompleting={complete.isPending}
+                isKhmer={isKhmer}
+                xpReward={lesson.xp_reward}
+                prevLesson={unitContext.prevLesson}
+                nextLesson={unitContext.nextLesson}
+                onMarkComplete={handleMarkUnderstood}
+                onTakeQuiz={() => {
+                  sounds.playPop();
+                  navigate({ to: "/lessons/$lessonId/quiz", params: { lessonId } });
+                }}
+              />
+
+              {/* Compact Source Attribution (Only verified curriculum metadata) */}
+              <details className="pt-4 border-t border-[#E5EAF0] dark:border-slate-800 text-xs text-[#64748B]">
+                <summary className="cursor-pointer font-semibold hover:text-[#111827] dark:hover:text-slate-200 select-none py-1">
+                  {isKhmer ? "ព័ត៌មានប្រភព និងកម្មវិធីសិក្សា" : "Curriculum & Source Details"}
+                </summary>
+                <div className="mt-2.5 grid grid-cols-1 sm:grid-cols-2 gap-2 p-3.5 rounded-xl bg-[#F8FAFC] dark:bg-slate-800/40 border border-[#E5EAF0] dark:border-slate-800">
+                  <div>
+                    <span className="block text-[11px] uppercase tracking-wider">
+                      {isKhmer ? "មុខវិជ្ជា & កម្រិត" : "Subject & Grade"}
+                    </span>
+                    <span className="font-semibold text-[#111827] dark:text-slate-200">
+                      {lesson.subject
+                        ? isKhmer
+                          ? lesson.subject.name_km
+                          : lesson.subject.name_en
+                        : "STEM"}{" "}
+                      · {isKhmer ? `ថ្នាក់ទី ${lesson.grade}` : `Grade ${lesson.grade}`}
+                    </span>
+                  </div>
+                  {unitContext.unit && (
+                    <div>
+                      <span className="block text-[11px] uppercase tracking-wider">
+                        {isKhmer ? "ជំពូក" : "Unit / Chapter"}
+                      </span>
+                      <span className="font-semibold text-[#111827] dark:text-slate-200">
+                        {isKhmer ? unitContext.unit.title_km : unitContext.unit.title_en}
+                      </span>
+                    </div>
+                  )}
+                  <div>
+                    <span className="block text-[11px] uppercase tracking-wider">
+                      {isKhmer ? "ប្រភេទមេរៀន" : "Content Type"}
+                    </span>
+                    <span className="font-semibold text-[#111827] dark:text-slate-200">
+                      {"lessonType" in lesson && lesson.lessonType === "practice"
+                        ? isKhmer
+                          ? "លំហាត់អនុវត្តបន្ថែម"
+                          : "Supplementary Practice"
+                        : isKhmer
+                          ? "មេរៀនស្របតាមកម្មវិធីសិក្សា MoEYS"
+                          : "Aligned with MoEYS National Curriculum"}
+                    </span>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </article>
+        </LessonContentErrorBoundary>
+
+        {/* Sticky Desktop Lesson Navigation Sidebar */}
+        {isDesktopOutlineOpen && (
+          <aside
+            className="hidden xl:block w-[280px] shrink-0 sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto no-scrollbar"
+            aria-label={isKhmer ? "មាតិកាមេរៀន" : "Lesson Navigation"}
+          >
+            <LessonNavigationSidebar
+              items={tocItems}
+              activeSectionId={activeSectionId}
+              scrollProgress={scrollProgress}
+              isCompleted={isCompleted}
+              isKhmer={isKhmer}
+              labId={LESSON_TO_LAB_MAP[lessonId]}
+              relatedReferences={relatedReferences}
+              prevLesson={unitContext.prevLesson}
+              nextLesson={unitContext.nextLesson}
+              onSelectSection={scrollToSection}
+              onCollapse={() => setIsDesktopOutlineOpen(false)}
+            />
+          </aside>
+        )}
       </div>
-    </AppShell>
+    </div>
   );
 }

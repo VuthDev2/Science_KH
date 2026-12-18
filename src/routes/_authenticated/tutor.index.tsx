@@ -9,7 +9,6 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useState, useMemo, useEffect } from "react";
 import {
   Loader2,
-  Sparkles,
   ArrowRight,
   MessageSquare,
   Clock,
@@ -22,6 +21,7 @@ import { useProfile } from "@/lib/use-profile";
 import { useSuper } from "@/lib/super-context";
 import { AppShell } from "@/components/layout/app-shell";
 import { Button } from "@/components/ui/button";
+import { ScienceMascot } from "@/components/ui/science-mascot";
 import { cn } from "@/lib/utils";
 import { sounds } from "@/lib/sound-effects";
 import { toast } from "sonner";
@@ -294,8 +294,8 @@ function TutorIndex() {
         <div className="space-y-4">
           {/* STEM Mentor Card */}
           <div className="p-4 rounded-3xl border border-emerald-200/80 dark:border-emerald-800 bg-emerald-50/50 dark:bg-emerald-950/30 space-y-2.5">
-            <div className="flex items-center gap-2">
-              <span className="text-xl">👨‍🏫</span>
+            <div className="flex items-center gap-2.5">
+              <ScienceMascot pose="thinking" size="xs" className="shrink-0" />
               <div>
                 <span className="text-xs font-bold text-slate-900 dark:text-white block">
                   {isKhmer ? "លោកគ្រូ វុឌ្ឍ" : "Kru Vuth STEM Mentor"}
@@ -378,11 +378,11 @@ function TutorIndex() {
               <h2 className="font-display text-lg sm:text-xl font-black text-slate-900 dark:text-white">
                 {isKhmer
                   ? firstName
-                    ? `ជម្រាបសួរ, ${firstName}! 👋`
-                    : "ជម្រាបសួរ! 👋"
+                    ? `ជម្រាបសួរ, ${firstName}!`
+                    : "ជម្រាបសួរ!"
                   : firstName
-                    ? `Hi, ${firstName}! 👋`
-                    : "Hi there! 👋"}
+                    ? `Hi, ${firstName}!`
+                    : "Hi there!"}
               </h2>
               <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-xs mx-auto leading-relaxed">
                 {isKhmer
@@ -441,7 +441,7 @@ function TutorIndex() {
           </div>
 
           {/* ============================================================ */}
-          {/* 4. 6 CORE PEDAGOGICAL MODES (CURRICULUM AI TUTOR MODES)     */}
+          {/* 4. 6 CORE PEDAGOGICAL MODES (CURRICULUM STEM MENTOR MODES)     */}
           {/* ============================================================ */}
           <div className="space-y-2">
             <div className="flex items-center justify-between px-1">

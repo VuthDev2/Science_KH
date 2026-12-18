@@ -1,0 +1,30 @@
+{
+  "id": "phys-gas-laws",
+  "slug": "boyle-charles-gas-laws",
+  "subject": "physics",
+  "gradeRange": [12, 12],
+  "grades": [12],
+  "title": { "km": "ច្បាប់ឧស្ម័នបរិសុទ្ធ (Boyle & Charles)", "en": "Boyle's & Charles's Gas Laws" },
+  "subtitle": { "km": "សង្កត់សឺរ៉ាំងវាស់ P–V នៅសីតុណ្ហភាពថេរ និងកម្តៅអាងទឹកវាស់ V/T នៅសម្ពាធថេរ", "en": "Compress piston to plot P–V (Boyle) & heat thermal bath to verify V/T (Charles)" },
+  "objective": { "km": "ផ្ទៀងផ្ទាត់ P₁V₁ = P₂V₂ និង V₁/T₁ = V₂/T₂ ដោយរក្សាសុវត្ថិភាពសម្ពាធក្រោម 420 kPa។", "en": "Verify P₁V₁ = P₂V₂ and V₁/T₁ = V₂/T₂ while avoiding piston over-pressurization." },
+  "topics": ["gas laws", "boyle", "charles", "thermodynamics"],
+  "tags": { "km": ["ឧស្ម័ន", "សម្ពាធ", "មាឌ", "សីតុណ្ហភាព"], "en": ["gas", "boyle", "charles", "pressure", "volume"] },
+  "difficulty": "advanced",
+  "estimatedMinutes": 18,
+  "prerequisites": [{ "km": "សមីការឧស្ម័ន PV = nRT", "en": "Ideal gas equation PV = nRT" }],
+  "apparatus": [
+    { "id": "piston", "name": { "km": "សឺរ៉ាំងស៊ីឡាំង និងម៉ាណូម៉ែត្រ", "en": "Graduated Gas Piston & Gauge" } },
+    { "id": "bath", "name": { "km": "អាងទឹកកម្ដៅ (150–400 K)", "en": "Thermal Water Bath" } }
+  ],
+  "parameters": [],
+  "measuredQuantities": [
+    { "id": "pressureKpa", "label": { "km": "សម្ពាធ P", "en": "Pressure P" }, "symbol": "P", "unit": "kPa", "studentMeasured": true },
+    { "id": "volumeL", "label": { "km": "មាឌ V", "en": "Volume V" }, "symbol": "V", "unit": "L", "studentMeasured": true }
+  ],
+  "steps": [
+    { "id": "gl-1", "order": 1, "title": { "km": "ផ្ទៀងផ្ទាត់ច្បាប់ Boyle & Charles", "en": "Test Boyle & Charles Laws" }, "instruction": { "km": "ប្តូរម៉ូដ Boyle (P-V) ឬ Charles (V-T) រួចអូសមាឌ ឬសីតុណ្ហភាព និងកត់ត្រាចំណុចក្រាប។", "en": "Switch between Boyle (P–V) and Charles (V–T) modes, adjust the piston or bath, and log curve points." }, "observe": { "km": "ក្នុងម៉ូដ Boyle ផលគុណ P·V ថេរ។ ក្នុងម៉ូដ Charles ផលធៀប V/T(K) ថេរ។", "en": "In Boyle mode, P·V stays constant; in Charles mode, V/T(K) stays constant." } }
+  ],
+  "safetyRules": [],
+  "safetyNotes": [{ "km": "កុំបង្ហាប់ឧស្ម័នឱ្យសម្ពាធលើស 420 kPa ដើម្បីការពារការផ្ទុះស៊ីឡាំង។", "en": "Do not exceed 420 kPa to prevent cylinder seal rupture." }],
+  "isFlagshipReady": true
+}

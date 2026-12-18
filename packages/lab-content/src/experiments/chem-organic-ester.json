@@ -1,0 +1,29 @@
+{
+  "id": "chem-organic-ester",
+  "slug": "esterification-and-saponification",
+  "subject": "chemistry",
+  "gradeRange": [12, 12],
+  "grades": [12],
+  "title": { "km": "ប្រតិកម្មអេស្ទែកម្ម និងសាប៊ូកម្ម", "en": "Esterification & Saponification" },
+  "subtitle": { "km": "សំយោគអេស្ទែមានក្លិនផ្លែឈើដោយកាតាលីករ H₂SO₄ និងបំពង់ត្រជាក់ Reflux", "en": "Synthesize fruity esters with H₂SO₄ catalyst & reflux condenser, or hydrolyze into soap" },
+  "objective": { "km": "សិក្សាពីតួនាទីកាតាលីករ H₂SO₄ និងបំពង់ត្រជាក់ Reflux ក្នុងការផលិតអេស្ទែ និងសាប៊ូ។", "en": "Investigate H₂SO₄ catalysis, reflux condensation above 78 °C, and saponification yield." },
+  "topics": ["esterification", "saponification", "organic chemistry", "reflux"],
+  "tags": { "km": ["អេស្ទែ", "សាប៊ូ", "គីមីសរីរាង្គ", "H2SO4"], "en": ["ester", "saponification", "organic", "reflux", "soap"] },
+  "difficulty": "advanced",
+  "estimatedMinutes": 20,
+  "prerequisites": [{ "km": "អាស៊ីតកាបុកស៊ីលិច និងអាល់កុល", "en": "Carboxylic acids & alcohols" }],
+  "apparatus": [
+    { "id": "flask", "name": { "km": "កែវបាឡុង Reflux", "en": "Round-Bottom Reflux Flask" } },
+    { "id": "condenser", "name": { "km": "បំពង់ត្រជាក់ Reflux", "en": "Water-Cooled Reflux Condenser" } }
+  ],
+  "parameters": [],
+  "measuredQuantities": [
+    { "id": "yieldPercent", "label": { "km": "ទិន្នផលប្រតិកម្ម", "en": "Reaction Yield" }, "symbol": "η", "unit": "%", "studentMeasured": true }
+  ],
+  "steps": [
+    { "id": "oe-1", "order": 1, "title": { "km": "បន្ថែមកាតាលីករ និងបើក Reflux", "en": "Add Catalyst & Run Reflux" }, "instruction": { "km": "ជ្រើសរើសអាស៊ីត និងអាល់កុល បន្ថែម H₂SO₄ បើកបំពង់ត្រជាក់ Reflux រួចដំឡើងសីតុណ្ហភាពដល់ 75–85 °C។", "en": "Choose acid + alcohol, add H₂SO₄ catalyst, turn ON the reflux condenser, and heat to 75–85 °C." }, "observe": { "km": "បើមិនបើក Reflux លើស 78 °C អាល់កុលនឹងហើរអស់! ពេលបើក Reflux ទទួលបានស្រទាប់អេស្ទែក្រអូប។", "en": "Without reflux above 78 °C alcohol boils off; with reflux + catalyst, fruity ester forms." } }
+  ],
+  "safetyRules": [],
+  "safetyNotes": [{ "km": "ត្រូវបើកទឹកត្រជាក់ Reflux ជានិច្ចមុនដំឡើងសីតុណ្ហភាពលើស 78 °C។", "en": "Always run the reflux condenser before heating volatile alcohols above 78 °C." }],
+  "isFlagshipReady": true
+}

@@ -1,0 +1,23 @@
+{
+  "id": "math-probability",
+  "slug": "probability-statistics",
+  "subject": "math",
+  "gradeRange": [7, 12],
+  "grades": [7, 8, 9, 10, 11, 12],
+  "title": { "km": "ប្រូបាប៊ីលីតេ និងស្ថិតិ", "en": "Probability & Law of Large Numbers" },
+  "subtitle": { "km": "បោះគ្រាប់ឡុកឡាក់ រៀបចំអ៊ីស្តូក្រាម និងគណនាមធ្យម/មេដ្យាន", "en": "Simulate dice rolls, inspect histograms, and compute mean/median" },
+  "objective": { "km": "សង្កេតប្រេកង់ពិសោធន៍ខិតជិតប្រូបាប៊ីលីតេទ្រឹស្តីពេលចំនួនសាកល្បងកើនឡើង។", "en": "Observe empirical frequencies converge to theoretical probability as N grows." },
+  "topics": ["probability", "statistics", "histogram", "mean", "median"],
+  "tags": { "km": ["ប្រូបាប៊ីលីតេ", "ស្ថិតិ", "ឡុកឡាក់", "គណិតវិទ្យា"], "en": ["probability", "statistics", "dice", "plot", "test"] },
+  "difficulty": "beginner",
+  "estimatedMinutes": 12,
+  "prerequisites": [{ "km": "ភាគរយ និងមធ្យម", "en": "Percentages & averages" }],
+  "apparatus": [{ "id": "dice", "name": { "km": "គ្រាប់ឡុកឡាក់និម្មិត", "en": "Virtual Dice" } }],
+  "parameters": [{ "id": "trials", "label": { "km": "ចំនួនបោះ N", "en": "Rolls N" }, "unit": "", "min": 10, "max": 5000, "step": 50, "defaultValue": 100, "precision": 0 }],
+  "measuredQuantities": [{ "id": "mean", "label": { "km": "មធ្យម", "en": "Mean" }, "symbol": "x̄", "unit": "", "studentMeasured": true }],
+  "steps": [{ "id": "prob-1", "order": 1, "title": { "km": "បង្កើនចំនួន N", "en": "Increase N" }, "instruction": { "km": "ប្រៀបធៀប N = 20 ជាមួយ N = 2000។", "en": "Compare N = 20 vs N = 2000." }, "observe": { "km": "មធ្យមខិតជិត 3.50 ពេល N ធំ។", "en": "Mean converges toward 3.50 as N increases." } }],
+  "safetyRules": [],
+  "safetyNotes": [],
+  "isFlagshipReady": false,
+  "tryNextIds": ["math-function-grapher"]
+}

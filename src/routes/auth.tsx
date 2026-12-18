@@ -4,6 +4,7 @@ import { z } from "zod";
 import { ShieldCheck } from "lucide-react";
 import { toast } from "sonner";
 
+import { Capacitor } from "@capacitor/core";
 import { supabase } from "@/integrations/supabase/client";
 import { AuthApiService } from "@/services";
 import { useAuth } from "@/lib/auth-context";
@@ -45,11 +46,24 @@ export const Route = createFileRoute("/auth")({
 
 const routeApi = getRouteApi("/auth");
 
+function sanitizeRedirect(target?: string): string {
+  if (!target) return "/home";
+  try {
+    if (target.startsWith("http://") || target.startsWith("https://")) {
+      const url = new URL(target);
+      return url.pathname + url.search + url.hash || "/home";
+    }
+  } catch {
+    // ignore
+  }
+  return target.startsWith("/") ? target : `/${target}`;
+}
+
 function AuthPage() {
   const search = routeApi.useSearch();
   const mode = search.mode;
   const searchLang = search.lang;
-  const targetRedirect = search.redirect || "/home";
+  const targetRedirect = sanitizeRedirect(search.redirect);
   const navigate = useNavigate();
   const { user, loading: authLoading, signInAsGuest } = useAuth();
 
@@ -215,9 +229,7 @@ function AuthPage() {
     }
 
     try {
-      const redirectTo = search.redirect
-        ? `${window.location.origin}${search.redirect}`
-        : `${window.location.origin}/home`;
+      const redirectTo = `${window.location.origin}${targetRedirect}`;
 
       const { data, error } = await supabase.auth.signUp({
         email: emailVal,
@@ -398,19 +410,21 @@ function AuthPage() {
     }
   };
 
-  // Google OAuth via Supabase
+  // Google OAuth via Supabase (handles both Web and Native Capacitor iOS/Android)
   const handleGoogle = async () => {
     setGoogleLoading(true);
     setServerError(null);
     try {
-      const redirectTo = search.redirect
-        ? `${window.location.origin}${search.redirect}`
-        : `${window.location.origin}/home`;
+      const native = Capacitor.isNativePlatform();
+      const redirectTo = native
+        ? "kh.science.app://auth/callback"
+        : `${window.location.origin}${targetRedirect}`;
 
-      const { error } = await supabase.auth.signInWithOAuth({
+      const { data, error } = await supabase.auth.signInWithOAuth({
         provider: "google",
         options: {
           redirectTo,
+          skipBrowserRedirect: native,
           queryParams: {
             access_type: "offline",
             prompt: "consent",
@@ -418,6 +432,14 @@ function AuthPage() {
         },
       });
       if (error) throw error;
+
+      if (native && data?.url) {
+        // Open OAuth in the system browser so Google cookies & session stay intact
+        const opened = window.open(data.url, "_blank", "noopener,noreferrer");
+        if (!opened) {
+          window.location.href = data.url;
+        }
+      }
     } catch (err: unknown) {
       const errMsg = err instanceof Error ? err.message : String(err);
       setServerError(

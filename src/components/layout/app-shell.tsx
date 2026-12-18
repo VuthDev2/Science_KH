@@ -52,11 +52,11 @@ export function AppShell({
 
   return (
     <div className="min-h-screen bg-[#F8FAFC] dark:bg-slate-950 text-[#111827] dark:text-slate-100 selection:bg-emerald-500 selection:text-white flex flex-col">
-      {/* 1. Desktop Left Navigation Sidebar (Permanent 248px full width) */}
+      {/* 1. Desktop Left Navigation Sidebar (Permanent ~234px width) */}
       <DesktopSidebar />
 
       {/* 2. Main Desktop Layout Area (Offset by Sidebar on Desktop only) */}
-      <div className="flex-1 flex flex-col min-w-0 lg:pl-60">
+      <div className="flex-1 flex flex-col min-w-0 lg:pl-[234px]">
         {/* Top Desktop-Only Header (Strictly hidden on mobile screens) */}
         <DesktopHeader
           breadcrumbs={breadcrumbs}
@@ -70,14 +70,17 @@ export function AppShell({
         />
 
         {/* Workspace Canvas: Plain full-width on mobile; 3-column bounded canvas on desktop */}
-        <div className="w-full flex-1 p-0 lg:px-6 xl:px-8 lg:py-6 lg:flex lg:items-start lg:justify-center lg:gap-6 xl:gap-8 min-w-0 max-w-[1600px] mx-auto">
+        <div className={cn(
+          "w-full flex-1 p-0 lg:px-6 xl:px-8 2xl:px-10 lg:py-6 lg:flex lg:items-start lg:justify-center lg:gap-6 xl:gap-8 min-w-0 mx-auto",
+          wide ? "max-w-none" : "max-w-[1720px]"
+        )}>
           {/* Main Learning Canvas */}
           <main
             className={cn(
               "w-full min-w-0 flex-1",
               wide
                 ? "max-w-none"
-                : "max-w-3xl xl:max-w-4xl 2xl:max-w-5xl"
+                : "max-w-4xl xl:max-w-5xl 2xl:max-w-[1120px]"
             )}
           >
             {children}

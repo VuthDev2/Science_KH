@@ -21,7 +21,6 @@ import {
   X,
   Layers,
   ChevronRight,
-  Sparkles,
   ExternalLink,
   GraduationCap,
   Filter,
@@ -362,31 +361,31 @@ function cleanLatexMathString(raw: string | undefined | null): string {
   s = s.replace(/\.\.\./g, "\\dots ");
   // Restore missing leading backslashes on mathbb and common LaTeX commands
   s = s
-    .replace(/(^|[^\\])mathbb\{/g, "$1\\mathbb{")
-    .replace(/(^|[^\\])frac\{/g, "$1\\frac{")
-    .replace(/(^|[^\\])sqrt\{/g, "$1\\sqrt{")
-    .replace(/(^|[^\\])pm\b/g, "$1\\pm")
-    .replace(/(^|[^\\])times\b/g, "$1\\times")
-    .replace(/(^|[^\\])cdot\b/g, "$1\\cdot")
-    .replace(/(^|[^\\])neq\b/g, "$1\\neq")
-    .replace(/(^|[^\\])leq\b/g, "$1\\leq")
-    .replace(/(^|[^\\])geq\b/g, "$1\\geq")
-    .replace(/(^|[^\\])approx\b/g, "$1\\approx")
-    .replace(/(^|[^\\])implies\b/g, "$1\\implies")
-    .replace(/(^|[^\\])alpha\b/g, "$1\\alpha")
-    .replace(/(^|[^\\])beta\b/g, "$1\\beta")
-    .replace(/(^|[^\\])pi\b/g, "$1\\pi")
-    .replace(/(^|[^\\])rho\b/g, "$1\\rho")
-    .replace(/(^|[^\\])theta\b/g, "$1\\theta")
-    .replace(/(^|[^\\])omega\b/g, "$1\\omega")
-    .replace(/(^|[^\\])Delta\b/g, "$1\\Delta")
-    .replace(/(^|[^\\])Omega\b/g, "$1\\Omega")
-    .replace(/(^|[^\\])Sigma\b/g, "$1\\Sigma")
-    .replace(/(^|[^\\])parallel\b/g, "$1\\parallel")
-    .replace(/(^|[^\\])perp\b/g, "$1\\perp")
-    .replace(/(^|[^\\])dots\b/g, "$1\\dots")
-    .replace(/(^|[^\\])in\b/g, "$1\\in")
-    .replace(/(^|[^\\])infty\b/g, "$1\\infty");
+    .replace(/(^|[^\\a-zA-Z])mathbb\{/g, "$1\\mathbb{")
+    .replace(/(^|[^\\a-zA-Z])frac\{/g, "$1\\frac{")
+    .replace(/(^|[^\\a-zA-Z])sqrt\{/g, "$1\\sqrt{")
+    .replace(/(^|[^\\a-zA-Z])pm\b/g, "$1\\pm")
+    .replace(/(^|[^\\a-zA-Z])times\b/g, "$1\\times")
+    .replace(/(^|[^\\a-zA-Z])cdot\b/g, "$1\\cdot")
+    .replace(/(^|[^\\a-zA-Z])neq\b/g, "$1\\neq")
+    .replace(/(^|[^\\a-zA-Z])leq\b/g, "$1\\leq")
+    .replace(/(^|[^\\a-zA-Z])geq\b/g, "$1\\geq")
+    .replace(/(^|[^\\a-zA-Z])approx\b/g, "$1\\approx")
+    .replace(/(^|[^\\a-zA-Z])implies\b/g, "$1\\implies")
+    .replace(/(^|[^\\a-zA-Z])alpha\b/g, "$1\\alpha")
+    .replace(/(^|[^\\a-zA-Z])beta\b/g, "$1\\beta")
+    .replace(/(^|[^\\a-zA-Z])pi\b/g, "$1\\pi")
+    .replace(/(^|[^\\a-zA-Z])rho\b/g, "$1\\rho")
+    .replace(/(^|[^\\a-zA-Z])theta\b/g, "$1\\theta")
+    .replace(/(^|[^\\a-zA-Z])omega\b/g, "$1\\omega")
+    .replace(/(^|[^\\a-zA-Z])Delta\b/g, "$1\\Delta")
+    .replace(/(^|[^\\a-zA-Z])Omega\b/g, "$1\\Omega")
+    .replace(/(^|[^\\a-zA-Z])Sigma\b/g, "$1\\Sigma")
+    .replace(/(^|[^\\a-zA-Z])parallel\b/g, "$1\\parallel")
+    .replace(/(^|[^\\a-zA-Z])perp\b/g, "$1\\perp")
+    .replace(/(^|[^\\a-zA-Z])dots\b/g, "$1\\dots")
+    .replace(/(^|[^\\a-zA-Z])in\b/g, "$1\\in")
+    .replace(/(^|[^\\a-zA-Z])infty\b/g, "$1\\infty");
 
   return s;
 }
@@ -467,6 +466,7 @@ function CompactAcademicReferenceCard({
   const hasPlainSymbol = !mathExpr && !!sc.symbol;
   const subTheme = SUBJECT_THEMES[entry.subjectSlug] || SUBJECT_THEMES.mathematics;
   const subjectNameKm = MOEYS_REFERENCE_SUBJECTS.find((s) => s.slug === entry.subjectSlug)?.nameKm || entry.subjectSlug;
+  const subjectNameEn = MOEYS_REFERENCE_SUBJECTS.find((s) => s.slug === entry.subjectSlug)?.nameEn || entry.subjectSlug;
 
   const categoryLabel = isKhmer
     ? REFERENCE_TYPE_LABELS[entry.referenceType]?.labelKm || entry.referenceType
@@ -560,7 +560,7 @@ function CompactAcademicReferenceCard({
         <span className="truncate max-w-[200px]">
           {isKhmer
             ? `ថ្នាក់ទី ${toKhmerNumeral(activeGrade)} · ${subjectNameKm}`
-            : `Grade ${activeGrade} · ${entry.subjectSlug}`}
+            : `Grade ${activeGrade} · ${subjectNameEn}`}
         </span>
         <span className="font-bold text-[#059669] group-hover:underline flex items-center gap-1 shrink-0">
           <span>{isKhmer ? "មើលលម្អិត" : "View details"}</span>
@@ -851,7 +851,7 @@ function StudyReferenceLibraryPage() {
           <div className="p-4 rounded-3xl border border-[#E5EAF0] dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xs space-y-3">
             <div className="flex items-center justify-between">
               <span className="text-[11px] font-extrabold text-slate-900 dark:text-white uppercase tracking-wider flex items-center gap-1.5">
-                <Sparkles className="h-3.5 w-3.5 text-amber-500" />
+                <Layers className="h-3.5 w-3.5 text-amber-500" />
                 <span>{isKhmer ? "ឯកសារយោងរហ័សប្រចាំថ្នាក់" : "Related References"}</span>
               </span>
               <span className="text-[10px] font-bold text-slate-400 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-full">
@@ -961,7 +961,37 @@ function StudyReferenceLibraryPage() {
         ])}
       />
 
-      <div className="w-full mx-auto px-4 sm:px-6 lg:px-0 space-y-5 pb-32 lg:pb-8">
+      {/* Mobile-Only Sticky Top Bar for View B (Subject Detail) */}
+      {activeSubjectSlug && (
+        <header
+          className="lg:hidden sticky top-0 z-30 border-b border-slate-200/80 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md transition-colors"
+          style={{ paddingTop: "max(3.25rem, calc(env(safe-area-inset-top, 0px) + 0.5rem))" }}
+        >
+          <div className="mx-auto flex h-12 w-full items-center justify-between gap-2 px-4 sm:px-6">
+            <button
+              type="button"
+              onClick={handleBackToSubjects}
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-600 dark:text-slate-300 hover:text-[#059669] transition cursor-pointer min-h-[44px] px-1 -ml-1"
+            >
+              <ArrowLeft className="h-4 w-4 shrink-0" />
+              <span>{isKhmer ? "ត្រឡប់ទៅជ្រើសរើសមុខវិជ្ជាវិញ" : "Back to All Subjects"}</span>
+            </button>
+
+            <span className="text-[11px] font-bold px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-[#059669] border border-emerald-200/60 dark:border-emerald-800 shrink-0">
+              {isKhmer ? `ថ្នាក់ទី ${toKhmerNumeral(activeGrade)}` : `Grade ${activeGrade}`}
+            </span>
+          </div>
+        </header>
+      )}
+
+      <div
+        className={cn(
+          "w-full mx-auto px-4 sm:px-6 lg:px-0 space-y-5 pb-32 lg:pb-8",
+          activeSubjectSlug
+            ? "pt-4 lg:pt-0"
+            : "pt-[max(3.25rem,calc(env(safe-area-inset-top,0px)+0.75rem))] lg:pt-0"
+        )}
+      >
         {/* ================================================================== */}
         {/* VIEW A: SCREEN ONE — GRADE AND SUBJECT SELECTION (BENTO GRID)      */}
         {/* ================================================================== */}
@@ -1310,18 +1340,6 @@ function StudyReferenceLibraryPage() {
           /* VIEW B: SCREEN TWO & THREE — SUBJECT REFERENCE HUB & FORMULA LIST  */
           /* ================================================================== */
           <div className="space-y-4">
-            {/* Mobile-Only Back Navigation */}
-            <div className="lg:hidden">
-              <button
-                type="button"
-                onClick={handleBackToSubjects}
-                className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-[#059669] transition cursor-pointer py-1"
-              >
-                <ArrowLeft className="h-3.5 w-3.5" />
-                <span>{isKhmer ? "ត្រឡប់ទៅជ្រើសរើសមុខវិជ្ជាវិញ" : "Back to All Subjects"}</span>
-              </button>
-            </div>
-
             {/* Subject Hub Header Card */}
             <header className="p-5 sm:p-6 rounded-3xl border border-[#E5EAF0] dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xs space-y-3.5">
               <div className="flex items-start justify-between gap-3">
@@ -1358,7 +1376,7 @@ function StudyReferenceLibraryPage() {
                 <button
                   type="button"
                   onClick={handleBackToSubjects}
-                  className="px-3 py-1.5 rounded-2xl border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition shrink-0 cursor-pointer"
+                  className="hidden lg:inline-flex px-3 py-1.5 rounded-2xl border border-slate-200 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition shrink-0 cursor-pointer"
                 >
                   {isKhmer ? "ប្តូរមុខវិជ្ជា" : "Change Subject"}
                 </button>

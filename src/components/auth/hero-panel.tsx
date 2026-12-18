@@ -1,4 +1,4 @@
-import { Atom } from "lucide-react";
+import { ScienceLogo } from "@/components/brand/science-logo";
 import { AtomOrbitalGraphic } from "./atom-orbital-graphic";
 import type { AuthCopy } from "./types";
 
@@ -26,9 +26,7 @@ export function HeroPanel({ copy, isKhmer = false, mode }: HeroPanelProps) {
 
       {/* 2. Top: ScienceKH Logo (Pinned Top Left/Center) */}
       <div className="relative z-10 w-full flex items-center justify-start gap-3 pt-2">
-        <div className="w-10 h-10 rounded-xl bg-emerald-950/70 border border-emerald-500/30 flex items-center justify-center text-white shadow-sm shrink-0">
-          <Atom className="w-5 h-5 text-[#059669]" />
-        </div>
+        <ScienceLogo className="h-10 w-10" onDark />
         <div className="flex flex-col text-left">
           <span className="text-xl font-bold tracking-tight text-white leading-tight">
             Science<span className="text-[#059669]">KH</span>

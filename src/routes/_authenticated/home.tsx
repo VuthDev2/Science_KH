@@ -5,12 +5,22 @@
 // ==============================================================================
 
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { ScienceMascot } from "@/components/ui/science-mascot";
+import { StudentGiftModal } from "@/components/features/rewards/student-gift-modal";
+import {
+  loadStudentGifts,
+  canClaimDailyGift,
+  pickMysteryGift,
+  claimStudentGift,
+  getTodayDateKey,
+  getScienceKhDailyChestInfo,
+  type StudentGiftState,
+} from "@/lib/student-gifts";
 import { useQuery } from "@tanstack/react-query";
 import { useMemo, useState, useEffect } from "react";
 import * as Icons from "lucide-react";
 import {
   Flame,
-  Sparkles,
   UserRound,
   BookOpen,
   ChevronRight,
@@ -20,7 +30,6 @@ import {
   Trophy,
   Target,
   ArrowRight,
-  Bot,
   Layers,
   Clock,
   FileText,
@@ -47,6 +56,7 @@ import { Button } from "@/components/ui/button";
 import { Progress } from "@/components/ui/progress";
 import { tx, toKhmerNumeral } from "@/lib/i18n";
 import { AppShell } from "@/components/layout/app-shell";
+import { ScienceLogo } from "@/components/brand/science-logo";
 import { HomeRightSidebarWidgets } from "@/components/layout/desktop-right-sidebar";
 import { ALL_CURATED_LESSONS, getCuratedLesson } from "@/lib/curriculum";
 import { MOEYS_UNITS_REGISTRY } from "@/lib/curriculum/units";
@@ -236,7 +246,47 @@ function HomePage() {
     },
   });
 
-  // Real lesson progress from authentic database records
+  // Query published DB lessons for active grade (consistent with /lessons catalog)
+  const { data: dbGradeLessons } = useQuery({
+    queryKey: ["home-grade-lessons", studentGrade],
+    queryFn: async () => {
+      try {
+        const { data, error } = await supabase
+          .from("lessons")
+          .select(
+            "id, title_en, title_km, summary_en, summary_km, grade, estimated_minutes, xp_reward, sort_order, subject:subjects(slug, name_en, name_km)"
+          )
+          .eq("is_published", true)
+          .eq("grade", studentGrade)
+          .order("sort_order", { ascending: true });
+        if (error || !data) return [];
+        return data;
+      } catch {
+        return [];
+      }
+    },
+    staleTime: 60_000,
+  });
+
+  // Real lesson progress from Supabase (full rows with updated_at for weekly activity & recents)
+  const { data: lessonProgressRows } = useQuery({
+    queryKey: ["home-lesson-progress-rows", user?.id],
+    enabled: !!user,
+    queryFn: async () => {
+      const { data, error } = await supabase
+        .from("lesson_progress")
+        .select(
+          "lesson_id, status, updated_at, lesson:lessons(id, title_en, title_km, estimated_minutes, grade, subject:subjects(slug, name_en, name_km))"
+        )
+        .eq("user_id", user!.id)
+        .order("updated_at", { ascending: false });
+      if (error || !data) return [];
+      return data;
+    },
+    staleTime: 30_000,
+  });
+
+  // ServerFn progress fallback for completed/in-progress IDs
   const { data: studentProgress } = useQuery({
     queryKey: ["student-progress", user?.id],
     enabled: !!user,
@@ -250,28 +300,91 @@ function HomePage() {
     staleTime: 30_000,
   });
 
-  const completedIdsSet = useMemo(
-    () => new Set<string>(studentProgress?.completedIds ?? []),
-    [studentProgress]
-  );
+  // Completed & in-progress sets synchronized with Supabase + offline localStorage (matching /lessons)
+  const { completedIdsSet, inProgressIdsSet } = useMemo(() => {
+    const completed = new Set<string>(studentProgress?.completedIds ?? []);
+    const inProg = new Set<string>(studentProgress?.inProgressIds ?? []);
 
-  const inProgressIdsSet = useMemo(
-    () => new Set<string>(studentProgress?.inProgressIds ?? []),
-    [studentProgress]
-  );
+    if (lessonProgressRows) {
+      for (const row of lessonProgressRows) {
+        if (row.status === "completed" && row.lesson_id) completed.add(row.lesson_id);
+        if (row.status === "in_progress" && row.lesson_id) inProg.add(row.lesson_id);
+      }
+    }
+
+    if (typeof window !== "undefined") {
+      try {
+        const uid = user?.id || "guest";
+        const stored = localStorage.getItem(`sciencekh_completed_lessons_${uid}`);
+        if (stored) {
+          const parsed = JSON.parse(stored);
+          if (Array.isArray(parsed)) parsed.forEach((id: string) => completed.add(id));
+        }
+        const storedAll = localStorage.getItem("sciencekh_completed_lessons_all");
+        if (storedAll) {
+          const parsedAll = JSON.parse(storedAll);
+          if (Array.isArray(parsedAll)) parsedAll.forEach((id: string) => completed.add(id));
+        }
+        for (let i = 0; i < localStorage.length; i++) {
+          const key = localStorage.key(i);
+          if (key?.startsWith("sciencekh_progress_") && localStorage.getItem(key) === "completed") {
+            const suffix = key.slice("sciencekh_progress_".length);
+            completed.add(uid && suffix.startsWith(`${uid}_`) ? suffix.slice(`${uid}_`.length) : suffix);
+          }
+        }
+      } catch {
+        // ignore storage errors
+      }
+    }
+
+    return { completedIdsSet: completed, inProgressIdsSet: inProg };
+  }, [lessonProgressRows, studentProgress, user?.id]);
 
   const hasAnyCompleted = completedIdsSet.size > 0;
 
-  // Active Lesson recommendation based on grade & progress: prioritize actual in-progress lesson, then next incomplete
+  // Unified lesson pool for the active grade & stream (consistent across header, cards, and /lessons)
+  const activeGradeLessonsPool = useMemo(() => {
+    const curatedForGrade = ALL_CURATED_LESSONS.filter((l) => l.grade === studentGrade);
+    const existingIds = new Set(curatedForGrade.map((c) => c.id));
+    const extraFromDb = (dbGradeLessons || [])
+      .filter((d: any) => d?.id && !existingIds.has(d.id) && d?.subject?.slug)
+      .map((d: any) => ({
+        id: d.id,
+        title_en: d.title_en,
+        title_km: d.title_km,
+        summary_en: d.summary_en || "",
+        summary_km: d.summary_km || "",
+        grade: d.grade || studentGrade,
+        estimated_minutes: d.estimated_minutes || 15,
+        xp_reward: d.xp_reward || 20,
+        subject: d.subject,
+      }));
+    const merged = [...curatedForGrade, ...extraFromDb];
+
+    if (studentGrade < 11) return merged;
+    const allowedSlugs =
+      selectedStream === "science"
+        ? new Set(["mathematics", "physics", "chemistry", "biology", "khmer", "english", "earth"])
+        : new Set(["khmer", "history", "geography", "morality", "mathematics", "english", "earth"]);
+    return merged.filter((l) => l.subject?.slug && allowedSlugs.has(l.subject.slug));
+  }, [studentGrade, selectedStream, dbGradeLessons]);
+
+  // Active Lesson recommendation based on real progress within active grade/stream
   const activeLesson = useMemo(() => {
     if (inProgress && inProgress.length > 0 && inProgress[0]?.lesson?.id) {
-      const match = ALL_CURATED_LESSONS.find((l) => l.id === inProgress[0].lesson.id);
-      if (match) return match;
+      const inStreamMatch = activeGradeLessonsPool.find((l) => l.id === inProgress[0].lesson.id);
+      if (inStreamMatch) return inStreamMatch;
     }
-    const gradeLessons = ALL_CURATED_LESSONS.filter((l) => l.grade === studentGrade);
-    const nextIncomplete = gradeLessons.find((l) => !completedIdsSet.has(l.id));
-    return nextIncomplete || gradeLessons[0] || ALL_CURATED_LESSONS[0];
-  }, [inProgress, studentGrade, completedIdsSet]);
+    const nextIncomplete = activeGradeLessonsPool.find((l) => !completedIdsSet.has(l.id));
+    return nextIncomplete || activeGradeLessonsPool[0] || ALL_CURATED_LESSONS[0];
+  }, [inProgress, activeGradeLessonsPool, completedIdsSet]);
+
+  const activeLessonActionState: "start" | "continue" | "review" = useMemo(() => {
+    if (!activeLesson) return "start";
+    if (completedIdsSet.has(activeLesson.id)) return "review";
+    if (inProgressIdsSet.has(activeLesson.id)) return "continue";
+    return "start";
+  }, [activeLesson, completedIdsSet, inProgressIdsSet]);
 
   // Authentic Unit resolution for the active lesson
   const activeLessonUnit = useMemo(() => {
@@ -292,105 +405,87 @@ function HomePage() {
     };
   }, [activeLesson, studentGrade, isKhmer]);
 
-  // Recent studied lessons from authentic database records
-  const { data: recentProgressRows } = useQuery({
-    queryKey: ["recent-studied-progress", user?.id],
-    enabled: !!user,
-    queryFn: async () => {
-      const { data, error } = await supabase
-        .from("lesson_progress")
-        .select("status, updated_at, lesson_id, lesson:lessons(id, title_en, title_km, estimated_minutes, grade)")
-        .eq("user_id", user!.id)
-        .order("updated_at", { ascending: false })
-        .limit(4);
-      if (error) throw error;
-      return data;
-    },
-  });
-
+  // Recent studied lessons directly from authentic database lesson_progress rows
   const recentStudiedLessons = useMemo(() => {
-    if (recentProgressRows && recentProgressRows.length > 0) {
-      return recentProgressRows
-        .map((row) => {
-          const lessonData = row.lesson as {
-            id: string;
-            title_en: string;
-            title_km: string;
-            estimated_minutes: number;
-            grade?: number;
-          } | null;
+    if (!lessonProgressRows || lessonProgressRows.length === 0) return [];
 
-          // Lookup curated lesson by ID, or match by title
-          const curated =
-            getCuratedLesson(row.lesson_id) ||
-            ALL_CURATED_LESSONS.find(
-              (l) =>
-                l.id === row.lesson_id ||
-                (lessonData?.title_km && l.title_km === lessonData.title_km) ||
-                (lessonData?.title_en && l.title_en === lessonData.title_en)
-            );
-
-          const id = curated?.id || row.lesson_id || lessonData?.id || "";
-          const titleKm = curated?.title_km || lessonData?.title_km || "";
-          const titleEn = curated?.title_en || lessonData?.title_en || "";
-          const grade = curated?.grade || lessonData?.grade || studentGrade;
-          const minutes = curated?.estimated_minutes || lessonData?.estimated_minutes || 15;
-          const subjectNameKm = curated?.subject?.name_km || (isKhmer ? "រូបវិទ្យា" : "Physics");
-          const subjectNameEn = curated?.subject?.name_en || "Physics";
-          const xp = curated?.xp_reward || 20;
-
-          return {
-            id,
-            status: row.status as "completed" | "in_progress",
-            updatedAt: row.updated_at,
-            titleKm,
-            titleEn,
-            grade,
-            minutes,
-            subjectNameKm,
-            subjectNameEn,
-            xp,
-          };
-        })
-        .filter((r) => r.id && r.titleKm);
-    }
-
-    // Fallback: check completedIds if any
-    if (studentProgress?.completedIds && studentProgress.completedIds.length > 0) {
-      return studentProgress.completedIds
-        .slice(0, 3)
-        .map((id) => {
-          const curated = getCuratedLesson(id);
-          if (!curated) return null;
-          return {
-            id: curated.id,
-            status: "completed" as const,
-            updatedAt: null,
-            titleKm: curated.title_km,
-            titleEn: curated.title_en,
-            grade: curated.grade,
-            minutes: curated.estimated_minutes,
-            subjectNameKm: curated.subject.name_km,
-            subjectNameEn: curated.subject.name_en,
-            xp: curated.xp_reward,
-          };
-        })
-        .filter(Boolean) as Array<{
+    return lessonProgressRows
+      .slice(0, 6)
+      .map((row: any) => {
+        const lessonData = row.lesson as {
           id: string;
-          status: "completed" | "in_progress";
-          updatedAt: string | null;
-          titleKm: string;
-          titleEn: string;
-          grade: number;
-          minutes: number;
-          subjectNameKm: string;
-          subjectNameEn: string;
-          xp: number;
-        }>;
+          title_en: string;
+          title_km: string;
+          estimated_minutes: number;
+          grade?: number;
+          subject?: { slug?: string; name_km?: string; name_en?: string };
+        } | null;
+
+        const curated =
+          getCuratedLesson(row.lesson_id) ||
+          ALL_CURATED_LESSONS.find(
+            (l) =>
+              l.id === row.lesson_id ||
+              (lessonData?.title_km && l.title_km === lessonData.title_km) ||
+              (lessonData?.title_en && l.title_en === lessonData.title_en)
+          );
+
+        const id = curated?.id || row.lesson_id || lessonData?.id || "";
+        const titleKm = curated?.title_km || lessonData?.title_km || "";
+        const titleEn = curated?.title_en || lessonData?.title_en || "";
+        const grade = curated?.grade || lessonData?.grade || studentGrade;
+        const minutes = curated?.estimated_minutes || lessonData?.estimated_minutes || 15;
+        const subjectNameKm = curated?.subject?.name_km || lessonData?.subject?.name_km || "";
+        const subjectNameEn = curated?.subject?.name_en || lessonData?.subject?.name_en || "";
+
+        return {
+          id,
+          status: row.status as "completed" | "in_progress",
+          updatedAt: row.updated_at as string | null,
+          titleKm,
+          titleEn,
+          grade,
+          minutes,
+          subjectNameKm,
+          subjectNameEn,
+        };
+      })
+      .filter((r) => r.id && (r.titleKm || r.titleEn))
+      .slice(0, 4);
+  }, [lessonProgressRows, studentGrade]);
+
+  // Real Mon–Sun (UTC+7) weekly activity derived from lesson_progress updated_at timestamps
+  const { weeklyStudyDates, lessonsTouchedThisWeek } = useMemo(() => {
+    if (!lessonProgressRows || lessonProgressRows.length === 0) {
+      return { weeklyStudyDates: [] as string[], lessonsTouchedThisWeek: 0 };
+    }
+    const nowUtc7 = new Date(Date.now() + 7 * 3600 * 1000);
+    const utcDay = nowUtc7.getUTCDay();
+    const mondayOffset = utcDay === 0 ? -6 : 1 - utcDay;
+    const mondayMs = Date.UTC(
+      nowUtc7.getUTCFullYear(),
+      nowUtc7.getUTCMonth(),
+      nowUtc7.getUTCDate() + mondayOffset
+    );
+    const sundayEndMs = mondayMs + 7 * 86_400_000;
+
+    const datesSet = new Set<string>();
+    const lessonsSet = new Set<string>();
+
+    for (const row of lessonProgressRows) {
+      if (!row.updated_at) continue;
+      const utc7Ms = new Date(row.updated_at).getTime() + 7 * 3600 * 1000;
+      if (utc7Ms >= mondayMs && utc7Ms < sundayEndMs) {
+        datesSet.add(new Date(utc7Ms).toISOString().slice(0, 10));
+        if (row.lesson_id) lessonsSet.add(row.lesson_id);
+      }
     }
 
-    return [];
-  }, [recentProgressRows, studentProgress, studentGrade, isKhmer]);
+    return {
+      weeklyStudyDates: Array.from(datesSet),
+      lessonsTouchedThisWeek: lessonsSet.size,
+    };
+  }, [lessonProgressRows]);
 
   const greetingName =
     profile?.display_name ||
@@ -406,11 +501,8 @@ function HomePage() {
   const todayProgressXp =
     currentXp % dailyGoal === 0 && currentXp > 0 ? dailyGoal : currentXp % dailyGoal;
 
-  // Dynamic curriculum subjects assigned to the student based on Grade and Stream
+  // Subject progress & consistent grade totals derived directly from activeGradeLessonsPool
   const activeCurriculumSubjects = useMemo(() => {
-    const gradeLessons = ALL_CURATED_LESSONS.filter((l) => l.grade === studentGrade);
-
-    // Extract unique subjects present in this grade
     const subjectMap = new Map<
       string,
       {
@@ -425,7 +517,7 @@ function HomePage() {
       }
     >();
 
-    for (const l of gradeLessons) {
+    for (const l of activeGradeLessonsPool) {
       if (l.subject?.slug && !subjectMap.has(l.subject.slug)) {
         const matchingDiscipline = ALL_DISCIPLINES.find((d) => d.slug === l.subject.slug);
         subjectMap.set(l.subject.slug, {
@@ -443,50 +535,40 @@ function HomePage() {
       }
     }
 
-    const available = Array.from(subjectMap.values());
-
-    // Filter by stream for grades 11 and 12 if applicable
-    let filtered = available;
-    if (studentGrade >= 11) {
-      if (selectedStream === "science") {
-        const scienceSlugs = new Set([
-          "mathematics",
-          "physics",
-          "chemistry",
-          "biology",
-          "khmer",
-          "english",
-          "earth",
-        ]);
-        filtered = available.filter((s) => scienceSlugs.has(s.slug));
-      } else {
-        const socialSlugs = new Set([
-          "khmer",
-          "history",
-          "geography",
-          "morality",
-          "mathematics",
-          "english",
-          "earth",
-        ]);
-        filtered = available.filter((s) => socialSlugs.has(s.slug));
-      }
-    }
-
-    // Map progress stats
-    return filtered.map((sub) => {
-      const subLessons = gradeLessons.filter((l) => l.subject?.slug === sub.slug);
-      const total = subLessons.length > 0 ? subLessons.length : 1;
+    return Array.from(subjectMap.values()).map((sub) => {
+      const subLessons = activeGradeLessonsPool.filter((l) => l.subject?.slug === sub.slug);
+      const total = subLessons.length;
       const completed = subLessons.filter((l) => completedIdsSet.has(l.id)).length;
-      const percent = Math.min(100, Math.round((completed / total) * 100));
+      const inProgressCount = subLessons.filter((l) => inProgressIdsSet.has(l.id)).length;
+      const percent = total > 0 ? Math.min(100, Math.round((completed / total) * 100)) : 0;
+      const state: "not_started" | "in_progress" | "completed" =
+        total > 0 && completed >= total
+          ? "completed"
+          : completed > 0 || inProgressCount > 0
+            ? "in_progress"
+            : "not_started";
       return {
         ...sub,
         total,
         completed,
+        inProgressCount,
         percent,
+        state,
       };
     });
-  }, [studentGrade, selectedStream, completedIdsSet]);
+  }, [activeGradeLessonsPool, completedIdsSet, inProgressIdsSet]);
+
+  const { gradeTotalLessons, gradeCompletedLessons } = useMemo(() => {
+    return {
+      gradeTotalLessons: activeCurriculumSubjects.reduce((acc, s) => acc + s.total, 0),
+      gradeCompletedLessons: activeCurriculumSubjects.reduce((acc, s) => acc + s.completed, 0),
+    };
+  }, [activeCurriculumSubjects]);
+
+  const activeSubjectDiscipline = useMemo(
+    () => ALL_DISCIPLINES.find((d) => d.slug === activeLesson?.subject?.slug) || ALL_DISCIPLINES[0],
+    [activeLesson]
+  );
 
   const subjectStats = activeCurriculumSubjects;
 
@@ -531,8 +613,31 @@ function HomePage() {
     return sorted.slice(0, 4);
   }, [activeCurriculumSubjects, recentStudiedLessons, inProgressIdsSet]);
 
+  const [giftState, setGiftState] = useState<StudentGiftState>(() => loadStudentGifts());
+  const [isDailyGiftOpen, setIsDailyGiftOpen] = useState(false);
+  const dailyGiftReady = canClaimDailyGift(giftState);
+  const windowChest = useMemo(() => getScienceKhDailyChestInfo(), []);
+  const todayGiftType = useMemo(
+    () => pickMysteryGift(`${windowChest.id}-${getTodayDateKey()}`),
+    [windowChest.id]
+  );
+
   return (
     <>
+      <StudentGiftModal
+        isOpen={isDailyGiftOpen}
+        isKhmer={isKhmer}
+        titleKm={windowChest.titleKm}
+        titleEn={windowChest.titleEn}
+        xpBonus={25}
+        giftType={todayGiftType}
+        alreadyClaimed={!dailyGiftReady}
+        onClaim={() => {
+          const next = claimStudentGift(todayGiftType, 25, true, 15);
+          setGiftState(next);
+        }}
+        onClose={() => setIsDailyGiftOpen(false)}
+      />
       {/* ================================================================== */}
       {/* 1. MOBILE APP SCREEN (< 1024px / lg:hidden)                       */}
       {/* 100% Exact Original Mobile UI from HEAD (69da624)                 */}
@@ -576,136 +681,210 @@ function HomePage() {
             <HomeRightSidebarWidgets
               studentGrade={studentGrade}
               studentStream={selectedStream}
-              streakDays={streakDays}
-              currentXp={currentXp}
-              dailyGoal={dailyGoal}
-              todayXp={todayProgressXp}
+              weeklyStudyDates={weeklyStudyDates}
+              lessonsTouchedThisWeek={lessonsTouchedThisWeek}
+              gradeCompletedLessons={gradeCompletedLessons}
+              gradeTotalLessons={gradeTotalLessons}
+              activeLesson={activeLesson}
             />
           }
         >
-          <div className="w-full space-y-5 pb-8">
-            {/* 1. COMPACT STUDENT GREETING (Airy, Minimalist, No Oversized Card) */}
-            <div className="space-y-0.5 pt-1">
-              <h1 className="font-display text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">
-                {isKhmer ? "សួស្តី" : "Welcome back"}, {greetingName} 👋
-              </h1>
-              <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
-                {isKhmer
-                  ? `ថ្នាក់ទី ${toKhmerNumeral(studentGrade)}${studentGrade >= 11 ? ` · ${selectedStream === "science" ? "វិទ្យាសាស្ត្រពិត" : "វិទ្យាសាស្ត្រសង្គម"}` : ""} · កម្មវិធីសិក្សាជាតិ MoEYS`
-                  : `Grade ${studentGrade}${studentGrade >= 11 ? ` · ${selectedStream === "science" ? "Science Stream" : "Social Stream"}` : ""} · National Curriculum`}
-              </p>
-            </div>
-
-            {/* 2. CONTINUE LEARNING (One Focal, Compact Academic Card) */}
-            <section className="space-y-2.5">
-              <div>
-                <h2 className="text-sm sm:text-base font-black text-slate-900 dark:text-white">
-                  {isKhmer ? "បន្តការសិក្សា" : "Continue Learning"}
-                </h2>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                  {isKhmer
-                    ? "មេរៀនបន្ទាប់ក្នុងគន្លងសិក្សា MoEYS របស់អ្នក"
-                    : "Next lesson in your MoEYS learning pathway"}
-                </p>
-              </div>
-
-              <div className="rounded-2xl border border-[#E5EAF0] dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5 shadow-2xs">
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                  <div className="min-w-0 space-y-1.5">
-                    <div className="flex flex-wrap items-center gap-2 text-xs">
-                      <span className="text-[#059669] dark:text-emerald-400 font-extrabold text-xs">
-                        {isKhmer ? activeLesson.subject.name_km : activeLesson.subject.name_en}
-                      </span>
-                      <span className="text-slate-300 dark:text-slate-700">•</span>
-                      <span className="text-slate-500 text-xs truncate">
-                        {isKhmer
-                          ? `ថ្នាក់ទី ${toKhmerNumeral(studentGrade)} · ${activeLessonUnit?.titleKm || "ជំពូកទី ១"}`
-                          : `Grade ${studentGrade} · ${activeLessonUnit?.titleEn || "Unit 1"}`}
-                      </span>
-                    </div>
-
-                    <h2 className="font-display text-base sm:text-lg font-black text-slate-900 dark:text-white leading-snug">
-                      {isKhmer ? activeLesson.title_km : activeLesson.title_en}
-                    </h2>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-1 leading-relaxed">
-                      {isKhmer ? activeLesson.summary_km : activeLesson.summary_en}
-                    </p>
-                  </div>
-
-                  <div className="shrink-0 flex items-center">
-                    <Link
-                      to="/lessons/$lessonId"
-                      params={{ lessonId: activeLesson.id }}
-                      onClick={() => sounds.playPop()}
-                      className="h-10 px-5 rounded-xl bg-[#059669] hover:bg-[#047857] text-white font-bold text-xs tracking-wide transition shadow-2xs hover:shadow-xs flex items-center justify-center gap-2 cursor-pointer active:scale-95"
-                    >
-                      <BookOpen className="h-4 w-4" />
-                      <span>
-                        {hasAnyCompleted
-                          ? isKhmer ? "បន្តការរៀន" : "Continue Learning"
-                          : isKhmer ? "ចាប់ផ្តើមរៀន" : "Get Started"}
-                      </span>
-                      <ArrowRight className="h-3.5 w-3.5 stroke-[2.5]" />
-                    </Link>
-                  </div>
-                </div>
-              </div>
-            </section>
-
-            {/* 3. SUBJECT OVERVIEW (Up to 4 Prioritized Subjects) */}
-            <section className="space-y-2.5 pt-1">
-              <div className="flex items-center justify-between">
-                <div>
-                  <h2 className="text-sm sm:text-base font-black text-slate-900 dark:text-white">
+          <div className="w-full space-y-7 pb-12">
+            {/* 1. CLEAN GREETING HEADER */}
+            <header className="flex flex-wrap items-center justify-between gap-4 pt-1">
+              <div className="flex items-center gap-3">
+                <ScienceMascot pose="hero" size="sm" className="shrink-0" />
+                <div className="space-y-1">
+                  <h1 className="font-display text-2xl font-black text-slate-900 dark:text-white tracking-tight leading-snug">
+                    {isKhmer ? `សួស្តី, ${greetingName}` : `Welcome back, ${greetingName}`}
+                  </h1>
+                  <p className="text-sm text-slate-500 dark:text-slate-400">
                     {isKhmer
-                      ? `មុខវិជ្ជាសិក្សា (ថ្នាក់ទី ${toKhmerNumeral(studentGrade)})`
-                      : `Your Subjects (Grade ${studentGrade})`}
-                  </h2>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                    {isKhmer
-                      ? "មុខវិជ្ជាស្នូលស្របតាមកម្មវិធីសិក្សាជាតិ MoEYS"
-                      : "Core subjects aligned with MoEYS national syllabus"}
+                      ? `ថ្នាក់ទី ${toKhmerNumeral(studentGrade)}${studentGrade >= 11 ? ` · ${selectedStream === "science" ? "វិទ្យាសាស្ត្រពិត" : "វិទ្យាសាស្ត្រសង្គម"}` : ""} · កម្មវិធីសិក្សាជាតិ MoEYS`
+                      : `Grade ${studentGrade}${studentGrade >= 11 ? ` · ${selectedStream === "science" ? "Science Stream" : "Social Stream"}` : ""} · MoEYS National Curriculum`}
                   </p>
                 </div>
+              </div>
+
+              <div className="flex items-center gap-2.5 flex-wrap">
+                {/* Real Learning Streak (only shown when streakDays > 0) */}
+                {streakDays > 0 && (
+                  <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white dark:bg-slate-900 border border-[#E2E8F0] dark:border-slate-800 text-xs font-bold text-orange-600 dark:text-orange-400">
+                    <Flame className="h-3.5 w-3.5 fill-orange-500 text-orange-500" />
+                    <span className="tabular-nums">
+                      {isKhmer ? `${toKhmerNumeral(streakDays)} ថ្ងៃ` : `${streakDays}d streak`}
+                    </span>
+                  </div>
+                )}
+
                 <Link
                   to="/lessons"
                   search={{ grade: studentGrade }}
-                  className="text-xs font-bold text-[#059669] hover:underline flex items-center gap-1 group cursor-pointer"
+                  onClick={() => sounds.playPop()}
+                  className="px-3.5 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200/80 dark:border-emerald-800/60 text-xs font-bold text-[#064E3B] dark:text-emerald-300 hover:bg-emerald-100/80 transition-colors cursor-pointer tabular-nums"
                 >
-                  <span>{isKhmer ? "មើលមុខវិជ្ជាទាំងអស់" : "View all subjects"}</span>
-                  <ChevronRight className="h-3.5 w-3.5 group-hover:translate-x-0.5 transition-transform" />
+                  {isKhmer
+                    ? `បានបញ្ចប់ ${toKhmerNumeral(gradeCompletedLessons)} / ${toKhmerNumeral(gradeTotalLessons)} មេរៀន`
+                    : `${gradeCompletedLessons} of ${gradeTotalLessons} lessons completed`}
+                </Link>
+              </div>
+            </header>
+
+            {/* 2. CONTINUE LEARNING (Primary Dashboard Action — Deep Emerald Focal Card) */}
+            <section className="rounded-2xl border border-[#064E3B] bg-[#064E3B] text-white p-6">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+                <div className="flex items-start gap-4 min-w-0">
+                  {(() => {
+                    const SubjectIcon = activeSubjectDiscipline.icon;
+                    return (
+                      <div className="h-12 w-12 rounded-xl bg-white/15 border border-white/25 flex items-center justify-center shrink-0 mt-0.5 text-white">
+                        <SubjectIcon className="h-5 w-5" />
+                      </div>
+                    );
+                  })()}
+
+                  <div className="min-w-0 space-y-1.5">
+                    <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs">
+                      <span className="px-2 py-0.5 rounded-md bg-white/15 text-emerald-50 font-bold">
+                        {isKhmer ? activeLesson.subject.name_km : activeLesson.subject.name_en}
+                      </span>
+                      <span className="text-emerald-200/70">·</span>
+                      <span className="font-medium text-emerald-100/90">
+                        {isKhmer ? `ថ្នាក់ទី ${toKhmerNumeral(studentGrade)}` : `Grade ${studentGrade}`}
+                      </span>
+                      <span className="text-emerald-200/70">·</span>
+                      <span className="font-medium text-emerald-100/90">
+                        {isKhmer
+                          ? activeLessonUnit?.titleKm || "ជំពូកទី ១"
+                          : activeLessonUnit?.titleEn || "Unit 1"}
+                      </span>
+                    </div>
+
+                    <h2 className="font-display text-lg sm:text-xl font-black text-white leading-snug">
+                      {isKhmer ? activeLesson.title_km : activeLesson.title_en}
+                    </h2>
+
+                    <p className="text-xs sm:text-[13px] text-emerald-100/85 leading-relaxed max-w-2xl">
+                      {isKhmer ? activeLesson.summary_km : activeLesson.summary_en}
+                    </p>
+                  </div>
+                </div>
+
+                <Link
+                  to="/lessons/$lessonId"
+                  params={{ lessonId: activeLesson.id }}
+                  onClick={() => sounds.playPop()}
+                  className="shrink-0 h-11 px-5 rounded-xl bg-white hover:bg-emerald-50 text-[#064E3B] font-bold text-xs tracking-wide shadow-sm transition-colors duration-200 flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap"
+                >
+                  <span>
+                    {activeLessonActionState === "review"
+                      ? isKhmer ? "រំលឹកមេរៀន" : "Review Lesson"
+                      : activeLessonActionState === "continue"
+                        ? isKhmer ? "បន្តការរៀន" : "Continue Lesson"
+                        : isKhmer ? "ចាប់ផ្តើមរៀន" : "Start Lesson"}
+                  </span>
+                  <ArrowRight className="h-3.5 w-3.5 stroke-[2.5]" />
+                </Link>
+              </div>
+            </section>
+
+            {/* 3. SUBJECT OVERVIEW (4-Card Grid with Clear Counts, Learning State, and Conditional Progress Bar) */}
+            <section className="space-y-3">
+              <div className="flex items-baseline justify-between gap-4">
+                <h2 className="text-sm font-black text-slate-900 dark:text-white">
+                  {isKhmer
+                    ? `មុខវិជ្ជាស្នូល (ថ្នាក់ទី ${toKhmerNumeral(studentGrade)})`
+                    : `Your Subjects (Grade ${studentGrade})`}
+                </h2>
+                <Link
+                  to="/lessons"
+                  search={{ grade: studentGrade }}
+                  onClick={() => sounds.playPop()}
+                  className="text-xs font-bold text-slate-500 hover:text-[#059669] transition-colors flex items-center gap-1 cursor-pointer shrink-0"
+                >
+                  <span>{isKhmer ? "មើលមុខវិជ្ជាទាំងអស់" : "View All Subjects"}</span>
+                  <ChevronRight className="h-3.5 w-3.5" />
                 </Link>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
                 {overviewSubjects.map((sub) => {
                   const Icon = sub.icon;
-                  const isStarted = sub.completed > 0;
+                  const stateLabel =
+                    sub.state === "completed"
+                      ? isKhmer ? "បានបញ្ចប់" : "Completed"
+                      : sub.state === "in_progress"
+                        ? isKhmer ? "កំពុងរៀន" : "In Progress"
+                        : isKhmer ? "មិនទាន់ចាប់ផ្តើម" : "Not Started";
+
                   return (
                     <Link
                       key={sub.slug}
                       to="/lessons"
                       search={{ subject: sub.slug, grade: studentGrade }}
                       onClick={() => sounds.playPop()}
-                      className="group p-3.5 rounded-2xl border border-[#E5EAF0] dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xs hover:shadow-xs hover:border-[#059669]/50 transition duration-150 flex items-center gap-3 cursor-pointer"
+                      className="group relative overflow-hidden p-4 rounded-2xl border border-[#E5EAF0] dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-[#059669]/50 hover:shadow-sm transition-all duration-200 flex flex-col justify-between gap-3 cursor-pointer"
                     >
-                      <div className="w-10 h-10 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center shrink-0 group-hover:bg-emerald-50 dark:group-hover:bg-emerald-950/60 group-hover:text-[#059669] text-slate-700 dark:text-slate-300 transition-colors border border-slate-200/60 dark:border-slate-700">
-                        <Icon className="h-5 w-5" />
+                      <div className={cn("absolute top-0 inset-x-0 h-1", sub.progressColor)} />
+                      <div className="flex items-start justify-between gap-2 min-w-0">
+                        <div className="flex items-start gap-3 min-w-0">
+                          <div
+                            className={cn(
+                              "w-9 h-9 rounded-xl border flex items-center justify-center shrink-0",
+                              sub.iconBg,
+                              sub.iconColor
+                            )}
+                          >
+                            <Icon className="h-4.5 w-4.5" />
+                          </div>
+
+                          <div className="min-w-0 flex-1 space-y-1">
+                            <h3 className="text-xs font-bold text-slate-900 dark:text-white truncate group-hover:text-[#059669] transition-colors leading-snug">
+                              {isKhmer ? sub.nameKm : sub.nameEn}
+                            </h3>
+                            <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium tabular-nums">
+                              {isKhmer
+                                ? `${toKhmerNumeral(sub.completed)} / ${toKhmerNumeral(sub.total)} មេរៀន`
+                                : `${sub.completed} / ${sub.total} lessons`}
+                            </p>
+                          </div>
+                        </div>
+
+                        <span className="text-[11px] font-bold text-slate-500 dark:text-slate-400 tabular-nums shrink-0">
+                          {sub.percent}%
+                        </span>
                       </div>
 
-                      <div className="min-w-0 flex-1">
-                        <h3 className="text-xs font-bold text-slate-900 dark:text-white truncate group-hover:text-[#059669] transition-colors">
-                          {isKhmer ? sub.nameKm : sub.nameEn}
-                        </h3>
-                        {isStarted ? (
-                          <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium truncate mt-0.5">
-                            {sub.completed}/{sub.total} {isKhmer ? "មេរៀន" : "lessons"} ({sub.percent}%)
-                          </p>
-                        ) : (
-                          <p className="text-[11px] text-slate-400 dark:text-slate-500 font-medium truncate mt-0.5">
-                            {isKhmer ? "មិនទាន់ចាប់ផ្តើម" : "Not started"}
-                          </p>
-                        )}
+                      <div className="space-y-2">
+                        <div className="flex items-center justify-between text-[11px]">
+                          <span
+                            className={cn(
+                              "font-semibold",
+                              sub.state === "completed"
+                                ? "text-[#059669] dark:text-emerald-400"
+                                : sub.state === "in_progress"
+                                  ? "text-slate-700 dark:text-slate-300"
+                                  : "text-slate-400 dark:text-slate-500"
+                            )}
+                          >
+                            {stateLabel}
+                          </span>
+                          {sub.completed > 0 && (
+                            <span className="font-semibold text-slate-500 dark:text-slate-400 tabular-nums">
+                              {sub.percent}%
+                            </span>
+                          )}
+                        </div>
+
+                        <div className="h-1.5 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+                          <div
+                            className={cn(
+                              "h-full rounded-full transition-all duration-300",
+                              sub.progressColor
+                            )}
+                            style={{ width: `${sub.percent}%` }}
+                          />
+                        </div>
                       </div>
                     </Link>
                   );
@@ -713,89 +892,208 @@ function HomePage() {
               </div>
             </section>
 
-            {/* 4. RECENTLY STUDIED */}
-            <section className="space-y-2.5 pt-1">
-              <div className="flex items-center justify-between">
-                <div>
-                  <h2 className="text-sm sm:text-base font-black text-slate-900 dark:text-white">
-                    {isKhmer ? "មេរៀនបានរៀនថ្មីៗ" : "Recently Studied"}
-                  </h2>
-                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                    {isKhmer
-                      ? "មេរៀនដែលអ្នកបានចូលរៀន ឬអនុវត្តកន្លងមក"
-                      : "Lessons you recently accessed"}
+            {/* 3B. QUICK-LAUNCH STUDY SHORTCUTS (Ported from Mobile Home UI) */}
+            <section className="grid grid-cols-3 gap-3.5">
+              <Link
+                to="/labs"
+                onClick={() => sounds.playPop()}
+                className="group p-4 rounded-2xl border border-[#E5EAF0] dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-emerald-400/70 transition-all duration-150 flex items-center gap-3 cursor-pointer"
+              >
+                <div className="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/70 dark:border-emerald-800/60 flex items-center justify-center shrink-0">
+                  <FlaskConical className="h-5 w-5 text-[#059669]" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-xs font-bold text-slate-900 dark:text-white group-hover:text-[#059669] transition-colors truncate">
+                    {isKhmer ? "បន្ទប់ពិសោធន៍" : "STEM Labs"}
+                  </p>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                    {isKhmer ? "ពិសោធន៍ 3D" : "3D & Interactive"}
+                  </p>
+                </div>
+              </Link>
+
+              <Link
+                to="/tutor"
+                onClick={() => sounds.playPop()}
+                className="group p-4 rounded-2xl border border-[#E5EAF0] dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-amber-400/70 transition-all duration-150 flex items-center gap-3 cursor-pointer"
+              >
+                <div className="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/60 border border-amber-200/70 dark:border-amber-800/60 flex items-center justify-center shrink-0">
+                  <GraduationCap className="h-5 w-5 text-amber-600 dark:text-amber-400" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-xs font-bold text-slate-900 dark:text-white group-hover:text-amber-700 transition-colors truncate">
+                    {isKhmer ? "លោកគ្រូ វុឌ្ឍ" : "Kru Vuth"}
+                  </p>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                    {isKhmer ? "សួរសំណួរ STEM" : "STEM Mentor"}
+                  </p>
+                </div>
+              </Link>
+
+              <Link
+                to="/exams"
+                onClick={() => sounds.playPop()}
+                className="group p-4 rounded-2xl border border-[#E5EAF0] dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-blue-400/70 transition-all duration-150 flex items-center gap-3 cursor-pointer"
+              >
+                <div className="w-10 h-10 rounded-xl bg-blue-50 dark:bg-blue-950/60 border border-blue-200/70 dark:border-blue-800/60 flex items-center justify-center shrink-0">
+                  <FileText className="h-5 w-5 text-blue-600 dark:text-blue-400" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-xs font-bold text-slate-900 dark:text-white group-hover:text-blue-700 transition-colors truncate">
+                    {isKhmer ? "វិញ្ញាសាប្រឡង" : "Exams"}
+                  </p>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                    {isKhmer ? "បាក់ឌុប & សិស្សពូកែ" : "Past Papers"}
+                  </p>
+                </div>
+              </Link>
+            </section>
+
+            {/* 4. RECENTLY STUDIED (Excludes featured activeLesson to avoid duplication) */}
+            {(() => {
+              const otherRecentLessons = recentStudiedLessons.filter(
+                (item) => item.id !== activeLesson.id,
+              );
+              return (
+                <section className="space-y-3">
+                  <div className="flex items-baseline justify-between gap-4">
+                    <h2 className="text-sm font-black text-slate-900 dark:text-white">
+                      {isKhmer ? "ទើបបានរៀនថ្មីៗ" : "Recently Studied"}
+                    </h2>
+                    {otherRecentLessons.length > 0 && (
+                      <Link
+                        to="/lessons"
+                        search={{ grade: studentGrade }}
+                        onClick={() => sounds.playPop()}
+                        className="text-xs font-semibold text-slate-400 hover:text-[#059669] transition-colors cursor-pointer"
+                      >
+                        {isKhmer ? "មើលមេរៀនទាំងអស់" : "All lessons"}
+                      </Link>
+                    )}
+                  </div>
+
+                  {otherRecentLessons.length > 0 ? (
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                      {otherRecentLessons.map((item) => {
+                        const isCompleted = item.status === "completed";
+                        return (
+                          <Link
+                            key={item.id}
+                            to="/lessons/$lessonId"
+                            params={{ lessonId: item.id }}
+                            onClick={() => sounds.playPop()}
+                            className="p-4 rounded-2xl border border-[#E2E8F0] border-l-[3px] border-l-[#059669] dark:border-slate-800 dark:border-l-emerald-500 bg-white dark:bg-slate-900 hover:border-[#059669]/60 transition-colors duration-200 flex items-center justify-between gap-4 group cursor-pointer"
+                          >
+                            <div className="min-w-0 space-y-1">
+                              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px]">
+                                <span className="font-bold text-[#059669] dark:text-emerald-400">
+                                  {isKhmer ? item.subjectNameKm : item.subjectNameEn}
+                                </span>
+                                <span className="text-slate-300 dark:text-slate-700">·</span>
+                                <span className="text-slate-500 dark:text-slate-400">
+                                  {isKhmer
+                                    ? `ថ្នាក់ទី ${toKhmerNumeral(item.grade)}`
+                                    : `Grade ${item.grade}`}
+                                </span>
+                                <span className="text-slate-300 dark:text-slate-700">·</span>
+                                <span className="text-slate-400 font-medium">
+                                  {isCompleted
+                                    ? isKhmer ? "បានបញ្ចប់" : "Completed"
+                                    : isKhmer ? "កំពុងរៀន" : "In Progress"}
+                                </span>
+                              </div>
+                              <h3 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate group-hover:text-[#059669] transition-colors leading-snug">
+                                {isKhmer ? item.titleKm : item.titleEn}
+                              </h3>
+                            </div>
+
+                            <span className="shrink-0 inline-flex items-center gap-1 text-xs font-bold text-slate-500 group-hover:text-[#059669] transition-colors">
+                              <span>
+                                {isCompleted
+                                  ? isKhmer ? "រំលឹក" : "Review"
+                                  : isKhmer ? "បន្ត" : "Continue"}
+                              </span>
+                              <ArrowRight className="h-3.5 w-3.5" />
+                            </span>
+                          </Link>
+                        );
+                      })}
+                    </div>
+                  ) : (
+                    <div className="p-5 rounded-2xl border border-[#E2E8F0] dark:border-slate-800 bg-white dark:bg-slate-900 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                      <div className="space-y-0.5">
+                        <h3 className="text-xs font-bold text-slate-800 dark:text-slate-200">
+                          {isKhmer ? "មិនទាន់មានប្រវត្តិសិក្សាផ្សេងទៀតទេ" : "No other recent lesson activity yet"}
+                        </h3>
+                        <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                          {isKhmer
+                            ? "មេរៀនផ្សេងទៀតដែលអ្នកចូលរៀន ឬបញ្ចប់នឹងបង្ហាញនៅទីនេះ។"
+                            : "Additional lessons you start or complete will appear here for quick continuation."}
+                        </p>
+                      </div>
+                      <Link
+                        to="/lessons"
+                        search={{ grade: studentGrade }}
+                        onClick={() => sounds.playPop()}
+                        className="shrink-0 text-xs font-bold text-[#059669] hover:underline flex items-center gap-1 cursor-pointer"
+                      >
+                        <span>{isKhmer ? "ស្វែងរកមេរៀន" : "Browse lessons"}</span>
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </Link>
+                    </div>
+                  )}
+                </section>
+              );
+            })()}
+
+            {/* 5. DAILY STUDY GIFT (Calm, non-distracting card below core learning flow) */}
+            <section
+              onClick={() => {
+                sounds.playPop();
+                setIsDailyGiftOpen(true);
+              }}
+              className="rounded-2xl border border-[#E2E8F0] dark:border-slate-800 bg-white dark:bg-slate-900 p-4 flex items-center justify-between gap-4 cursor-pointer hover:border-[#059669]/50 transition-colors"
+            >
+              <div className="flex items-center gap-3 min-w-0">
+                <ScienceMascot
+                  pose={dailyGiftReady ? "excited" : "great"}
+                  size="xs"
+                  className="shrink-0"
+                />
+                <div className="min-w-0">
+                  <div className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">
+                    {dailyGiftReady
+                      ? isKhmer
+                        ? windowChest.titleKm
+                        : windowChest.titleEn
+                      : isKhmer
+                        ? "បានបើកកាដូប្រចាំថ្ងៃរួចរាល់"
+                        : "Daily Gift Claimed"}
+                  </div>
+                  <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                    {dailyGiftReady
+                      ? isKhmer
+                        ? "ចុចដើម្បីបើកយក +25 XP និងឧបករណ៍ជំនួយសិក្សា"
+                        : "Tap to unwrap +25 XP and a study perk"
+                      : isKhmer
+                        ? `ប្រាក់រង្វាន់ XP សរុប៖ +${giftState.bonusXp} XP`
+                        : `Total gift bonus: +${giftState.bonusXp} XP`}
                   </p>
                 </div>
               </div>
 
-              {recentStudiedLessons.length > 0 ? (
-                <div className="space-y-2">
-                  {recentStudiedLessons.map((item) => (
-                    <div
-                      key={item.id}
-                      className="p-3.5 rounded-2xl border border-[#E5EAF0] dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xs hover:shadow-xs transition duration-150 flex flex-col sm:flex-row sm:items-center justify-between gap-3 group"
-                    >
-                      <div className="min-w-0 space-y-1">
-                        <div className="flex items-center gap-2 text-[11px]">
-                          <span className="font-bold text-[#059669] dark:text-emerald-400">
-                            {isKhmer ? item.subjectNameKm : item.subjectNameEn}
-                          </span>
-                          <span className="text-slate-300 dark:text-slate-700">•</span>
-                          <span className="text-slate-400">
-                            {isKhmer ? `ថ្នាក់ទី ${toKhmerNumeral(item.grade)}` : `Grade ${item.grade}`}
-                          </span>
-                          {item.minutes > 0 && (
-                            <>
-                              <span className="text-slate-300 dark:text-slate-700">•</span>
-                              <span className="text-slate-400">
-                                {item.minutes} {isKhmer ? "នាទី" : "mins"}
-                              </span>
-                            </>
-                          )}
-                        </div>
-                        <h3 className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate group-hover:text-[#059669] transition-colors">
-                          {isKhmer ? item.titleKm : item.titleEn}
-                        </h3>
-                      </div>
-
-                      <div className="shrink-0 flex items-center gap-2">
-                        <Link
-                          to="/lessons/$lessonId"
-                          params={{ lessonId: item.id }}
-                          onClick={() => sounds.playPop()}
-                          className="h-9 px-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:bg-[#059669] hover:border-[#059669] hover:text-white text-slate-700 dark:text-slate-300 text-xs font-bold transition flex items-center gap-1.5 shadow-2xs active:scale-95 cursor-pointer"
-                        >
-                          <span>{isKhmer ? "បន្តមេរៀន" : "Resume"}</span>
-                          <ArrowRight className="h-3 w-3" />
-                        </Link>
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              ) : (
-                <div className="p-6 rounded-2xl border border-dashed border-[#E5EAF0] dark:border-slate-800 bg-white/60 dark:bg-slate-900/40 text-center space-y-2">
-                  <div className="w-9 h-9 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-400 mx-auto flex items-center justify-center">
-                    <Clock className="w-4.5 h-4.5 text-slate-400" />
-                  </div>
-                  <h4 className="text-xs font-bold text-slate-700 dark:text-slate-300">
-                    {isKhmer ? "មិនទាន់មានប្រវត្តិសិក្សា" : "No recent activity yet"}
-                  </h4>
-                  <p className="text-[11px] text-slate-400 max-w-sm mx-auto">
-                    {isKhmer
-                      ? "មេរៀនដែលអ្នកបានចូលរៀននឹងបង្ហាញនៅទីនេះ។"
-                      : "Lessons you access will appear here for quick continuation."}
-                  </p>
-                  <Link
-                    to="/lessons"
-                    search={{ grade: studentGrade }}
-                    onClick={() => sounds.playPop()}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 text-slate-700 dark:text-slate-300 hover:text-[#059669] text-xs font-bold transition mt-1 cursor-pointer"
-                  >
-                    <BookOpen className="w-3.5 h-3.5" />
-                    <span>{isKhmer ? "រុករកកម្មវិធីសិក្សា" : "Explore Curriculum"}</span>
-                  </Link>
-                </div>
-              )}
+              <span
+                className={cn(
+                  "px-3.5 py-2 rounded-xl text-xs font-bold shrink-0",
+                  dailyGiftReady
+                    ? "bg-[#059669] text-white"
+                    : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300"
+                )}
+              >
+                {dailyGiftReady
+                  ? isKhmer ? "បើកកាដូ" : "Open Gift"
+                  : isKhmer ? "បានទទួល" : "Claimed"}
+              </span>
             </section>
           </div>
         </AppShell>
@@ -876,13 +1174,42 @@ function MobileHomeScreen({
 
   const goalPercent = Math.min(100, Math.round((todayXp / dailyGoal) * 100));
 
-  // Top core subjects for current grade (first 6 subjects)
+  // Top core subjects for current grade (first 4 subjects for minimalist focus)
   const coreSubjects = useMemo(() => {
-    return subjectStats.slice(0, 6);
+    return subjectStats.slice(0, 4);
   }, [subjectStats]);
+
+  // Distinct in-progress lessons (exclude the focal activeLesson)
+  const secondaryInProgress = useMemo(() => {
+    if (!inProgress || !Array.isArray(inProgress)) return [];
+    return inProgress.filter((p: any) => p?.lesson?.id && p.lesson.id !== activeLesson?.id);
+  }, [inProgress, activeLesson?.id]);
+
+  const [giftState, setGiftState] = useState<StudentGiftState>(() => loadStudentGifts());
+  const [isDailyGiftOpen, setIsDailyGiftOpen] = useState(false);
+  const dailyGiftReady = canClaimDailyGift(giftState);
+  const windowChest = useMemo(() => getScienceKhDailyChestInfo(), []);
+  const todayGiftType = useMemo(
+    () => pickMysteryGift(`${windowChest.id}-${getTodayDateKey()}`),
+    [windowChest.id]
+  );
 
   return (
     <>
+      <StudentGiftModal
+        isOpen={isDailyGiftOpen}
+        isKhmer={isKhmer}
+        titleKm={windowChest.titleKm}
+        titleEn={windowChest.titleEn}
+        xpBonus={25}
+        giftType={todayGiftType}
+        alreadyClaimed={!dailyGiftReady}
+        onClaim={() => {
+          const next = claimStudentGift(todayGiftType, 25, true, 15);
+          setGiftState(next);
+        }}
+        onClose={() => setIsDailyGiftOpen(false)}
+      />
       <main className="min-h-screen bg-[#F8FAFC] dark:bg-slate-950 pb-36">
         {/* Sticky Top Bar: Brand (Logo + ScienceKH) + Gamification Stats */}
         <header
@@ -898,9 +1225,7 @@ function MobileHomeScreen({
               onClick={() => sounds.playPop()}
               className="flex items-center gap-2.5 transition active:scale-95 group cursor-pointer select-none"
             >
-              <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center text-white shadow-xs shrink-0 group-hover:scale-105 transition-transform">
-                <Atom className="w-4.5 h-4.5 text-white" />
-              </div>
+              <ScienceLogo className="h-8 w-8 shrink-0 group-hover:scale-105 transition-transform" />
               <div className="flex flex-col text-left">
                 <span className="font-display font-black text-base tracking-tight text-slate-900 dark:text-white leading-tight">
                   Science<span className="text-emerald-600 dark:text-emerald-400">KH</span>
@@ -911,25 +1236,34 @@ function MobileHomeScreen({
               </div>
             </Link>
 
-            {/* GAMIFICATION STATS & PROFILE */}
-            <div className="flex items-center gap-3 shrink-0 text-xs font-bold">
+            {/* GAMIFICATION STATS CAPSULE */}
+            <Link
+              to="/leaderboard"
+              onClick={() => sounds.playPop()}
+              className="flex items-center gap-2.5 px-3 py-1.5 rounded-full bg-slate-50 dark:bg-slate-800/80 border border-slate-200/80 dark:border-slate-700 shrink-0 text-xs font-bold active:scale-95 transition"
+              aria-label="View progress and leaderboard"
+            >
               {/* Day Streak */}
               <div
                 className="flex items-center gap-1 text-orange-600 dark:text-orange-400"
                 title={isKhmer ? `${streakDays} ថ្ងៃបន្តបន្ទាប់` : `${streakDays} days streak`}
               >
-                <Flame className="h-4 w-4 fill-orange-500 text-orange-500" />
+                <Flame className="h-3.5 w-3.5 fill-orange-500 text-orange-500" />
                 <span>{streakDays}</span>
               </div>
+
+              <span className="h-3 w-px bg-slate-200 dark:bg-slate-700" />
 
               {/* XP */}
               <div
                 className="flex items-center gap-1 text-amber-600 dark:text-amber-400"
                 title="XP"
               >
-                <Sparkles className="h-3.5 w-3.5 fill-amber-500 text-amber-500" />
+                <Trophy className="h-3.5 w-3.5 text-amber-500" />
                 <span>{currentXp}</span>
               </div>
+
+              <span className="h-3 w-px bg-slate-200 dark:bg-slate-700" />
 
               {/* Hearts */}
               <div
@@ -939,30 +1273,31 @@ function MobileHomeScreen({
                 <Heart className="h-3.5 w-3.5 fill-rose-500 text-rose-500" />
                 <span>5</span>
               </div>
-
-              {/* Profile Avatar link */}
-              <Link
-                to="/profile"
-                onClick={() => sounds.playPop()}
-                className="grid h-7 w-7 place-items-center rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-95 transition cursor-pointer"
-                aria-label="Open profile"
-              >
-                <UserRound className="h-3.5 w-3.5" />
-              </Link>
-            </div>
+            </Link>
           </div>
         </header>
 
-        <div className="mx-auto w-full max-w-md px-4 sm:px-6 space-y-4 pt-3">
-          {/* SECTION 1: STUDENT GREETING & ACADEMIC DIRECTION (MINIMALIST & AIRY) */}
+        <div className="mx-auto w-full max-w-md px-4 sm:px-6 space-y-5 pt-4">
+          {/* SECTION 1: STUDENT GREETING & ACADEMIC DIRECTION */}
           <section className="flex items-center justify-between gap-3">
-            <div>
-              <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
-                {isKhmer ? "សូមស្វាគមន៍មកកាន់" : "Welcome back"}
-              </p>
-              <h1 className="font-display text-2xl font-black text-slate-900 dark:text-white tracking-tight leading-tight">
-                {greetingName} 👋
-              </h1>
+            <div className="flex items-center gap-2.5 min-w-0">
+              <ScienceMascot
+                pose="hero"
+                size="xs"
+                interactive
+                isKhmer={isKhmer}
+                speechKm="សួស្តី! តោះរៀន!"
+                speechEn="Let's learn!"
+                className="shrink-0"
+              />
+              <div className="min-w-0">
+                <p className="text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+                  {isKhmer ? "សូមស្វាគមន៍" : "Welcome back"}
+                </p>
+                <h1 className="font-display text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight leading-tight truncate">
+                  {greetingName}
+                </h1>
+              </div>
             </div>
 
             {/* Sleek Minimalist Grade Switcher */}
@@ -972,7 +1307,7 @@ function MobileHomeScreen({
                 sounds.playPop();
                 setShowGradeSheet(true);
               }}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 text-xs font-bold transition hover:bg-slate-200 dark:hover:bg-slate-700 active:scale-95 cursor-pointer shrink-0"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white dark:bg-slate-800 border border-[#E5EAF0] dark:border-slate-700 text-slate-800 dark:text-slate-200 text-xs font-bold transition hover:border-emerald-500 active:scale-95 cursor-pointer shrink-0 shadow-2xs"
               title={isKhmer ? "ចុចដើម្បីប្តូរថ្នាក់រៀន" : "Tap to change grade"}
             >
               <GraduationCap className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
@@ -989,9 +1324,8 @@ function MobileHomeScreen({
             </button>
           </section>
 
-          {/* SECTION 2: TODAY'S PRIMARY TARGET LESSON (COMPACT & ULTRA-CLEAR HERO BLOCK) */}
-          <section className="rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-2xs space-y-2.5">
-            {/* Clear Status & Subject Row */}
+          {/* SECTION 2: TODAY'S PRIMARY TARGET LESSON */}
+          <section className="rounded-2xl border border-[#E5EAF0] dark:border-slate-800 bg-white dark:bg-slate-900 p-4 shadow-2xs space-y-3">
             <div className="flex items-center justify-between text-xs">
               <div className="flex items-center gap-1.5 min-w-0">
                 <span className="px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-[10px] font-bold uppercase tracking-wider shrink-0 border border-emerald-200/60 dark:border-emerald-800/60">
@@ -1000,138 +1334,60 @@ function MobileHomeScreen({
                 <span className="font-bold text-slate-700 dark:text-slate-300 text-xs truncate">
                   {isKhmer ? activeLesson.subject.name_km : activeLesson.subject.name_en}
                 </span>
-                <span className="text-slate-300 dark:text-slate-700">•</span>
-                <span className="text-slate-400 text-xs shrink-0">
-                  {isKhmer ? `ថ្នាក់ទី ${toKhmerNumeral(studentGrade)}` : `Grade ${studentGrade}`}
-                </span>
               </div>
 
-              <div className="flex items-center gap-1.5 text-xs shrink-0 font-medium text-slate-400">
-                <span>{activeLesson.estimated_minutes} {isKhmer ? "នាទី" : "mins"}</span>
-                <span className="text-slate-300 dark:text-slate-700">•</span>
+              <div className="flex items-center gap-1.5 text-[11px] shrink-0 font-semibold text-slate-400">
+                <span>{activeLesson.estimated_minutes} {isKhmer ? "នាទី" : "min"}</span>
+                <span>•</span>
                 <span className="font-bold text-amber-600 dark:text-amber-400">+{activeLesson.xp_reward} XP</span>
               </div>
             </div>
 
-            {/* Title & Concise 1-Line Preview */}
-            <div className="space-y-0.5">
+            <div className="space-y-1">
               <h2 className="font-display text-base font-black text-slate-900 dark:text-white leading-snug tracking-tight">
                 {isKhmer ? activeLesson.title_km : activeLesson.title_en}
               </h2>
-              <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-1 leading-relaxed font-normal">
+              <p className="text-xs text-slate-500 dark:text-slate-400 line-clamp-2 leading-relaxed font-normal">
                 {isKhmer ? activeLesson.summary_km : activeLesson.summary_en}
               </p>
             </div>
 
-            {/* Tactile 3D Action Button (Compact & Clickable) */}
-            <div className="pt-0.5">
-              <Link
-                to="/lessons/$lessonId"
-                params={{ lessonId: activeLesson.id }}
-                onClick={() => sounds.playPop()}
-                className="h-10.5 w-full rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs tracking-wide transition border-b-[3px] border-emerald-800 active:border-b-0 active:translate-y-0.5 shadow-xs flex items-center justify-center gap-2 cursor-pointer select-none"
-              >
-                <BookOpen className="h-4 w-4" />
-                <span>
-                  {hasAnyCompleted
-                    ? isKhmer
-                      ? "បន្តការរៀន"
-                      : "Continue Lesson"
-                    : isKhmer
-                      ? "ចាប់ផ្តើមរៀន"
-                      : "Start Lesson"}
-                </span>
-                <ArrowRight className="h-3.5 w-3.5 stroke-[2.5]" />
-              </Link>
-            </div>
-          </section>
-
-          {/* SECTION 3: DAILY STUDY HABIT & 7-DAY STREAK RHYTHM */}
-          <section className="p-4.5 rounded-3xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xs space-y-3.5">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center gap-2.5">
-                <div className="h-9 w-9 rounded-2xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 grid place-items-center shrink-0 border border-amber-200/60 dark:border-amber-800/60">
-                  <Flame className="h-5 w-5 fill-amber-500 text-amber-500 animate-pulse" />
-                </div>
-                <div>
-                  <span className="text-sm font-black text-slate-900 dark:text-white block leading-tight">
-                    {isKhmer ? "ទម្លាប់សិក្សាប្រចាំថ្ងៃ" : "Daily Study Habit"}
-                  </span>
-                  <span className="text-xs text-slate-500 dark:text-slate-400 block mt-0.5">
-                    {streakDays} {isKhmer ? "ថ្ងៃជាប់គ្នា · បានការពារ" : "days streak · protected"}
-                  </span>
-                </div>
-              </div>
-
-              <span className="text-xs font-black text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 px-2.5 py-1 rounded-xl border border-emerald-200/70 dark:border-emerald-800/60">
-                +{todayXp}/{dailyGoal} XP
+            <Link
+              to="/lessons/$lessonId"
+              params={{ lessonId: activeLesson.id }}
+              onClick={() => sounds.playPop()}
+              className="h-11 w-full rounded-xl bg-[#059669] hover:bg-emerald-600 text-white font-bold text-xs tracking-wide transition border-b-[3px] border-emerald-800 active:border-b-0 active:translate-y-0.5 shadow-xs flex items-center justify-center gap-2 cursor-pointer select-none"
+            >
+              <BookOpen className="h-4 w-4" />
+              <span>
+                {hasAnyCompleted
+                  ? isKhmer
+                    ? "បន្តការរៀន"
+                    : "Continue Lesson"
+                  : isKhmer
+                    ? "ចាប់ផ្តើមរៀន"
+                    : "Start Lesson"}
               </span>
-            </div>
-
-            {/* Goal Progress Bar */}
-            <div className="space-y-1.5">
-              <div className="h-2 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
-                <div
-                  className="h-full rounded-full bg-emerald-600 dark:bg-emerald-500 transition-all duration-500"
-                  style={{ width: `${goalPercent}%` }}
-                />
-              </div>
-              <div className="flex justify-between text-[11px] text-slate-400 font-semibold">
-                <span>{isKhmer ? "គោលដៅ 50 XP ថ្ងៃនេះ" : "Today's 50 XP Goal"}</span>
-                <span>{goalPercent}%</span>
-              </div>
-            </div>
-
-            {/* 7-Day Habit Tracker Grid */}
-            <div className="grid grid-cols-7 gap-1.5 pt-2.5 border-t border-slate-100 dark:border-slate-800/80">
-              {dynamicWeekDays.map((day) => (
-                <div key={day.key} className="flex flex-col items-center gap-1.5">
-                  <span className="text-[11px] font-bold text-slate-400">
-                    {isKhmer ? day.labelKm : day.labelEn}
-                  </span>
-                  <div
-                    className={cn(
-                      "grid h-8 w-8 place-items-center rounded-full text-xs transition-all",
-                      day.completed
-                        ? "bg-emerald-600 text-white shadow-2xs font-bold"
-                        : day.isToday
-                          ? "border-2 border-emerald-600 text-emerald-600 font-black bg-emerald-50 dark:bg-emerald-950/40 ring-2 ring-emerald-500/20"
-                          : "bg-slate-100 dark:bg-slate-800 text-slate-400"
-                    )}
-                  >
-                    {day.completed ? (
-                      <Check className="h-4 w-4 stroke-[3]" />
-                    ) : (
-                      <span className="h-2 w-2 rounded-full bg-slate-300 dark:bg-slate-600" />
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
+              <ArrowRight className="h-3.5 w-3.5 stroke-[2.5]" />
+            </Link>
           </section>
 
-          {/* SECTION 4: MOEYS CURRICULUM CORE SUBJECTS (BENTO GRID) */}
-          <section className="space-y-3">
-            <div className="flex items-end justify-between px-1">
+          {/* SECTION 3: MOEYS CURRICULUM CORE SUBJECTS (HIGHER UP FOR FAST ACCESS) */}
+          <section className="space-y-2.5">
+            <div className="flex items-end justify-between px-0.5">
               <div>
-                <h2 className="font-display text-base font-black text-slate-900 dark:text-white flex items-center gap-1.5">
-                  <BookOpen className="h-4 w-4 text-emerald-600" />
-                  <span>
-                    {isKhmer
-                      ? `មុខវិជ្ជាស្នូល ថ្នាក់ទី ${toKhmerNumeral(studentGrade)}`
-                      : `Core Subjects · Grade ${studentGrade}`}
-                  </span>
+                <h2 className="font-display text-sm font-black text-slate-900 dark:text-white">
+                  {isKhmer
+                    ? `មុខវិជ្ជាស្នូល ថ្នាក់ទី ${toKhmerNumeral(studentGrade)}`
+                    : `Core Subjects · Grade ${studentGrade}`}
                 </h2>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
-                  {isKhmer ? "កម្មវិធីសិក្សាជាតិក្រសួងអប់រំ MoEYS" : "Official MoEYS National Curriculum"}
-                </p>
               </div>
 
               <Link
                 to="/lessons"
                 search={{ grade: studentGrade }}
                 onClick={() => sounds.playPop()}
-                className="text-xs font-bold text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-0.5 cursor-pointer"
+                className="text-xs font-bold text-[#059669] dark:text-emerald-400 hover:underline flex items-center gap-0.5 cursor-pointer"
               >
                 <span>{isKhmer ? "មើលទាំងអស់" : "View all"}</span>
                 <ChevronRight className="h-3.5 w-3.5" />
@@ -1148,7 +1404,7 @@ function MobileHomeScreen({
                     search={{ subject: sub.slug, grade: studentGrade }}
                     onClick={() => sounds.playPop()}
                     className={cn(
-                      "p-3.5 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xs hover:shadow-xs transition duration-150 flex flex-col justify-between space-y-2.5 cursor-pointer active:scale-[0.98]",
+                      "p-3.5 rounded-2xl border border-[#E5EAF0] dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xs hover:shadow-xs transition duration-150 flex flex-col justify-between space-y-2.5 cursor-pointer active:scale-[0.98]",
                       sub.cardBorder
                     )}
                   >
@@ -1161,7 +1417,7 @@ function MobileHomeScreen({
                       >
                         <Icon className={cn("h-4 w-4", sub.iconColor)} />
                       </div>
-                      <span className="text-[11px] font-black text-slate-400">
+                      <span className="text-[11px] font-bold text-slate-400">
                         {sub.percent}%
                       </span>
                     </div>
@@ -1170,7 +1426,7 @@ function MobileHomeScreen({
                       <h3 className="text-xs font-bold text-slate-900 dark:text-white truncate">
                         {isKhmer ? sub.nameKm : sub.nameEn}
                       </h3>
-                      <p className="text-[10px] text-slate-400 mt-0.5">
+                      <p className="text-[10.5px] text-slate-400 mt-0.5">
                         {sub.completed}/{sub.total} {isKhmer ? "មេរៀន" : "lessons"}
                       </p>
                     </div>
@@ -1187,54 +1443,100 @@ function MobileHomeScreen({
             </div>
           </section>
 
-          {/* SECTION 5: NATIONAL EXAM READINESS / MILESTONE CARD */}
-          <section className="p-4.5 rounded-3xl border border-blue-200 dark:border-blue-900/60 bg-white dark:bg-slate-900 shadow-2xs space-y-3">
-            <div className="flex items-start gap-3">
-              <div className="w-9 h-9 rounded-2xl bg-blue-600 text-white grid place-items-center shrink-0 shadow-2xs">
-                <GraduationCap className="h-5 w-5" />
-              </div>
-              <div>
-                <span className="text-[10px] font-bold uppercase tracking-wider text-blue-700 dark:text-blue-300 bg-blue-100/70 dark:bg-blue-900/50 px-2 py-0.5 rounded-md">
-                  {studentGrade === 12
-                    ? isKhmer ? "ត្រៀមបាក់ឌុប ២០២៦" : "Bac II 2026"
-                    : studentGrade === 9
-                      ? isKhmer ? "ត្រៀមឌីប្លូម ២០២៦" : "Brevet 2026"
-                      : isKhmer ? "ស្ទង់កម្រិតសមត្ថភាព MoEYS" : "National Assessment"}
-                </span>
-                <h3 className="font-display text-sm font-black text-slate-900 dark:text-white mt-1 leading-snug">
-                  {studentGrade === 12
-                    ? isKhmer ? "ការប្រឡងបាក់ឌុបថ្នាក់ជាតិ" : "National Bac II Examination Archive"
-                    : studentGrade === 9
-                      ? isKhmer ? "ការប្រឡងឌីប្លូមថ្នាក់ជាតិ" : "National Brevet Examination Archive"
-                      : isKhmer ? "បណ្ណាល័យវិញ្ញាសា និងលំហាត់គំរូ" : "National Exam Papers & Question Bank"}
-                </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
-                  {isKhmer
-                    ? "អនុវត្តវិញ្ញាសាប្រឡងចាស់ៗ ២០១១–២០២៤ ជាមួយនឹងអត្រាកំណែផ្លូវការ"
-                    : "Practice official historical exam papers (2011–2024) with complete answer keys"}
-                </p>
-              </div>
-            </div>
+          {/* SECTION 4: QUICK TOOLS STRIP (LABS · MENTOR · EXAMS) */}
+          <section className="grid grid-cols-3 gap-2.5">
+            <Link
+              to="/labs"
+              search={{ grade: studentGrade }}
+              onClick={() => sounds.playPop()}
+              className="p-3 rounded-2xl border border-[#E5EAF0] dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xs flex flex-col items-center justify-center gap-1.5 text-center min-h-[72px] active:scale-[0.98] transition cursor-pointer"
+            >
+              <FlaskConical className="h-4.5 w-4.5 text-[#059669]" />
+              <span className="text-[11px] font-bold text-slate-800 dark:text-slate-200 truncate w-full">
+                {isKhmer ? "ពិសោធន៍" : "Labs"}
+              </span>
+            </Link>
 
             <Link
-              to="/explore"
+              to="/tutor"
               onClick={() => sounds.playPop()}
-              className="h-10 w-full rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs tracking-wide transition shadow-2xs flex items-center justify-center gap-1.5 active:scale-[0.98] cursor-pointer"
+              className="p-3 rounded-2xl border border-[#E5EAF0] dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xs flex flex-col items-center justify-center gap-1.5 text-center min-h-[72px] active:scale-[0.98] transition cursor-pointer"
             >
-              <FileText className="h-3.5 w-3.5" />
-              <span>{isKhmer ? "មើលវិញ្ញាសា និងអត្រាកំណែ →" : "View Exam Archive & Keys →"}</span>
+              <GraduationCap className="h-4.5 w-4.5 text-amber-600 dark:text-amber-400" />
+              <span className="text-[11px] font-bold text-slate-800 dark:text-slate-200 truncate w-full">
+                {isKhmer ? "លោកគ្រូ វុឌ្ឍ" : "Kru Vuth"}
+              </span>
+            </Link>
+
+            <Link
+              to="/exams"
+              onClick={() => sounds.playPop()}
+              className="p-3 rounded-2xl border border-[#E5EAF0] dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xs flex flex-col items-center justify-center gap-1.5 text-center min-h-[72px] active:scale-[0.98] transition cursor-pointer"
+            >
+              <FileText className="h-4.5 w-4.5 text-blue-600 dark:text-blue-400" />
+              <span className="text-[11px] font-bold text-slate-800 dark:text-slate-200 truncate w-full">
+                {isKhmer ? "វិញ្ញាសា" : "Exams"}
+              </span>
             </Link>
           </section>
 
+          {/* SECTION 5: DAILY STUDY HABIT & 7-DAY STREAK RHYTHM */}
+          <section className="p-4 rounded-2xl border border-[#E5EAF0] dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xs space-y-3">
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-2.5">
+                <Flame className="h-4 w-4 fill-amber-500 text-amber-500 shrink-0" />
+                <span className="text-xs font-bold text-slate-900 dark:text-white">
+                  {streakDays} {isKhmer ? "ថ្ងៃជាប់គ្នា" : "day streak"}
+                </span>
+              </div>
 
-          {/* SECTION 7: IN-PROGRESS LESSONS (IF ANY) */}
-          {inProgress && inProgress.length > 0 && (
+              <span className="text-[11px] font-bold text-emerald-700 dark:text-emerald-300 tabular-nums">
+                {todayXp}/{dailyGoal} XP
+              </span>
+            </div>
+
+            <div className="h-1.5 w-full rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+              <div
+                className="h-full rounded-full bg-[#059669] transition-all duration-300"
+                style={{ width: `${goalPercent}%` }}
+              />
+            </div>
+
+            <div className="grid grid-cols-7 gap-1.5 pt-1">
+              {dynamicWeekDays.map((day) => (
+                <div key={day.key} className="flex flex-col items-center gap-1">
+                  <span className="text-[10.5px] font-semibold text-slate-400">
+                    {isKhmer ? day.labelKm : day.labelEn}
+                  </span>
+                  <div
+                    className={cn(
+                      "grid h-7 w-7 place-items-center rounded-full text-xs transition-all",
+                      day.completed
+                        ? "bg-[#059669] text-white font-bold"
+                        : day.isToday
+                          ? "border-2 border-[#059669] text-[#059669] font-black bg-emerald-50 dark:bg-emerald-950/40"
+                          : "bg-slate-100 dark:bg-slate-800 text-slate-400"
+                    )}
+                  >
+                    {day.completed ? (
+                      <Check className="h-3.5 w-3.5 stroke-[3]" />
+                    ) : (
+                      <span className="h-1.5 w-1.5 rounded-full bg-slate-300 dark:bg-slate-600" />
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* SECTION 6: IN-PROGRESS LESSONS (ONLY IF DISTINCT FROM FOCAL LESSON) */}
+          {secondaryInProgress.length > 0 && (
             <section className="space-y-2.5">
-              <h2 className="font-display text-sm font-black text-slate-900 dark:text-white px-1">
+              <h2 className="font-display text-sm font-black text-slate-900 dark:text-white px-0.5">
                 {tx(lang, "continueLearning")}
               </h2>
               <div className="space-y-2">
-                {inProgress.map((p: any) => {
+                {secondaryInProgress.map((p: any) => {
                   const lesson = p.lesson as {
                     id: string;
                     title_en: string;
@@ -1248,7 +1550,7 @@ function MobileHomeScreen({
                       to="/lessons/$lessonId"
                       params={{ lessonId: lesson.id }}
                       onClick={() => sounds.playPop()}
-                      className="flex items-center justify-between rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 p-3.5 shadow-2xs hover:shadow-xs transition active:scale-[0.99] cursor-pointer"
+                      className="flex items-center justify-between rounded-2xl border border-[#E5EAF0] dark:border-slate-800 bg-white dark:bg-slate-900 p-3.5 shadow-2xs transition active:scale-[0.99] cursor-pointer"
                     >
                       <div className="min-w-0">
                         <p className="truncate text-xs font-bold text-slate-900 dark:text-white">

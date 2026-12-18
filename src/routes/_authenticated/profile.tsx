@@ -5,10 +5,21 @@
 // ==============================================================================
 
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
+import { useSuper } from "@/lib/super-context";
+import {
+  loadStudentGifts,
+  consumeStudentGift,
+  buyGiftWithCoins,
+  getEffectiveCoins,
+  STUDENT_GIFT_CATALOG,
+  type GiftItemType,
+  type StudentGiftState,
+} from "@/lib/student-gifts";
+import { ScienceMascot } from "@/components/ui/science-mascot";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useEffect, useRef, useState, useMemo } from "react";
 import {
-  Sparkles,
+  Trophy,
   Flame,
   Award,
   Globe,
@@ -159,7 +170,7 @@ const MONOGRAM_OPTIONS = [
 
 interface BadgeData {
   id: string;
-  icon: typeof Award | typeof Flame | typeof Sparkles | typeof BookOpen;
+  icon: typeof Award | typeof Flame | typeof Trophy | typeof BookOpen;
   iconBg: string;
   iconColor: string;
   titleKm: string;
@@ -336,7 +347,7 @@ function ProfilePage() {
         if (refs) setBookmarkedRefsCount(JSON.parse(refs).length || 0);
         const exams = localStorage.getItem("sciencekh_offline_exams");
         if (exams) setSavedOfflineExamsCount(JSON.parse(exams).length || 0);
-      } catch {}
+      } catch { }
     }
   }, []);
 
@@ -463,7 +474,7 @@ function ProfilePage() {
           try {
             const existing = JSON.parse(localStorage.getItem(key) || "{}");
             localStorage.setItem(key, JSON.stringify({ ...existing, ...fields }));
-          } catch {}
+          } catch { }
         }
         return { id: user.id, ...fields };
       }
@@ -692,7 +703,7 @@ function ProfilePage() {
       },
       {
         id: "first_100_xp",
-        icon: Sparkles,
+        icon: Trophy,
         iconBg: "bg-amber-50 dark:bg-amber-950/60 border-amber-200/80 dark:border-amber-800",
         iconColor: "text-amber-600 dark:text-amber-400",
         titleKm: "ចំណេះដឹង ១០០ XP ដំបូង",
@@ -752,6 +763,32 @@ function ProfilePage() {
     if (isAvatarCustomImage(selectedAvatar) || selectedAvatar !== "angkor") score += 20;
     return score;
   }, [displayName, fullName, schoolName, selectedAvatar]);
+
+  const { hearts, maxHearts } = useSuper();
+  const [gifts, setGifts] = useState<StudentGiftState>(() => loadStudentGifts());
+  const baseCoins = dbData?.coins ?? 50;
+  const effectiveCoins = getEffectiveCoins(baseCoins, gifts);
+  const isBoostActive =
+    gifts.activeXpBoostUntil !== null && gifts.activeXpBoostUntil > Date.now();
+
+  const handleUseGift = (type: GiftItemType) => {
+    sounds.playVictory();
+    const next = consumeStudentGift(type);
+    setGifts(next);
+  };
+
+  const handleBuyGift = (type: GiftItemType) => {
+    const res = buyGiftWithCoins(type, baseCoins);
+    if (!res.ok) {
+      toast.error(isKhmer ? "កាក់មិនគ្រប់គ្រាន់ទេ!" : "Not enough Coins!");
+      return;
+    }
+    sounds.playVictory();
+    setGifts(res.state);
+    toast.success(
+      isKhmer ? "ទិញកាដូបានជោគជ័យ!" : "Purchased power-up!"
+    );
+  };
 
   return (
     <AppShell
@@ -876,10 +913,39 @@ function ProfilePage() {
         </div>
       }
     >
-      <div className="space-y-5 pb-8">
-        {/* Top Header: Title & Clean Segmented Destination Tabs (Profile vs Settings) */}
+      {/* Mobile-Only Sticky Top Bar */}
+      <header
+        className="lg:hidden sticky top-0 z-30 border-b border-slate-200/80 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md transition-colors header-safe-top mb-3"
+        style={{ paddingTop: "max(2.75rem, calc(env(safe-area-inset-top, 0px) + 0.35rem))" }}
+      >
+        <div className="mx-auto flex h-14 w-full max-w-md sm:max-w-lg md:max-w-xl items-center justify-between gap-2 px-4 sm:px-6">
+          <div className="flex items-center gap-2.5 min-w-0">
+            <div className="grid h-8 w-8 shrink-0 place-items-center rounded-xl bg-emerald-600 text-white shadow-2xs">
+              <User className="h-4 w-4" />
+            </div>
+            <div className="min-w-0">
+              <h1 className="font-display text-sm font-black text-slate-900 dark:text-white leading-tight">
+                {activeTab === "profile"
+                  ? isKhmer ? "គណនីសិស្ស" : "Profile"
+                  : isKhmer ? "ការកំណត់" : "Settings"}
+              </h1>
+              <p className="text-[11px] font-medium text-slate-500 dark:text-slate-400 leading-none truncate">
+                {dbData?.display_name || user?.email?.split("@")[0] || (isKhmer ? "សិស្ស ScienceKH" : "ScienceKH Student")}
+              </p>
+            </div>
+          </div>
+
+          <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 shrink-0">
+            <GraduationCap className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+            <span>{isKhmer ? `ថ្នាក់ទី ${toKhmerNumeral(dbData?.grade ?? 12)}` : `Grade ${dbData?.grade ?? 12}`}</span>
+          </span>
+        </div>
+      </header>
+
+      <div className="px-4 sm:px-6 lg:px-0 pt-2 lg:pt-0 space-y-5 pb-32 lg:pb-8">
+        {/* Top Header: Title (Desktop) & Clean Segmented Destination Tabs (Profile vs Settings) */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-[#E5EAF0] dark:border-slate-800">
-          <div>
+          <div className="hidden lg:block">
             <h1 className="font-display text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">
               {activeTab === "profile"
                 ? isKhmer ? "គណនីសិស្ស & សមិទ្ធផល" : "Student Profile & Identity"
@@ -893,7 +959,7 @@ function ProfilePage() {
           </div>
 
           {/* P0: Segmented Destination Control (Profile vs Settings) */}
-          <div className="flex items-center gap-1 p-1 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 shrink-0">
+          <div className="grid grid-cols-2 sm:flex items-center gap-1 p-1 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 shrink-0">
             <button
               type="button"
               onClick={() => {
@@ -901,7 +967,7 @@ function ProfilePage() {
                 setActiveTab("profile");
               }}
               className={cn(
-                "py-1.5 px-3 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer",
+                "py-2 sm:py-1.5 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer",
                 activeTab === "profile"
                   ? "bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-2xs font-extrabold"
                   : "text-slate-500 hover:text-slate-900 dark:hover:text-white"
@@ -918,7 +984,7 @@ function ProfilePage() {
                 setActiveTab("settings");
               }}
               className={cn(
-                "py-1.5 px-3 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer",
+                "py-2 sm:py-1.5 px-3 rounded-xl text-xs font-bold transition flex items-center justify-center gap-1.5 cursor-pointer",
                 activeTab === "settings"
                   ? "bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-2xs font-extrabold"
                   : "text-slate-500 hover:text-slate-900 dark:hover:text-white"
@@ -1050,7 +1116,7 @@ function ProfilePage() {
               {/* Metric 2: Total Knowledge XP */}
               <div className="rounded-2xl border border-[#E5EAF0] dark:border-slate-800 bg-white dark:bg-slate-900 p-3.5 text-left shadow-2xs space-y-1">
                 <div className="flex items-center gap-1.5 text-xs font-bold text-amber-600 dark:text-amber-400">
-                  <Sparkles className="h-4 w-4 fill-amber-500 text-amber-500" />
+                  <Trophy className="h-4 w-4 text-amber-500" />
                   <span>{isKhmer ? "ពិន្ទុចំណេះដឹង" : "Total XP"}</span>
                 </div>
                 <p className="font-display text-lg sm:text-xl font-black text-slate-900 dark:text-white leading-tight">
@@ -1090,19 +1156,100 @@ function ProfilePage() {
               </div>
             </section>
 
+            {/* 2.5 ScienceKH Scholar Gifts & Coins Shop */}
+            <section className="rounded-2xl border border-[#E5EAF0] dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5 shadow-2xs space-y-3">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <ScienceMascot pose="excited" size="xs" className="shrink-0" />
+                  <div className="min-w-0">
+                    <h3 className="font-display text-sm font-bold text-slate-900 dark:text-white">
+                      {isKhmer ? "🎁 កាដូសិស្សពូកែ ScienceKH" : "🎁 ScienceKH Scholar Gifts & Shop"}
+                    </h3>
+                    <p className="text-xs text-slate-400">
+                      {isKhmer
+                        ? `🎟️ ${gifts.scholarTickets} សំបុត្រសិស្សពូកែ • +${gifts.bonusXp} XP ពីកាដូ`
+                        : `🎟️ ${gifts.scholarTickets} Scholar Tickets • +${gifts.bonusXp} Bonus XP`}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex items-center gap-2 shrink-0">
+                  <span className="px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-950/50 border border-amber-300 dark:border-amber-700 text-xs font-black text-amber-700 dark:text-amber-300">
+                    🪙 {effectiveCoins} {isKhmer ? "កាក់" : "Coins"}
+                  </span>
+                  {isBoostActive && (
+                    <span className="px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-700 text-[10px] font-black text-emerald-700 dark:text-emerald-300">
+                      ⚡ 2x Exam XP Active
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {(Object.keys(STUDENT_GIFT_CATALOG) as GiftItemType[]).map((type) => {
+                  const def = STUDENT_GIFT_CATALOG[type];
+                  const count = gifts.inventory[type] ?? 0;
+                  const canUse =
+                    count > 0 &&
+                    (type === "exam_kit" || (type === "mascot_pack" && hearts < maxHearts));
+                  const canAfford = effectiveCoins >= def.coinCost;
+
+                  return (
+                    <div
+                      key={type}
+                      className="p-3 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-800/40 flex items-center justify-between gap-2.5"
+                    >
+                      <div className="flex items-center gap-2.5 min-w-0">
+                        <span className="text-xl shrink-0">{def.icon}</span>
+                        <div className="min-w-0">
+                          <div className="text-xs font-bold text-slate-900 dark:text-white truncate">
+                            {isKhmer ? def.titleKm : def.titleEn}
+                          </div>
+                          <div className="text-[10px] text-slate-500 font-semibold">
+                            {isKhmer ? `មាន៖ ${count}` : `Owned: ${count}`}
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        <button
+                          type="button"
+                          disabled={!canAfford}
+                          onClick={() => handleBuyGift(type)}
+                          className="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-amber-400 hover:bg-amber-500 text-slate-950 disabled:bg-slate-200 dark:disabled:bg-slate-700 disabled:text-slate-400 transition cursor-pointer"
+                        >
+                          🪙 {def.coinCost}
+                        </button>
+                        {(type === "mascot_pack" || type === "exam_kit") && (
+                          <button
+                            type="button"
+                            disabled={!canUse}
+                            onClick={() => handleUseGift(type)}
+                            className="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-emerald-600 hover:bg-emerald-700 text-white disabled:bg-slate-200 dark:disabled:bg-slate-700 disabled:text-slate-400 transition cursor-pointer"
+                          >
+                            {isKhmer ? "ប្រើ" : "Use"}
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            </section>
+
             {/* 3. Academic Achievements & Milestones */}
             <section className="rounded-2xl border border-[#E5EAF0] dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-5 shadow-2xs space-y-3">
-              <div className="flex items-center justify-between">
-                <div>
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0">
                   <h3 className="font-display text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
-                    <Award className="h-4 w-4 text-[#059669]" />
+                    <Award className="h-4 w-4 text-[#059669] shrink-0" />
                     <span>{isKhmer ? "សមិទ្ធផលសិក្សា & មេដាយកិត្តិយស" : "Academic Achievements & Honors"}</span>
                   </h3>
                   <p className="text-xs text-slate-400 mt-0.5">
                     {isKhmer ? "ផ្អែកលើវឌ្ឍនភាពសិក្សា និងការអនុវត្តជាក់ស្តែងក្នុងប្រព័ន្ធ" : "Earned through authentic curriculum study and daily rhythm"}
                   </p>
                 </div>
-                <span className="text-xs font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-full">
+                <span className="text-[11px] font-bold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-2.5 py-1 rounded-full whitespace-nowrap shrink-0">
                   {isKhmer
                     ? `${toKhmerNumeral(unlockedCount)} នៃ ${toKhmerNumeral(studentBadges.length)} សម្រេច`
                     : `${unlockedCount} of ${studentBadges.length} Unlocked`}
@@ -1779,8 +1926,8 @@ function ProfilePage() {
                 }}
                 className="mt-3 w-full h-10 rounded-xl bg-[#059669] hover:bg-[#047857] text-white font-bold text-xs cursor-pointer active:scale-95"
               >
-                <Sparkles className="mr-1.5 h-3.5 w-3.5" />
-                <span>{isKhmer ? "អបអរសមិទ្ធផល 🎉" : "Celebrate Achievement 🎉"}</span>
+                <Award className="mr-1.5 h-3.5 w-3.5" />
+                <span>{isKhmer ? "អបអរសមិទ្ធផល" : "Celebrate Achievement"}</span>
               </Button>
             ) : (
               <Button

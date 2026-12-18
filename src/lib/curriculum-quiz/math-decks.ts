@@ -2067,6 +2067,420 @@ export function getG8WordProblemsDeck(lessonId: string): QuizQuestionItem[] {
   ];
 }
 
+// ==============================================================================
+// 6. GRADE 7 MATHEMATICS (FOUNDATION)
+// ==============================================================================
+
+export function getG7NumbersDeck(lessonId: string): QuizQuestionItem[] {
+  return [
+    {
+      id: `${lessonId}-g7n-1`,
+      type: "synthesizer",
+      stage_name_km: "ដំណាក់កាលទី១ • សំយោគលក្ខណៈឫសការេ និងចំនួនគត់",
+      stage_name_en: "Stage 1 • Square Root Identity Synthesizer",
+      prompt_km: "ចូរផ្គុំទំនាក់ទំនងរវាងឫសការេ និងការេនៃចំនួនវិជ្ជមាន a ៖",
+      prompt_en: "Assemble the fundamental square root relationship for non-negative a:",
+      spoken_theorem_km: "ឫសការេ នៃ អាការេ ស្មើនឹង អា",
+      spoken_theorem_en: "Square root of a squared equals a",
+      variables_pool: [
+        { id: "n1", symbol: "√(a²)", name_km: "ឫសការេនៃ a²", name_en: "√(a²)", unit: "Radical" },
+        { id: "n2", symbol: "=", name_km: "ស្មើនឹង", name_en: "equals", unit: "Operator", category: "operator" },
+        { id: "n3", symbol: "a", name_km: "តម្លៃ a (a ≥ 0)", name_en: "value a", unit: "Integer" },
+        { id: "n4", symbol: "a²", name_km: "a ការេ", name_en: "a squared", unit: "Distractor" },
+      ],
+      target_sequence_ids: ["n1", "n2", "n3"],
+      formula_badge: "√(a²) = a (a ≥ 0)",
+      socratic_clue_km: "ឫសការេលុបបំបាត់ស្វ័យគុណ 2៖ √(7²) = √49 = 7។",
+      socratic_clue_en: "Squaring and square root are inverse operations for a ≥ 0.",
+      explanation_km: "ចំពោះ a ≥ 0 យើងបាន √(a²) = a ជានិច្ច (ឧ. √49 = 7, ∛27 = 3)។",
+      explanation_en: "For non-negative a, √(a²) = a (e.g., √49 = 7 and ∛27 = 3).",
+    },
+    {
+      id: `${lessonId}-g7n-2`,
+      type: "concept_choice",
+      stage_name_km: "ដំណាក់កាលទី២ • តួចែករួមធំបំផុត (ប.ម.ធ) និង ព.គ.ទ",
+      stage_name_en: "Stage 2 • GCD and LCM via Prime Factors",
+      prompt_km: "គេមាន 12 = 2² × 3 និង 18 = 2 × 3²។ គណនា ប.ម.ធ(12, 18) និង ព.គ.ទ(12, 18) ៖",
+      prompt_en: "Given 12 = 2² × 3 and 18 = 2 × 3², find GCD(12, 18) and LCM(12, 18):",
+      options_km: [
+        "ប.ម.ធ = 6 និង ព.គ.ទ = 36",
+        "ប.ម.ធ = 36 និង ព.គ.ទ = 6",
+        "ប.ម.ធ = 12 និង ព.គ.ទ = 18",
+        "ប.ម.ធ = 3 និង ព.គ.ទ = 72",
+      ],
+      options_en: [
+        "GCD = 6 and LCM = 36",
+        "GCD = 36 and LCM = 6",
+        "GCD = 12 and LCM = 18",
+        "GCD = 3 and LCM = 72",
+      ],
+      correct_index: 0,
+      scientific_analogy_km: "ប.ម.ធ យកកត្តារួមតូចបំផុត (2×3=6); ព.គ.ទ យកកត្តាធំបំផុត (2²×3²=36)។",
+      scientific_analogy_en: "GCD picks lowest common powers (2×3=6); LCM picks highest powers (4×9=36).",
+      formula_badge: "GCD = 6, LCM = 36",
+      socratic_clue_km: "GCD = 2¹ × 3¹ = 6; LCM = 2² × 3² = 4 × 9 = 36។",
+      socratic_clue_en: "GCD = 2¹ × 3¹ = 6; LCM = 2² × 3² = 36.",
+      explanation_km: "ប.ម.ធ(12,18) = 6 និង ព.គ.ទ(12,18) = 36។",
+      explanation_en: "GCD(12, 18) = 6 and LCM(12, 18) = 36.",
+    },
+    {
+      id: `${lessonId}-g7n-3`,
+      type: "lab_calculation",
+      stage_name_km: "ដំណាក់កាលទី៣ • ប្រមាណវិធីចំនួនគត់រ៉ឺឡាទីប",
+      stage_name_en: "Stage 3 • Signed Integer Arithmetic",
+      prompt_km: "គណនាតម្លៃកន្សោម៖ (-8) + (+15) - (-3) = ?",
+      prompt_en: "Evaluate the signed integer expression: (-8) + (+15) - (-3) = ?",
+      given_values_km: [{ label: "វិធានដក", value: "a - (-b) = a + b" }],
+      given_values_en: [{ label: "Rule", value: "a - (-b) = a + b" }],
+      options_km: ["+10", "+4", "-10", "+26"],
+      options_en: ["+10", "+4", "-10", "+26"],
+      correct_index: 0,
+      formula_badge: "(-8) + 15 + 3 = +10",
+      socratic_clue_km: "(-8) + 15 = +7; ដក (-3) ស្មើនឹង បូក +3 នាំឱ្យ 7 + 3 = 10។",
+      socratic_clue_en: "(-8) + 15 = 7, then subtracting -3 adds 3: 7 + 3 = 10.",
+      explanation_km: "(-8) + 15 - (-3) = 7 + 3 = 10។",
+      explanation_en: "(-8) + 15 + 3 = 10.",
+    },
+    {
+      id: `${lessonId}-g7n-4`,
+      type: "concept_choice",
+      stage_name_km: "ដំណាក់កាលទី៤ • តម្លៃដាច់ខាត និងលំដាប់ចំនួន",
+      stage_name_en: "Stage 4 • Absolute Value & Ordering",
+      prompt_km: "គណនាតម្លៃ |-12| + |+5| និងជ្រើសរើសប្រៀបធៀបត្រឹមត្រូវរវាង -9 និង -4 ៖",
+      prompt_en: "Evaluate |-12| + |+5| and choose the true inequality between -9 and -4:",
+      options_km: [
+        "|-12| + |+5| = 17 និង -9 < -4",
+        "|-12| + |+5| = -7 និង -9 > -4",
+        "|-12| + |+5| = 7 និង -9 < -4",
+        "|-12| + |+5| = 17 និង -9 > -4",
+      ],
+      options_en: [
+        "|-12| + |+5| = 17 and -9 < -4",
+        "|-12| + |+5| = -7 and -9 > -4",
+        "|-12| + |+5| = 7 and -9 < -4",
+        "|-12| + |+5| = 17 and -9 > -4",
+      ],
+      correct_index: 0,
+      formula_badge: "|-12| = 12, -9 < -4",
+      socratic_clue_km: "តម្លៃដាច់ខាតតែងវិជ្ជមាន (|-12| = 12) ហើយលើបន្ទាត់ចំនួន -9 នៅខាងឆ្វេង -4។",
+      socratic_clue_en: "Absolute value is non-negative (12 + 5 = 17), and -9 lies left of -4 on the number line.",
+      explanation_km: "12 + 5 = 17 និង -9 < -4។",
+      explanation_en: "12 + 5 = 17 and -9 < -4.",
+    },
+  ];
+}
+
+export function getG7FractionsMeasurementsDeck(lessonId: string): QuizQuestionItem[] {
+  return [
+    {
+      id: `${lessonId}-g7fm-1`,
+      type: "lab_calculation",
+      stage_name_km: "ដំណាក់កាលទី១ • ប្រមាណវិធីប្រភាគ",
+      stage_name_en: "Stage 1 • Fraction Addition",
+      prompt_km: "គណនាផលបូកប្រភាគ៖ 2/3 + 1/4 = ?",
+      prompt_en: "Evaluate the sum of fractions: 2/3 + 1/4 = ?",
+      given_values_km: [{ label: "ភាគបែងរួម (LCM)", value: "12" }],
+      given_values_en: [{ label: "Common Denominator", value: "12" }],
+      options_km: ["11/12", "3/7", "8/12", "3/12"],
+      options_en: ["11/12", "3/7", "8/12", "3/12"],
+      correct_index: 0,
+      formula_badge: "8/12 + 3/12 = 11/12",
+      socratic_clue_km: "2/3 = 8/12 និង 1/4 = 3/12 នាំឱ្យ (8 + 3)/12 = 11/12។",
+      socratic_clue_en: "2/3 = 8/12 and 1/4 = 3/12, summing to 11/12.",
+      explanation_km: "2/3 + 1/4 = 8/12 + 3/12 = 11/12។",
+      explanation_en: "2/3 + 1/4 = 11/12.",
+    },
+    {
+      id: `${lessonId}-g7fm-2`,
+      type: "concept_choice",
+      stage_name_km: "ដំណាក់កាលទី២ • ភាគរយ និងការបញ្ចុះតម្លៃ",
+      stage_name_en: "Stage 2 • Percentages & Discounts",
+      prompt_km: "សៀវភៅមួយថ្លៃ 40,000 រៀល ត្រូវបានបញ្ចុះតម្លៃ 25%។ តើត្រូវបង់ប្រាក់ប៉ុន្មានរៀល?",
+      prompt_en: "A 40,000 Riel book receives a 25% discount. What is the final price?",
+      options_km: [
+        "30,000 រៀល (បញ្ចុះ 10,000 រៀល)",
+        "10,000 រៀល",
+        "35,000 រៀល",
+        "25,000 រៀល",
+      ],
+      options_en: [
+        "30,000 Riel (10,000 Riel off)",
+        "10,000 Riel",
+        "35,000 Riel",
+        "25,000 Riel",
+      ],
+      correct_index: 0,
+      formula_badge: "40,000 × 0.75 = 30,000",
+      socratic_clue_km: "25% នៃ 40,000 គឺ 10,000; យក 40,000 - 10,000 = 30,000 រៀល។",
+      socratic_clue_en: "25% of 40,000 is 10,000, leaving 30,000 Riel.",
+      explanation_km: "ថ្លៃទិញ = 40,000 × (1 - 0.25) = 30,000 រៀល។",
+      explanation_en: "Final price = 40,000 - 10,000 = 30,000 Riel.",
+    },
+    {
+      id: `${lessonId}-g7fm-3`,
+      type: "lab_calculation",
+      stage_name_km: "ដំណាក់កាលទី៣ • ការបម្លែងខ្នាតរង្វាស់រង្វាល់",
+      stage_name_en: "Stage 3 • Measurement Unit Conversion",
+      prompt_km: "បម្លែងខ្នាត៖ 3.5 km + 400 m = ? m",
+      prompt_en: "Convert and add: 3.5 km + 400 m = ? m",
+      given_values_km: [{ label: "ខ្នាត", value: "1 km = 1,000 m" }],
+      given_values_en: [{ label: "Unit", value: "1 km = 1,000 m" }],
+      options_km: ["3,900 m", "750 m", "390 m", "4,350 m"],
+      options_en: ["3,900 m", "750 m", "390 m", "4,350 m"],
+      correct_index: 0,
+      formula_badge: "3,500 m + 400 m = 3,900 m",
+      socratic_clue_km: "3.5 km = 3,500 m; បូក 400 m = 3,900 m។",
+      socratic_clue_en: "3.5 km = 3,500 m, plus 400 m = 3,900 m.",
+      explanation_km: "3.5 × 1,000 + 400 = 3,900 m។",
+      explanation_en: "3,500 + 400 = 3,900 m.",
+    },
+    {
+      id: `${lessonId}-g7fm-4`,
+      type: "concept_choice",
+      stage_name_km: "ដំណាក់កាលទី៤ • ទសភាគ និងប្រភាគ",
+      stage_name_en: "Stage 4 • Decimals & Fractions",
+      prompt_km: "បំប្លែងប្រភាគ 5/8 ទៅជាចំនួនទសភាគ ៖",
+      prompt_en: "Convert the fraction 5/8 into a decimal:",
+      options_km: ["0.625", "0.58", "0.75", "0.85"],
+      options_en: ["0.625", "0.58", "0.75", "0.85"],
+      correct_index: 0,
+      formula_badge: "5 ÷ 8 = 0.625",
+      socratic_clue_km: "យកភាគយក 5 ចែកនឹងភាគបែង 8 បាន 0.625។",
+      socratic_clue_en: "Divide 5 by 8 to obtain 0.625.",
+      explanation_km: "5 ÷ 8 = 0.625។",
+      explanation_en: "5 / 8 = 0.625.",
+    },
+  ];
+}
+
+export function getG7AlgebraEquationsDeck(lessonId: string): QuizQuestionItem[] {
+  return [
+    {
+      id: `${lessonId}-g7a-1`,
+      type: "concept_choice",
+      stage_name_km: "ដំណាក់កាលទី១ • តម្លៃលេខនៃកន្សោមពីជគណិត",
+      stage_name_en: "Stage 1 • Evaluating Algebraic Expressions",
+      prompt_km: "គណនាតម្លៃកន្សោម E = 3x + 5 ត្រង់ x = 4 ៖",
+      prompt_en: "Evaluate E = 3x + 5 when x = 4:",
+      options_km: ["E = 17", "E = 12", "E = 39", "E = 27"],
+      options_en: ["E = 17", "E = 12", "E = 39", "E = 27"],
+      correct_index: 0,
+      formula_badge: "3(4) + 5 = 17",
+      socratic_clue_km: "ជំនួស x = 4 ចូល៖ 3 × 4 + 5 = 12 + 5 = 17។",
+      socratic_clue_en: "Substitute x = 4: 3(4) + 5 = 17.",
+      explanation_km: "E = 3(4) + 5 = 17។",
+      explanation_en: "E = 3(4) + 5 = 17.",
+    },
+    {
+      id: `${lessonId}-g7a-2`,
+      type: "derivation_chain",
+      stage_name_km: "ដំណាក់កាលទី២ • លំដាប់ដោះស្រាយសមីការដឺក្រេទី១",
+      stage_name_en: "Stage 2 • 4-Step Linear Equation Protocol",
+      prompt_km: "រៀបចំ ៤ ជំហានដោះស្រាយសមីការ 4x - 7 = 2x + 9 ៖",
+      prompt_en: "Arrange the 4 steps to solve 4x - 7 = 2x + 9:",
+      steps_km: [
+        "សរសេរសមីការដើម៖ 4x - 7 = 2x + 9",
+        "ផ្ទេរតួអថេរទៅអង្គឆ្វេង និងតួថេរទៅអង្គស្តាំ៖ 4x - 2x = 9 + 7",
+        "បង្រួមតួដូចគ្នា៖ 2x = 16",
+        "ចែកនឹង 2 ដើម្បីរកឫស៖ x = 8",
+      ],
+      steps_en: [
+        "Start with equation: 4x - 7 = 2x + 9",
+        "Transpose variable and constant terms: 4x - 2x = 9 + 7",
+        "Combine like terms: 2x = 16",
+        "Divide both sides by 2: x = 8",
+      ],
+      correct_chain_order: [0, 1, 2, 3],
+      formula_badge: "4x - 7 = 2x + 9 ⟹ x = 8",
+      socratic_clue_km: "ផ្ទេរ 2x និង -7 -> បង្រួម 2x = 16 -> ចែកនឹង 2 -> x = 8។",
+      socratic_clue_en: "Transpose -> simplify -> divide -> x = 8.",
+      explanation_km: "x = 8 ធ្វើឱ្យ 4(8)-7 = 25 = 2(8)+9។",
+      explanation_en: "Check: 4(8)-7 = 25 and 2(8)+9 = 25.",
+    },
+    {
+      id: `${lessonId}-g7a-3`,
+      type: "lab_calculation",
+      stage_name_km: "ដំណាក់កាលទី៣ • វិសមភាព និងការប្តូរទិសដៅសញ្ញា",
+      stage_name_en: "Stage 3 • Inequality Sign Reversal",
+      prompt_km: "ដោះស្រាយវិសមភាព៖ -3x < 12 ⟹ ?",
+      prompt_en: "Solve the inequality: -3x < 12 ⟹ ?",
+      given_values_km: [{ label: "មេគុណអវិជ្ជមាន", value: "-3 < 0 (ត្រូវប្តូរសញ្ញា)" }],
+      given_values_en: [{ label: "Negative Divisor", value: "-3 < 0 (flip sign)" }],
+      options_km: ["x > -4", "x < -4", "x > 4", "x < 9"],
+      options_en: ["x > -4", "x < -4", "x > 4", "x < 9"],
+      correct_index: 0,
+      formula_badge: "x > 12 / (-3) = -4",
+      socratic_clue_km: "ចែកនឹង -3 ត្រូវប្តូរ < ទៅជា > នាំឱ្យ x > -4។",
+      socratic_clue_en: "Dividing by -3 flips < to >, yielding x > -4.",
+      explanation_km: "-3x < 12 ⟺ x > -4។",
+      explanation_en: "-3x < 12 implies x > -4.",
+    },
+    {
+      id: `${lessonId}-g7a-4`,
+      type: "lab_calculation",
+      stage_name_km: "ដំណាក់កាលទី៤ • សមាមាត្រ (ផលគុណខ្វែង)",
+      stage_name_en: "Stage 4 • Proportions Cross-Multiplication",
+      prompt_km: "រកតម្លៃ x ក្នុងសមាមាត្រ៖ x / 6 = 10 / 15",
+      prompt_en: "Find x in the proportion: x / 6 = 10 / 15",
+      given_values_km: [{ label: "ផលគុណខ្វែង", value: "15x = 6 × 10" }],
+      given_values_en: [{ label: "Cross-product", value: "15x = 6 × 10" }],
+      options_km: ["x = 4", "x = 5", "x = 9", "x = 60"],
+      options_en: ["x = 4", "x = 5", "x = 9", "x = 60"],
+      correct_index: 0,
+      formula_badge: "x = 60 / 15 = 4",
+      socratic_clue_km: "15x = 60 ⟹ x = 60 ÷ 15 = 4។",
+      socratic_clue_en: "15x = 60 -> x = 4.",
+      explanation_km: "x = (6 × 10) / 15 = 4។",
+      explanation_en: "x = 60 / 15 = 4.",
+    },
+  ];
+}
+
+export function getG7GeometryDeck(lessonId: string): QuizQuestionItem[] {
+  return [
+    {
+      id: `${lessonId}-g7g-1`,
+      type: "concept_choice",
+      stage_name_km: "ដំណាក់កាលទី១ • មុំ និងផលបូកមុំក្នុងត្រីកោណ",
+      stage_name_en: "Stage 1 • Angles & Triangle Sum Theorem",
+      prompt_km: "ត្រីកោណ ABC មាន ∠A = 50° និង ∠B = 70°។ គណនារង្វាស់មុំ ∠C ៖",
+      prompt_en: "Triangle ABC has ∠A = 50° and ∠B = 70°. Find ∠C:",
+      options_km: ["60°", "120°", "90°", "80°"],
+      options_en: ["60°", "120°", "90°", "80°"],
+      correct_index: 0,
+      formula_badge: "180° - (50° + 70°) = 60°",
+      socratic_clue_km: "ផលបូកមុំក្នុងត្រីកោណស្មើ 180° ជានិច្ច៖ 180 - 120 = 60°។",
+      socratic_clue_en: "Interior angles of a triangle always sum to 180°.",
+      explanation_km: "∠C = 180° - 50° - 70° = 60°។",
+      explanation_en: "∠C = 180° - 120° = 60°.",
+    },
+    {
+      id: `${lessonId}-g7g-2`,
+      type: "lab_calculation",
+      stage_name_km: "ដំណាក់កាលទី២ • ផ្ទៃក្រឡាពហុកោណ និងរង្វង់",
+      stage_name_en: "Stage 2 • Polygon & Circle Area",
+      prompt_km: "គណនាផ្ទៃក្រឡាត្រីកោណដែលមានបាត b = 10 cm និងកម្ពស់ h = 6 cm ៖",
+      prompt_en: "Calculate the area of a triangle with base b = 10 cm and height h = 6 cm:",
+      given_values_km: [{ label: "រូបមន្ត", value: "S = (b × h) / 2" }],
+      given_values_en: [{ label: "Formula", value: "A = (b × h) / 2" }],
+      options_km: ["30 cm²", "60 cm²", "16 cm²", "15 cm²"],
+      options_en: ["30 cm²", "60 cm²", "16 cm²", "15 cm²"],
+      correct_index: 0,
+      formula_badge: "S = (10 × 6) / 2 = 30 cm²",
+      socratic_clue_km: "(10 × 6) ÷ 2 = 60 ÷ 2 = 30 cm²។",
+      socratic_clue_en: "(10 × 6) / 2 = 30 cm².",
+      explanation_km: "S = (10 × 6) / 2 = 30 cm²។",
+      explanation_en: "A = 30 cm².",
+    },
+    {
+      id: `${lessonId}-g7g-3`,
+      type: "lab_calculation",
+      stage_name_km: "ដំណាក់កាលទី៣ • បរិមាត្រ និងផ្ទៃក្រឡារង្វង់",
+      stage_name_en: "Stage 3 • Circle Circumference & Area",
+      prompt_km: "រង្វង់មួយមានកាំ r = 10 cm (យក π ≈ 3.14)។ គណនាផ្ទៃក្រឡា S = πr² ៖",
+      prompt_en: "A circle has radius r = 10 cm (π ≈ 3.14). Find area S = πr²:",
+      given_values_km: [{ label: "កាំ r", value: "10 cm" }],
+      given_values_en: [{ label: "Radius r", value: "10 cm" }],
+      options_km: ["314 cm²", "62.8 cm²", "31.4 cm²", "100 cm²"],
+      options_en: ["314 cm²", "62.8 cm²", "31.4 cm²", "100 cm²"],
+      correct_index: 0,
+      formula_badge: "S = 3.14 × 10² = 314 cm²",
+      socratic_clue_km: "r² = 10² = 100 នាំឱ្យ 3.14 × 100 = 314 cm²។",
+      socratic_clue_en: "r² = 100, so 3.14 × 100 = 314 cm².",
+      explanation_km: "S = πr² = 3.14 × 100 = 314 cm²។",
+      explanation_en: "S = 314 cm².",
+    },
+    {
+      id: `${lessonId}-g7g-4`,
+      type: "lab_calculation",
+      stage_name_km: "ដំណាក់កាលទី៤ • មាឌគូប និងប្រលេពីប៉ែតកែង",
+      stage_name_en: "Stage 4 • Volume of Cube & Rectangular Prism",
+      prompt_km: "ប្រលេពីប៉ែតកែងមួយមានបណ្តោយ l = 5 cm, ទទឹង w = 4 cm, កម្ពស់ h = 3 cm។ គណនាមាឌ V ៖",
+      prompt_en: "Find volume V of a rectangular prism with l = 5 cm, w = 4 cm, h = 3 cm:",
+      given_values_km: [{ label: "រូបមន្ត", value: "V = l × w × h" }],
+      given_values_en: [{ label: "Formula", value: "V = l × w × h" }],
+      options_km: ["60 cm³", "12 cm³", "47 cm³", "20 cm³"],
+      options_en: ["60 cm³", "12 cm³", "47 cm³", "20 cm³"],
+      correct_index: 0,
+      formula_badge: "V = 5 × 4 × 3 = 60 cm³",
+      socratic_clue_km: "គុណវិមាត្រទាំង ៣៖ 5 × 4 × 3 = 60 cm³។",
+      socratic_clue_en: "Multiply 5 × 4 × 3 = 60 cm³.",
+      explanation_km: "V = 5 × 4 × 3 = 60 cm³។",
+      explanation_en: "V = 60 cm³.",
+    },
+  ];
+}
+
+export function getG7StatsProbDeck(lessonId: string): QuizQuestionItem[] {
+  return [
+    {
+      id: `${lessonId}-g7sp-1`,
+      type: "synthesizer",
+      stage_name_km: "ដំណាក់កាលទី១ • សំយោគរូបមន្តប្រូបាបបឋម",
+      stage_name_en: "Stage 1 • Classical Probability Formula",
+      prompt_km: "ចូរផ្គុំរូបមន្តគណនាប្រូបាប P(A) លើរនាំងសមីការ៖",
+      prompt_en: "Assemble the classical probability formula P(A):",
+      spoken_theorem_km: "ប្រូបាបនៃអា ស្មើនឹង ចំនួនករណីស្រប ចែកនឹង ចំនួនករណីអាច",
+      spoken_theorem_en: "Probability of A equals favorable outcomes divided by total outcomes",
+      variables_pool: [
+        { id: "p1", symbol: "P(A)", name_km: "ប្រូបាប P(A)", name_en: "P(A)", unit: "Probability" },
+        { id: "p2", symbol: "=", name_km: "ស្មើនឹង", name_en: "equals", unit: "Operator", category: "operator" },
+        { id: "p3", symbol: "n(A)", name_km: "ករណីស្រប n(A)", name_en: "Favorable n(A)", unit: "Numerator" },
+        { id: "p4", symbol: "/", name_km: "ចែកនឹង", name_en: "over", unit: "Operator", category: "operator" },
+        { id: "p5", symbol: "n(S)", name_km: "ករណីអាច n(S)", name_en: "Sample Space n(S)", unit: "Denominator" },
+      ],
+      target_sequence_ids: ["p1", "p2", "p3", "p4", "p5"],
+      formula_badge: "P(A) = n(A) / n(S)",
+      socratic_clue_km: "ប្រូបាប = ករណីស្រប n(A) ចែកនឹង ករណីអាចសរុប n(S)។",
+      socratic_clue_en: "Probability is favorable count n(A) divided by sample space count n(S).",
+      explanation_km: "P(A) = n(A) / n(S) ដែល 0 ≤ P(A) ≤ 1 ជានិច្ច។",
+      explanation_en: "P(A) = n(A) / n(S), always between 0 and 1.",
+    },
+    {
+      id: `${lessonId}-g7sp-2`,
+      type: "lab_calculation",
+      stage_name_km: "ដំណាក់កាលទី២ • ប្រូបាបបោះគ្រាប់ឡុកឡាក់",
+      stage_name_en: "Stage 2 • Rolling a Fair Die",
+      prompt_km: "បោះគ្រាប់ឡុកឡាក់ធម្មតាមួយគ្រាប់ (S = {1,2,3,4,5,6})។ រកប្រូបាបដែលចេញលេខគូ (2, 4, 6) ៖",
+      prompt_en: "Roll one fair 6-sided die. What is the probability of rolling an even number (2, 4, 6)?",
+      given_values_km: [
+        { label: "ករណីស្រប", value: "n(A) = 3" },
+        { label: "លំហសំណាក", value: "n(S) = 6" },
+      ],
+      given_values_en: [
+        { label: "Favorable", value: "n(A) = 3" },
+        { label: "Sample space", value: "n(S) = 6" },
+      ],
+      options_km: ["3/6 = 1/2 (50%)", "1/6", "2/6 = 1/3", "1"],
+      options_en: ["3/6 = 1/2 (50%)", "1/6", "2/6 = 1/3", "1"],
+      correct_index: 0,
+      formula_badge: "P(even) = 3/6 = 1/2",
+      socratic_clue_km: "មានលេខគូ ៣ (គឺ 2, 4, 6) ក្នុងចំណោម ៦ មុខ៖ 3/6 = 1/2។",
+      socratic_clue_en: "Three even outcomes out of six gives 3/6 = 1/2.",
+      explanation_km: "P(គូ) = 3/6 = 1/2 = 0.5។",
+      explanation_en: "P(even) = 3/6 = 1/2.",
+    },
+    {
+      id: `${lessonId}-g7sp-3`,
+      type: "lab_calculation",
+      stage_name_km: "ដំណាក់កាលទី៣ • គណនាមុំផ្ចិតនៃក្រាបផ្លិត",
+      stage_name_en: "Stage 3 • Pie Chart Central Angle",
+      prompt_km: "នៅក្នុងក្រាបផ្លិត ទិន្នន័យមួយមានភាគរយ 25% នៃសរុប។ តើវាត្រូវនឹងមុំផ្ចិតប៉ុន្មានដឺក្រេ?",
+      prompt_en: "In a pie chart (360° total), what central angle represents 25% of the data?",
+      given_values_km: [{ label: "រូបមន្ត", value: "មុំ = ភាគរយ × 3.6°" }],
+      given_values_en: [{ label: "Formula", value: "Angle = % × 3.6°" }],
+      options_km: ["90°", "25°", "180°", "45°"],
+      options_en: ["90°", "25°", "180°", "45°"],
+      correct_index: 0,
+      formula_badge: "25% × 360° = 90°",
+      socratic_clue_km: "មួយភាគបួននៃរង្វង់ 360° គឺ 360° ÷ 4 = 90°។",
+      socratic_clue_en: "One quarter of 360° is 90°.",
+      explanation_km: "25% × 360° = 0.25 × 360° = 90°។",
+      explanation_en: "0.25 × 360° = 90°.",
+    },
+  ];
+}
+
 export function getGradeStratifiedMathDeck(
   lessonId: string,
   lesson?: CuratedLesson,
@@ -2074,6 +2488,78 @@ export function getGradeStratifiedMathDeck(
   const id = lessonId.toLowerCase();
   const grade = lesson?.grade || 12;
   const title = ((lesson?.title_km || "") + " " + (lesson?.title_en || "")).toLowerCase();
+
+  // ----------------------------------------------------------------------------
+  // GRADE 7 MATHEMATICS (FOUNDATION)
+  // ----------------------------------------------------------------------------
+  if (grade === 7 || id.includes("g7-math")) {
+    if (
+      id.includes("math-04") ||
+      id.includes("math-05") ||
+      id.includes("math-06") ||
+      id.includes("math-07") ||
+      title.includes("ប្រភាគ") ||
+      title.includes("ទសភាគ") ||
+      title.includes("ភាគរយ") ||
+      title.includes("រង្វាស់") ||
+      title.includes("fraction") ||
+      title.includes("decimal") ||
+      title.includes("percent") ||
+      title.includes("measurement")
+    ) {
+      return getG7FractionsMeasurementsDeck(lessonId);
+    }
+    if (
+      id.includes("math-08") ||
+      id.includes("math-09") ||
+      id.includes("math-10") ||
+      id.includes("math-11") ||
+      title.includes("កន្សោម") ||
+      title.includes("សមីការ") ||
+      title.includes("វិសមភាព") ||
+      title.includes("សមាមាត្រ") ||
+      title.includes("algebra") ||
+      title.includes("equation") ||
+      title.includes("inequalit") ||
+      title.includes("proportion")
+    ) {
+      return getG7AlgebraEquationsDeck(lessonId);
+    }
+    if (
+      id.includes("math-12") ||
+      id.includes("math-13") ||
+      id.includes("math-14") ||
+      id.includes("math-15") ||
+      id.includes("math-16") ||
+      id.includes("math-17") ||
+      id.includes("math-18") ||
+      id.includes("math-19") ||
+      title.includes("ធរណីមាត្រ") ||
+      title.includes("មុំ") ||
+      title.includes("ត្រីកោណ") ||
+      title.includes("រង្វង់") ||
+      title.includes("មាឌ") ||
+      title.includes("ឆ្លុះ") ||
+      title.includes("angle") ||
+      title.includes("circle") ||
+      title.includes("triangle") ||
+      title.includes("polygon")
+    ) {
+      return getG7GeometryDeck(lessonId);
+    }
+    if (
+      id.includes("math-20") ||
+      id.includes("math-21") ||
+      id.includes("math-22") ||
+      title.includes("ប្រូបាប") ||
+      title.includes("ក្រាប") ||
+      title.includes("probability") ||
+      title.includes("chart")
+    ) {
+      return getG7StatsProbDeck(lessonId);
+    }
+    return getG7NumbersDeck(lessonId);
+  }
 
   // ----------------------------------------------------------------------------
   // GRADE 12 MATHEMATICS
@@ -2261,6 +2747,11 @@ export function getGradeStratifiedMathDeck(
   // Default fallback for Grade 11: Sequences
   if (grade === 11) {
     return getG11SequencesDeck(lessonId);
+  }
+
+  // Default fallback for Grade 7: Whole Numbers & Signed Integers
+  if (grade === 7) {
+    return getG7NumbersDeck(lessonId);
   }
 
   // Default fallback for Grade 8: Rational numbers

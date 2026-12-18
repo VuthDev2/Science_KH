@@ -1,15 +1,14 @@
 import { createFileRoute, Link, useNavigate, getRouteApi } from "@tanstack/react-router";
+import { ScienceMascot } from "@/components/ui/science-mascot";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState, useEffect, useRef, useMemo, useCallback } from "react";
 import {
   CheckCircle2,
   XCircle,
-  Sparkles,
   Atom,
   Flame,
   X,
   RotateCcw,
-  Bot,
   ArrowRight,
   Lightbulb,
   ShieldCheck,
@@ -25,7 +24,14 @@ import {
   ArrowUpDown,
   ChevronUp,
   ChevronDown,
+  BookOpen,
+  AlertCircle,
+  Target,
+  Gift,
 } from "lucide-react";
+import { StudentGiftModal } from "@/components/features/rewards/student-gift-modal";
+import { pickMysteryGift, claimStudentGift } from "@/lib/student-gifts";
+import { analyzeWrongChoice } from "@/lib/curriculum/mistake-feedback";
 import { recordLessonCompletion } from "@/lib/gamification.functions";
 import { useProfile } from "@/lib/use-profile";
 import { useAuth } from "@/lib/auth-context";
@@ -148,10 +154,10 @@ function SafeMathBlock({
  */
 function QuizMarkdownContent({ content, className }: { content: string; className?: string }) {
   if (!content) return null;
-  // Normalize inline $$formula$$ into $formula$ so remarkMath reliably parses and renders KaTeX
+  // Convert escaped \n into real paragraph breaks while preserving $$...$$ display math blocks
   const normalizedContent = content
-    .replace(/\$\$([^\n]+?)\$\$/g, (_, math) => `$${math.trim()}$`)
-    .replace(/\\n/g, "\n\n");
+    .replace(/\\n/g, "\n\n")
+    .replace(/([^\n])\$\$([^\n]+?)\$\$/g, (_, before, math) => `${before} $${math.trim()}$`);
 
   return (
     <div className={cn("prose prose-sm dark:prose-invert max-w-none text-inherit leading-relaxed", className)}>
@@ -343,7 +349,7 @@ function InteractiveQuizPage() {
   const { lessonId } = Route.useParams();
   const { lang, data: profile } = useProfile();
   const { user } = useAuth();
-  const { isSuper, hearts, loseHeart, recordMistake, openPaywall, refillHearts } = useSuper();
+  const { isSuper, hearts, loseHeart, recordMistake, openPaywall, mistakes, openMistakesDrawer } = useSuper();
   const isKhmer = lang === "km";
   const navigate = useNavigate();
   const qc = useQueryClient();
@@ -368,6 +374,9 @@ function InteractiveQuizPage() {
   const startTimeRef = useRef<number>(Date.now());
   const mistakesCountRef = useRef<number>(0);
   const totalAttemptsRef = useRef<number>(0);
+  const initialDeckCountRef = useRef<number>(initialLabDeck.length);
+  const missedQuestionIdsRef = useRef<Set<string>>(new Set());
+  const requeuedQuestionIdsRef = useRef<Set<string>>(new Set());
   const reviewCyclesRef = useRef<number>(0);
   const [lostHeartAnimation, setLostHeartAnimation] = useState(false);
   const [showOutOfHeartsModal, setShowOutOfHeartsModal] = useState(false);
@@ -402,6 +411,7 @@ function InteractiveQuizPage() {
 
   // Interaction Status
   const [status, setStatus] = useState<"idle" | "correct" | "wrong">("idle");
+  const [showExplanation, setShowExplanation] = useState<boolean>(false);
   const [done, setDone] = useState(false);
   const [animatedXp, setAnimatedXp] = useState(0);
 
@@ -412,6 +422,18 @@ function InteractiveQuizPage() {
   // Duolingo Post-Lesson Super Interstitial Ad State (Free Tier only)
   const [showPostLessonAd, setShowPostLessonAd] = useState(false);
   const [pendingNavigation, setPendingNavigation] = useState<(() => void) | null>(null);
+
+  // Lesson Completion Gift State
+  const [showLessonGiftModal, setShowLessonGiftModal] = useState(false);
+  const [lessonGiftClaimed, setLessonGiftClaimed] = useState(() => {
+    if (typeof window === "undefined") return false;
+    try {
+      return localStorage.getItem(`sciencekh_lesson_gift_claimed_${lessonId}`) === "1";
+    } catch {
+      return false;
+    }
+  });
+  const lessonGiftType = useMemo(() => pickMysteryGift(`lesson-gift-${lessonId}`), [lessonId]);
 
   const handleProceedAfterLesson = useCallback(
     (targetAction: () => void) => {
@@ -454,6 +476,12 @@ function InteractiveQuizPage() {
     setPeakResonance(0);
     setQuantumEnergy(5);
     setEnergyGlow(false);
+    mistakesCountRef.current = 0;
+    totalAttemptsRef.current = 0;
+    initialDeckCountRef.current = initialLabDeck.length;
+    missedQuestionIdsRef.current = new Set();
+    requeuedQuestionIdsRef.current = new Set();
+    startTimeRef.current = Date.now();
     setSynthesizerRailTokens([]);
     setSelectedChoiceIndex(null);
     setActiveSwapIndex(null);
@@ -461,7 +489,38 @@ function InteractiveQuizPage() {
     setAnimatedXp(0);
     setAutoAdvanceTimer(null);
     setIsAutoAdvancePaused(false);
+    setShowLessonGiftModal(false);
+    try {
+      setLessonGiftClaimed(localStorage.getItem(`sciencekh_lesson_gift_claimed_${lessonId}`) === "1");
+    } catch {
+      setLessonGiftClaimed(false);
+    }
   }, [lessonId, initialLabDeck]);
+
+  const restartQuizSession = useCallback(() => {
+    sounds.playPop();
+    setDeck(initialLabDeck);
+    setDeckIndex(0);
+    setDone(false);
+    setStatus("idle");
+    setResonanceStreak(0);
+    setPeakResonance(0);
+    setQuantumEnergy(5);
+    setEnergyGlow(false);
+    mistakesCountRef.current = 0;
+    totalAttemptsRef.current = 0;
+    initialDeckCountRef.current = initialLabDeck.length;
+    missedQuestionIdsRef.current = new Set();
+    requeuedQuestionIdsRef.current = new Set();
+    startTimeRef.current = Date.now();
+    setSynthesizerRailTokens([]);
+    setSelectedChoiceIndex(null);
+    setActiveSwapIndex(null);
+    setShowSocraticCard(false);
+    setAnimatedXp(0);
+    setAutoAdvanceTimer(null);
+    setIsAutoAdvancePaused(false);
+  }, [initialLabDeck]);
 
   const currentQ = deck[deckIndex];
   const isLastQuestion = deckIndex === deck.length - 1;
@@ -680,9 +739,14 @@ function InteractiveQuizPage() {
     },
   });
 
-  // Duolingo Auto-Progression Countdown Effect: Automatically move to next block of roadmap
+  // Duolingo Auto-Progression Countdown Effect: Automatically move to next block ONLY when passed (>= 75%)
+  const initialCount = initialDeckCountRef.current || 1;
+  const firstTryCorrect = Math.max(0, initialCount - missedQuestionIdsRef.current.size);
+  const realAccuracy = Math.round((firstTryCorrect / initialCount) * 100);
+  const didPassMastery = realAccuracy >= 75;
+
   useEffect(() => {
-    if (!done || isAutoAdvancePaused) return;
+    if (!done || !didPassMastery || isAutoAdvancePaused || showLessonGiftModal || !lessonGiftClaimed) return;
 
     setAutoAdvanceTimer(3);
     const interval = setInterval(() => {
@@ -706,7 +770,7 @@ function InteractiveQuizPage() {
     }, 1000);
 
     return () => clearInterval(interval);
-  }, [done, isAutoAdvancePaused, lesson, navigate]);
+  }, [done, didPassMastery, isAutoAdvancePaused, showLessonGiftModal, lessonGiftClaimed, lesson, navigate, handleProceedAfterLesson]);
 
   // Verify Hypothesis
   const verifyHypothesis = () => {
@@ -727,6 +791,7 @@ function InteractiveQuizPage() {
     }
 
     totalAttemptsRef.current += 1;
+    const baseQId = currentQ.id.replace(/-retry$/, "");
 
     if (isSuccess) {
       const nextStreak = resonanceStreak + 1;
@@ -736,8 +801,19 @@ function InteractiveQuizPage() {
       setStatus("correct");
     } else {
       mistakesCountRef.current += 1;
+      missedQuestionIdsRef.current.add(baseQId);
+      // Re-queue missed question once so the student must prove understanding before finishing
+      if (!requeuedQuestionIdsRef.current.has(baseQId)) {
+        requeuedQuestionIdsRef.current.add(baseQId);
+        setDeck((prev) => [
+          ...prev,
+          {
+            ...currentQ,
+            id: `${baseQId}-retry`,
+          },
+        ]);
+      }
       sounds.playWrong();
-      sounds.playHeartLost();
       setResonanceStreak(0);
       setStatus("wrong");
 
@@ -752,17 +828,37 @@ function InteractiveQuizPage() {
         }, 500);
       }
 
-      // Record mistake in AI Mistake Vault
+      // Record mistake in Smart Mistake Vault (with real options & deterministic why-wrong analysis)
       if (lesson && currentQ) {
+        const isChoiceQ = currentQ.type === "concept_choice" || currentQ.type === "lab_calculation";
+        const optKm = isChoiceQ ? currentQ.options_km : undefined;
+        const optEn = isChoiceQ ? currentQ.options_en : undefined;
+        const corrKm = isChoiceQ ? currentQ.options_km?.[currentQ.correct_index] || "ចម្លើយត្រឹមត្រូវ" : "ចម្លើយត្រឹមត្រូវ";
+        const corrEn = isChoiceQ ? currentQ.options_en?.[currentQ.correct_index] || "Correct Answer" : "Correct Answer";
+        const wrongKm = isChoiceQ && selectedChoiceIndex !== null ? currentQ.options_km?.[selectedChoiceIndex] : undefined;
+        const wrongEn = isChoiceQ && selectedChoiceIndex !== null ? currentQ.options_en?.[selectedChoiceIndex] : undefined;
+        const analysis = analyzeWrongChoice({
+          questionType: currentQ.type,
+          selectedTextKm: wrongKm,
+          selectedTextEn: wrongEn,
+          correctTextKm: corrKm,
+          correctTextEn: corrEn,
+        });
         recordMistake({
-          id: currentQ.id,
+          id: baseQId,
           lessonId: lesson.id,
           subject: lesson.subject.name_km || lesson.subject.slug,
           grade: lesson.grade,
           promptKm: currentQ.prompt_km,
           promptEn: currentQ.prompt_en || "",
-          correctAnswerKm: (currentQ as any).options_km?.[(currentQ as any).correct_index] || "ចម្លើយត្រឹមត្រូវ",
-          correctAnswerEn: (currentQ as any).options_en?.[(currentQ as any).correct_index] || "Correct Answer",
+          correctAnswerKm: corrKm,
+          correctAnswerEn: corrEn,
+          optionsKm: optKm,
+          optionsEn: optEn,
+          selectedWrongKm: wrongKm,
+          selectedWrongEn: wrongEn,
+          whyWrongKm: analysis.whyWrongKm,
+          whyWrongEn: analysis.whyWrongEn,
           explanationKm: (currentQ as any).explanation_km || "",
           explanationEn: (currentQ as any).explanation_en || "",
         });
@@ -773,9 +869,18 @@ function InteractiveQuizPage() {
     }
   };
 
-  // Advance Protocol: When the progress line is complete, end lesson immediately and celebrate!
+  // Try Again on current question without losing another heart
+  const handleTryAgainCurrentQuestion = () => {
+    sounds.playPop();
+    setStatus("idle");
+    setShowExplanation(false);
+    setSelectedChoiceIndex(null);
+  };
+
+  // Advance Protocol: Complete lesson when queue finishes; only save completion if Mastery (>= 75%) is reached
   const advanceProtocol = () => {
     setStatus("idle");
+    setShowExplanation(false);
     setShowSocraticCard(false);
 
     if (!isLastQuestion) {
@@ -783,10 +888,15 @@ function InteractiveQuizPage() {
       return;
     }
 
-    // Line completed! All questions in this lesson have been answered.
-    // End lesson immediately — no more repeating questions!
+    const totalBase = initialDeckCountRef.current || 1;
+    const accuracyScore = Math.round(
+      ((totalBase - missedQuestionIdsRef.current.size) / totalBase) * 100,
+    );
+
     setDone(true);
-    submitHypothesis.mutate({ peakStreak: peakResonance });
+    if (accuracyScore >= 75) {
+      submitHypothesis.mutate({ peakStreak: peakResonance });
+    }
   };
 
   if (!currentQ && !done) {
@@ -803,31 +913,102 @@ function InteractiveQuizPage() {
   }
 
   // ============================================================================
-  // DISCOVERY COMPLETE (VICTORY SCREEN - DUOLINGO FLOW)
+  // DISCOVERY COMPLETE / MASTERY CHECKPOINT SCREEN
   // ============================================================================
   if (done) {
     const nextLesson = getNextCuratedLesson(lessonId);
-    const totalAttempts = totalAttemptsRef.current || 1;
-    const mistakes = mistakesCountRef.current || 0;
-    const accuracy = Math.max(70, Math.round(((totalAttempts - mistakes) / totalAttempts) * 100));
+    const totalBase = initialDeckCountRef.current || 1;
+    const missedUnique = missedQuestionIdsRef.current.size;
+    const accuracy = Math.max(0, Math.round(((totalBase - missedUnique) / totalBase) * 100));
+    const passed = accuracy >= 75;
     const elapsedSec = Math.max(15, Math.floor((Date.now() - startTimeRef.current) / 1000));
     const timeStr = `${Math.floor(elapsedSec / 60)}:${String(elapsedSec % 60).padStart(2, "0")}`;
+
+    if (!passed) {
+      return (
+        <main className="flex min-h-screen flex-col items-center justify-between bg-background p-6 text-foreground select-none">
+          <div className="my-auto w-full max-w-md text-center animate-in zoom-in-95 duration-300 space-y-5">
+            <div className="mx-auto grid h-24 w-24 place-items-center rounded-3xl bg-amber-500 text-white shadow-xl shadow-amber-500/25 border-b-[6px] border-amber-700">
+              <RotateCcw className="h-12 w-12 stroke-[2.5]" />
+            </div>
+
+            <div className="space-y-2">
+              <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-amber-50 dark:bg-amber-950/60 border border-amber-300 dark:border-amber-800 text-xs font-black text-amber-700 dark:text-amber-300">
+                <span>
+                  {isKhmer ? "ត្រូវការហាត់បន្ថែម • MASTERY CHECK (75%+)" : "NEEDS MORE PRACTICE (75%+ REQUIRED)"}
+                </span>
+              </div>
+              <h1 className="font-display text-2xl sm:text-3xl font-black text-slate-900 dark:text-white leading-snug">
+                {isKhmer ? "ជិតស្ទាត់ជំនាញហើយ! សូមហាត់ម្តងទៀត" : "Almost Mastered! Try One More Round"}
+              </h1>
+              <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                {isKhmer
+                  ? `អ្នកឆ្លើយត្រូវលើកដំបូង ${accuracy}% (${totalBase - missedUnique}/${totalBase} សំណួរ)។ ដើម្បីដោះសោមេរៀនបន្ទាប់ អ្នកត្រូវសម្រេចឱ្យបានយ៉ាងតិច 75%។`
+                  : `Your first-try accuracy was ${accuracy}% (${totalBase - missedUnique}/${totalBase}). Score at least 75% to unlock mastery for this lesson.`}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-2 gap-3 text-center">
+              <div className="rounded-2xl border-2 border-amber-300 dark:border-amber-700/60 bg-amber-50/70 dark:bg-amber-950/40 p-3">
+                <div className="text-[10px] font-black text-amber-700 dark:text-amber-400 uppercase">
+                  {isKhmer ? "ភាពត្រឹមត្រូវ" : "ACCURACY"}
+                </div>
+                <div className="mt-1 text-2xl font-black text-amber-600 dark:text-amber-300">
+                  {accuracy}%
+                </div>
+              </div>
+              <div className="rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 p-3">
+                <div className="text-[10px] font-black text-slate-500 uppercase">
+                  {isKhmer ? "គោលដៅស្ទាត់" : "TARGET"}
+                </div>
+                <div className="mt-1 text-2xl font-black text-emerald-600 dark:text-emerald-400">
+                  75%+
+                </div>
+              </div>
+            </div>
+
+            <div className="space-y-2.5 pt-2">
+              <Button
+                size="lg"
+                onClick={restartQuizSession}
+                className="h-14 w-full rounded-2xl border-b-[5px] border-[#46A302] bg-[#58CC02] hover:bg-[#46A302] active:border-b-0 active:translate-y-1 text-white font-black uppercase tracking-wider text-sm cursor-pointer"
+              >
+                <RotateCcw className="w-4 h-4 mr-2" />
+                <span>{isKhmer ? "សាកល្បងម្តងទៀតដើម្បីស្ទាត់" : "Retake Quiz to Master"}</span>
+              </Button>
+              <Button
+                variant="outline"
+                onClick={() => navigate({ to: "/lessons/$lessonId", params: { lessonId } })}
+                className="w-full h-11 rounded-2xl font-bold text-xs cursor-pointer"
+              >
+                <span>{isKhmer ? "ត្រឡប់ទៅអានមេរៀន និងឧទាហរណ៍" : "Review Lesson Theory & Examples"}</span>
+              </Button>
+            </div>
+          </div>
+        </main>
+      );
+    }
 
     return (
       <main className="flex min-h-screen flex-col items-center justify-between bg-background p-6 text-foreground select-none">
         <div className="my-auto w-full max-w-md text-center animate-in zoom-in-95 duration-300">
-          {/* Trophy Emblem with Shimmering Glow */}
-          <div className="relative mx-auto inline-block mb-4">
-            <div className="grid h-28 w-28 place-items-center rounded-3xl bg-[#58CC02] text-white shadow-xl shadow-emerald-500/30 border-b-[6px] border-[#46A302]">
-              <Award className="h-14 w-14 animate-bounce text-white stroke-[2.5]" />
-            </div>
-            <span className="absolute -top-2 -right-2 flex h-9 w-9 items-center justify-center rounded-full bg-amber-400 text-amber-950 shadow-md text-lg">
+          {/* Mascot Celebration Emblem */}
+          <div className="relative mx-auto inline-block mb-3">
+            <ScienceMascot
+              pose="congrats"
+              size="xl"
+              interactive
+              isKhmer={isKhmer}
+              speechKm="អបអរសាទរ! ពូកែណាស់!"
+              speechEn="Awesome mastery!"
+            />
+            <span className="absolute -top-1 -right-1 flex h-9 w-9 items-center justify-center rounded-full bg-amber-400 text-amber-950 shadow-md text-lg pointer-events-none">
               ⭐
             </span>
           </div>
 
           <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-300 dark:border-emerald-800 text-xs font-black text-emerald-700 dark:text-emerald-300 tracking-wide">
-            <Sparkles className="w-3.5 h-3.5 text-emerald-600 fill-emerald-500" />
+            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
             <span>{isKhmer ? "មេរៀនត្រូវបានបញ្ចប់ • LESSON COMPLETE" : "LESSON COMPLETE"}</span>
           </div>
 
@@ -848,7 +1029,7 @@ function InteractiveQuizPage() {
                 {isKhmer ? "ពិន្ទុ XP" : "TOTAL XP"}
               </div>
               <div className="mt-1 text-2xl sm:text-3xl font-black text-amber-600 dark:text-amber-300 flex items-center justify-center gap-1">
-                <Sparkles className="w-4 h-4 fill-amber-500 text-amber-500" />
+                <Award className="w-5 h-5 text-amber-500" />
                 <span>+{animatedXp || 40}</span>
               </div>
             </div>
@@ -889,6 +1070,42 @@ function InteractiveQuizPage() {
                 {isKhmer ? "រក្សាទម្លាប់រៀនសូត្របានល្អណាស់! ជួបគ្នានៅថ្ងៃស្អែកទៀត!" : "Great habit! Keep the momentum burning tomorrow!"}
               </div>
             </div>
+          </div>
+
+          {/* Lesson Completion Gift Box */}
+          <div className="mt-3 p-4 rounded-2xl bg-amber-50/90 dark:bg-amber-950/40 border-2 border-amber-300 dark:border-amber-700/70 flex items-center justify-between gap-3 text-left shadow-xs">
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-11 h-11 rounded-2xl bg-amber-500 text-white flex items-center justify-center shadow-sm shrink-0">
+                <Gift className="w-6 h-6" />
+              </div>
+              <div className="min-w-0">
+                <div className="text-[11px] font-black uppercase tracking-wider text-amber-700 dark:text-amber-300">
+                  {isKhmer ? "កាដូបញ្ចប់មេរៀន" : "Lesson Completion Gift"}
+                </div>
+                <div className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">
+                  {lessonGiftClaimed
+                    ? isKhmer ? "បានបើកកាដូរួចរាល់ (+25 XP & រង្វាន់)" : "Gift opened (+25 XP & Reward)"
+                    : isKhmer ? "ចុចបើកកាដូអបអរសាទររបស់អ្នក!" : "Tap to open your reward gift!"}
+                </div>
+              </div>
+            </div>
+            {lessonGiftClaimed ? (
+              <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-xs font-black shrink-0 border border-emerald-200 dark:border-emerald-800">
+                <CheckCircle2 className="w-3.5 h-3.5" />
+                <span>{isKhmer ? "បានទទួល" : "Claimed"}</span>
+              </span>
+            ) : (
+              <button
+                type="button"
+                onClick={() => {
+                  sounds.playPop();
+                  setShowLessonGiftModal(true);
+                }}
+                className="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 border-b-[4px] border-amber-700 active:border-b-0 active:translate-y-1 text-white text-xs font-black uppercase tracking-wider shadow-sm transition cursor-pointer shrink-0"
+              >
+                {isKhmer ? "បើកកាដូ" : "Open Gift"}
+              </button>
+            )}
           </div>
 
           {/* Unit Completion Celebration Banner */}
@@ -1013,6 +1230,27 @@ function InteractiveQuizPage() {
             }
           }}
         />
+
+        {/* Lesson Completion Gift Modal */}
+        <StudentGiftModal
+          isOpen={showLessonGiftModal}
+          isKhmer={isKhmer}
+          titleKm="កាដូបញ្ចប់មេរៀន!"
+          titleEn="Lesson Complete Gift!"
+          xpBonus={25}
+          giftType={lessonGiftType}
+          alreadyClaimed={lessonGiftClaimed}
+          onClaim={() => {
+            claimStudentGift(lessonGiftType, 25, false, 15, 1);
+            setLessonGiftClaimed(true);
+            try {
+              localStorage.setItem(`sciencekh_lesson_gift_claimed_${lessonId}`, "1");
+            } catch {
+              // ignore
+            }
+          }}
+          onClose={() => setShowLessonGiftModal(false)}
+        />
       </main>
     );
   }
@@ -1049,6 +1287,32 @@ function InteractiveQuizPage() {
   const prompt = isKhmer ? currentQ.prompt_km : currentQ.prompt_en;
   const socraticClue = isKhmer ? currentQ.socratic_clue_km : currentQ.socratic_clue_en;
   const explanation = isKhmer ? currentQ.explanation_km : currentQ.explanation_en;
+  const wrongChoiceAnalysis =
+    status === "wrong"
+      ? analyzeWrongChoice({
+        questionType: currentQ.type,
+        selectedTextKm:
+          (currentQ.type === "concept_choice" || currentQ.type === "lab_calculation") &&
+            selectedChoiceIndex !== null
+            ? currentQ.options_km?.[selectedChoiceIndex]
+            : undefined,
+        selectedTextEn:
+          (currentQ.type === "concept_choice" || currentQ.type === "lab_calculation") &&
+            selectedChoiceIndex !== null
+            ? currentQ.options_en?.[selectedChoiceIndex]
+            : undefined,
+        correctTextKm:
+          currentQ.type === "concept_choice" || currentQ.type === "lab_calculation"
+            ? currentQ.options_km?.[currentQ.correct_index]
+            : undefined,
+        correctTextEn:
+          currentQ.type === "concept_choice" || currentQ.type === "lab_calculation"
+            ? currentQ.options_en?.[currentQ.correct_index]
+            : undefined,
+        fallbackExplanationKm: currentQ.explanation_km,
+        fallbackExplanationEn: currentQ.explanation_en,
+      })
+      : null;
   const hasAnswer = canVerifyHypothesis();
 
   return (
@@ -1091,13 +1355,17 @@ function InteractiveQuizPage() {
           </div>
         )}
 
-        {/* Duolingo Real Hearts Indicator with -1 Animation */}
+        {/* Duolingo Real Hearts Indicator with -1 Animation (Auto-resets daily, no manual refill) */}
         <div className="relative">
           <button
             type="button"
             onClick={() => {
-              if (hearts < 5) refillHearts();
-              else sounds.playPop();
+              sounds.playPop();
+              toast.info(
+                isKhmer
+                  ? "បេះដូងត្រូវបានកំណត់ឡើងវិញ 5/5 ដោយស្វ័យប្រវត្តិជារៀងរាល់ថ្ងៃ ❤️"
+                  : "Hearts reset automatically to 5/5 every day ❤️",
+              );
             }}
             className={cn(
               "flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-black transition-all cursor-pointer active:scale-95 shadow-xs border",
@@ -1106,7 +1374,7 @@ function InteractiveQuizPage() {
                 : "bg-rose-50 dark:bg-rose-950/40 border-rose-200 dark:border-rose-900 text-rose-600 dark:text-rose-400",
               lostHeartAnimation && "scale-125 ring-4 ring-rose-500 animate-bounce",
             )}
-            title={isKhmer ? `នៅសល់ ${hearts}/5 ជីវិត` : `${hearts}/5 Hearts remaining`}
+            title={isKhmer ? `នៅសល់ ${hearts}/5 ជីវិត (កំណត់ឡើងវិញប្រចាំថ្ងៃ)` : `${hearts}/5 Hearts remaining (resets daily)`}
           >
             <Heart className="w-4 h-4 fill-rose-500 text-rose-500" />
             <span className="font-black text-xs">{hearts}</span>
@@ -1125,18 +1393,25 @@ function InteractiveQuizPage() {
       {/* 2. MAIN EXPERIMENT QUESTION BODY                                      */}
       {/* ===================================================================== */}
       <main className="mx-auto flex w-full max-w-xl flex-1 flex-col justify-start px-4 pt-5 sm:pt-7 sm:px-6 select-none pb-36">
-        {/* Stage Badge & Context Pill */}
-        <div className="flex items-center justify-between gap-2 flex-wrap mb-3">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-50 dark:bg-emerald-950/50 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">
-            <Sparkles className="w-3.5 h-3.5" />
+        {/* Clean Topic Header Line (No Pill Overload) */}
+        <div className="flex items-center justify-between gap-2 flex-wrap mb-3 text-xs">
+          <div className="flex items-center gap-2 text-[#059669] dark:text-emerald-400 font-semibold">
             <span>{isKhmer ? currentQ.stage_name_km : currentQ.stage_name_en}</span>
-          </span>
+            {currentQ.id.endsWith("-retry") && (
+              <span className="inline-flex items-center gap-1 text-rose-600 dark:text-rose-400 font-semibold">
+                <span>·</span>
+                <RotateCcw className="w-3 h-3" />
+                <span>{isKhmer ? "ហាត់ឡើងវិញ" : "Retry"}</span>
+              </span>
+            )}
+          </div>
 
-          <span className="text-xs font-bold px-2.5 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700">
-            {lesson
-              ? `${isKhmer ? lesson.subject.name_km : lesson.subject.name_en} • ${isKhmer ? `ថ្នាក់ទី ${lesson.grade}` : `Grade ${lesson.grade}`}`
-              : "MoEYS STEM"}
-          </span>
+          {lesson && (
+            <span className="text-[#64748B] dark:text-slate-400 font-medium">
+              {isKhmer ? lesson.subject.name_km : lesson.subject.name_en} ·{" "}
+              {isKhmer ? `ថ្នាក់ទី ${lesson.grade}` : `Grade ${lesson.grade}`}
+            </span>
+          )}
         </div>
 
         {/* Solution Clue Card (Expandable) */}
@@ -1273,7 +1548,7 @@ function InteractiveQuizPage() {
         {/* ARCHETYPE 2: FIRST-PRINCIPLES CONCEPT DECIDER / LAB CALCULATION   */}
         {/* ================================================================= */}
         {(currentQ.type === "concept_choice" || currentQ.type === "lab_calculation") && (
-          <div className="animate-in fade-in duration-200">
+          <div className="w-full min-w-0 animate-in fade-in duration-200">
             {/* Real-World Analogy Banner */}
             {"scientific_analogy_km" in currentQ && currentQ.scientific_analogy_km && (
               <div className="mb-4 p-3 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800 text-xs text-amber-900 dark:text-amber-200 flex items-center gap-2.5">
@@ -1301,7 +1576,7 @@ function InteractiveQuizPage() {
             )}
 
             {/* 3D Option Cards */}
-            <div className="grid gap-3">
+            <div className="grid w-full min-w-0 grid-cols-1 gap-3">
               {(isKhmer ? currentQ.options_km : currentQ.options_en).map((opt, i) => {
                 const isSelected = selectedChoiceIndex === i;
                 const isCorrect = i === currentQ.correct_index;
@@ -1330,15 +1605,15 @@ function InteractiveQuizPage() {
                     disabled={isChecked}
                     onClick={() => handleSelectChoice(i)}
                     className={cn(
-                      "w-full p-4 rounded-2xl border-2 text-left transition-all duration-150 flex items-center justify-between gap-3 cursor-pointer shadow-sm",
+                      "w-full min-w-0 p-4 rounded-2xl border-2 text-left transition-all duration-150 flex items-center justify-between gap-3 cursor-pointer shadow-sm",
                       cardStyle,
                     )}
                   >
-                    <div className="flex items-center gap-3">
+                    <div className="flex min-w-0 flex-1 items-center gap-3">
                       <span className="grid h-8 w-8 place-items-center rounded-xl bg-slate-100 dark:bg-slate-750 text-xs font-black text-slate-600 dark:text-slate-300 shrink-0">
                         {String.fromCharCode(65 + i)}
                       </span>
-                      <span className="text-sm sm:text-base font-bold leading-snug">
+                      <span className="min-w-0 flex-1 overflow-x-auto text-sm sm:text-base font-bold leading-snug [&_.katex]:text-[1.08em]">
                         <OptionMathContent text={opt} />
                       </span>
                     </div>
@@ -1528,12 +1803,19 @@ function InteractiveQuizPage() {
           "fixed bottom-0 left-0 right-0 border-t p-4 sm:p-5 select-none z-30 transition-all duration-300 pb-[max(1rem,env(safe-area-inset-bottom,0px))]",
           status === "idle" && "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800",
           status === "correct" &&
-            "bg-[#D7FFB8] dark:bg-[#143319] border-[#A5ED6E] dark:border-[#27532D] text-[#256303] dark:text-emerald-100 shadow-xl animate-in slide-in-from-bottom duration-200",
+          "bg-[#D7FFB8] dark:bg-[#143319] border-[#A5ED6E] dark:border-[#27532D] text-[#256303] dark:text-emerald-100 shadow-xl animate-in slide-in-from-bottom duration-200",
           status === "wrong" &&
-            "bg-[#FFDFE0] dark:bg-[#351518] border-[#FFB3B5] dark:border-[#5A2428] text-[#EA2B2B] dark:text-rose-100 shadow-xl animate-in slide-in-from-bottom duration-200",
+          "bg-[#FFDFE0] dark:bg-[#351518] border-[#FFB3B5] dark:border-[#5A2428] text-[#EA2B2B] dark:text-rose-100 shadow-xl animate-in slide-in-from-bottom duration-200",
         )}
       >
-        <div className="mx-auto flex w-full max-w-2xl sm:max-w-3xl items-center justify-between gap-4">
+        <div
+          className={cn(
+            "mx-auto flex w-full max-w-2xl sm:max-w-3xl gap-3 sm:gap-4",
+            status === "idle"
+              ? "flex-row items-center justify-between"
+              : "flex-col sm:flex-row sm:items-end justify-between",
+          )}
+        >
           {/* Status Idle: Socratic Hint Button */}
           {status === "idle" && (
             <button
@@ -1551,10 +1833,8 @@ function InteractiveQuizPage() {
 
           {/* Status Correct: Duolingo Vibrant Celebration */}
           {status === "correct" && (
-            <div className="flex items-center gap-3.5 min-w-0 flex-1">
-              <div className="grid h-12 w-12 place-items-center rounded-2xl bg-[#58CC02] text-white shadow-md shrink-0">
-                <Check className="h-7 w-7 stroke-[3.5]" />
-              </div>
+            <div className="flex items-center gap-3 min-w-0 flex-1">
+              <ScienceMascot pose="great" size="sm" animate className="shrink-0" />
               <div className="min-w-0 flex-1">
                 <h3 className="text-xl sm:text-2xl font-black text-[#58A700] dark:text-[#58CC02] tracking-wide leading-tight">
                   {isKhmer ? "ត្រឹមត្រូវណាស់! 🎉" : "Nicely Done! 🎉"}
@@ -1568,98 +1848,155 @@ function InteractiveQuizPage() {
             </div>
           )}
 
-          {/* Status Wrong: Duolingo Clean Guidance with High-Contrast Card */}
+          {/* Status Wrong: Compact Duolingo-style Feedback + Progressive Solution Disclosure */}
           {status === "wrong" && (
-            <div className="flex items-start gap-3.5 min-w-0 flex-1">
-              <div className="grid h-12 w-12 place-items-center rounded-2xl bg-[#EA2B2B] text-white shadow-md shrink-0 mt-0.5">
-                <X className="h-7 w-7 stroke-[3.5]" />
+            <div className="min-w-0 w-full flex-1 max-h-[42vh] overflow-y-auto pr-0.5 space-y-2.5">
+              {/* Compact Header Row: Mascot + Status + Solution Toggle */}
+              <div className="flex items-center justify-between gap-2">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <ScienceMascot pose="need-help" size="xs" className="shrink-0" />
+                  <h3 className="text-lg sm:text-xl font-black text-[#EA2B2B] dark:text-[#FF6B6B] tracking-tight leading-tight truncate">
+                    {isKhmer ? "មិនទាន់ត្រឹមត្រូវទេ!" : "Not quite yet!"}
+                  </h3>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    sounds.playPop();
+                    setShowExplanation((p) => !p);
+                  }}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-xl bg-white/90 dark:bg-slate-900 border border-rose-300 dark:border-rose-800 text-xs font-bold text-rose-700 dark:text-rose-300 hover:bg-white transition shadow-2xs cursor-pointer shrink-0"
+                >
+                  <BookOpen className="h-3.5 w-3.5" />
+                  <span>
+                    {showExplanation
+                      ? isKhmer ? "លាក់ដំណោះស្រាយ" : "Hide Solution"
+                      : isKhmer ? "ដំណោះស្រាយ" : "Solution"}
+                  </span>
+                </button>
               </div>
-              <div className="min-w-0 flex-1">
-                <h3 className="text-xl sm:text-2xl font-black text-[#EA2B2B] dark:text-[#FF6B6B] tracking-wide leading-tight">
-                  {isKhmer ? "មិនទាន់ត្រឹមត្រូវទេ!" : "Not quite yet!"}
-                </h3>
 
-                {/* Solution Card with WCAG AA High Contrast */}
-                {currentQ.type === "derivation_chain" && (
-                  <div className="mt-2 p-3 rounded-2xl bg-white dark:bg-slate-900 border border-rose-200 dark:border-rose-900/60 shadow-xs">
-                    <span className="font-black text-rose-700 dark:text-rose-400 text-xs uppercase tracking-wider block mb-1.5 flex items-center gap-1.5">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-                      <span>{isKhmer ? "លំដាប់លំដោយត្រឹមត្រូវតាមស្តង់ដារ៖" : "Correct Standard Sequence:"}</span>
+              {/* Concise Answer / Misconception Summary */}
+              {(currentQ.type === "concept_choice" || currentQ.type === "lab_calculation") ? (
+                <div className="px-3.5 py-2.5 rounded-2xl bg-white/95 dark:bg-slate-900 border border-rose-200 dark:border-rose-900/60 shadow-xs space-y-1.5">
+                  <div className="flex items-center gap-2 flex-wrap text-xs sm:text-sm">
+                    <span className="font-black uppercase tracking-wider text-[11px] text-rose-600 dark:text-rose-400">
+                      {isKhmer ? "ចម្លើយត្រឹមត្រូវ ៖" : "Correct answer:"}
                     </span>
-                    <div className="space-y-1.5">
-                      {currentQ.correct_chain_order.map((origIdx, pos) => {
-                        const text = isKhmer ? currentQ.steps_km[origIdx] : currentQ.steps_en[origIdx];
-                        return (
-                          <div key={pos} className="flex items-start gap-2 text-xs font-semibold text-slate-800 dark:text-slate-100 leading-snug">
-                            <span className="w-4 h-4 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-black text-[10px] flex items-center justify-center shrink-0 mt-0.5">
-                              {pos + 1}
-                            </span>
-                            <span>{cleanStepText(text)}</span>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-                )}
-
-                {currentQ.type === "synthesizer" && (
-                  <div className="mt-2 p-3 rounded-2xl bg-white dark:bg-slate-900 border border-rose-200 dark:border-rose-900/60 shadow-xs">
-                    <span className="font-black text-rose-700 dark:text-rose-400 text-xs uppercase tracking-wider block mb-1">
-                      {isKhmer ? "រូបមន្តត្រឹមត្រូវ៖" : "Correct Formula:"}
+                    <span className="font-bold text-emerald-700 dark:text-emerald-400 [&_.katex]:text-[1.08em]">
+                      <OptionMathContent
+                        text={isKhmer ? currentQ.options_km[currentQ.correct_index] : currentQ.options_en[currentQ.correct_index]}
+                      />
                     </span>
-                    <div className="text-base sm:text-lg font-black font-mono text-emerald-600 dark:text-emerald-400 flex items-center gap-2 flex-wrap">
-                      {currentQ.target_sequence_ids.map((id, idx) => {
-                        const v = currentQ.variables_pool.find((p) => p.id === id);
-                        return (
-                          <span key={idx} className="px-2 py-0.5 rounded-lg bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200">
-                            {v ? v.symbol : id}
-                          </span>
-                        );
-                      })}
-                    </div>
                   </div>
-                )}
 
-                {(currentQ.type === "concept_choice" || currentQ.type === "lab_calculation") && (
-                  <div className="mt-2 p-3.5 rounded-2xl bg-white dark:bg-slate-900 border border-rose-200 dark:border-rose-900/60 shadow-xs space-y-2">
-                    <div className="flex items-center gap-2">
-                      <span className="font-black text-rose-700 dark:text-rose-400 text-xs uppercase tracking-wider">
-                        {isKhmer ? "ចម្លើយត្រឹមត្រូវ៖" : "Correct Answer:"}
-                      </span>
-                      <span className="text-sm font-bold text-emerald-600 dark:text-emerald-400">
-                        <OptionMathContent text={isKhmer ? currentQ.options_km[currentQ.correct_index] : currentQ.options_en[currentQ.correct_index]} />
-                      </span>
-                    </div>
-                    {explanation && (
-                      <div className="pt-2 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300">
-                        <span className="font-bold text-slate-900 dark:text-white block mb-1">
-                          {isKhmer ? "ដំណោះស្រាយលម្អិត ៖" : "Step-by-Step Solution:"}
-                        </span>
-                        <QuizMarkdownContent content={explanation} />
+                  {wrongChoiceAnalysis &&
+                    wrongChoiceAnalysis.whyWrongEn !== currentQ.explanation_en &&
+                    wrongChoiceAnalysis.whyWrongKm !== currentQ.explanation_km && (
+                      <div className="pt-1.5 border-t border-rose-100 dark:border-rose-900/40 text-xs text-rose-800 dark:text-rose-200 leading-relaxed">
+                        <QuizMarkdownContent
+                          content={isKhmer ? wrongChoiceAnalysis.whyWrongKm : wrongChoiceAnalysis.whyWrongEn}
+                        />
                       </div>
                     )}
+                </div>
+              ) : (
+                wrongChoiceAnalysis && (
+                  <div className="px-3.5 py-2.5 rounded-2xl bg-white/95 dark:bg-slate-900 border border-rose-200 dark:border-rose-900/60 shadow-xs flex items-start gap-2 text-xs text-rose-800 dark:text-rose-200 leading-relaxed">
+                    <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+                    <div className="min-w-0 flex-1">
+                      <QuizMarkdownContent
+                        content={isKhmer ? wrongChoiceAnalysis.whyWrongKm : wrongChoiceAnalysis.whyWrongEn}
+                      />
+                    </div>
                   </div>
-                )}
+                )
+              )}
 
-                <Link
-                  to="/tutor"
-                  search={{
-                    initialPrompt: currentQ
-                      ? `ខ្ញុំមិនទាន់យល់លំហាត់នេះទេ៖ «${currentQ.prompt_km || currentQ.prompt_en}» ក្នុងមេរៀន ${lesson?.title_km || ""}។ សូមជួយពន្យល់បកស្រាយឱ្យខ្ញុំយល់។`
-                      : undefined,
-                  }}
-                  onClick={() => sounds.playPop()}
-                  className="inline-flex items-center gap-1.5 mt-2 px-3 py-1.5 rounded-xl bg-white dark:bg-slate-900 border border-rose-300 dark:border-rose-900 text-xs font-bold text-rose-700 dark:text-rose-300 hover:bg-rose-50 transition shadow-2xs cursor-pointer"
-                >
-                  <Sparkles className="h-3.5 w-3.5 text-amber-500 fill-amber-500" />
-                  <span>{isKhmer ? "សួរលោកគ្រូ វុឌ្ឍ ឱ្យជួយពន្យល់" : "Ask Kru Vuth to Explain"}</span>
-                </Link>
-              </div>
+              {/* Expandable Detailed Solution + Mistake Vault Link */}
+              {showExplanation && (
+                <div className="space-y-2 animate-in fade-in slide-in-from-top-1 duration-150">
+                  {currentQ.type === "derivation_chain" && (
+                    <div className="p-3 rounded-2xl bg-white dark:bg-slate-900 border border-rose-200 dark:border-rose-900/60 shadow-xs">
+                      <span className="font-black text-rose-700 dark:text-rose-400 text-xs uppercase tracking-wider mb-1.5 flex items-center gap-1.5">
+                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+                        <span>{isKhmer ? "លំដាប់លំដោយត្រឹមត្រូវតាមស្តង់ដារ៖" : "Correct Standard Sequence:"}</span>
+                      </span>
+                      <div className="space-y-1.5">
+                        {currentQ.correct_chain_order.map((origIdx, pos) => {
+                          const text = isKhmer ? currentQ.steps_km[origIdx] : currentQ.steps_en[origIdx];
+                          return (
+                            <div key={pos} className="flex items-start gap-2 text-xs font-semibold text-slate-800 dark:text-slate-100 leading-snug">
+                              <span className="w-4 h-4 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 font-black text-[10px] flex items-center justify-center shrink-0 mt-0.5">
+                                {pos + 1}
+                              </span>
+                              <span>{cleanStepText(text)}</span>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+
+                  {currentQ.type === "synthesizer" && (
+                    <div className="p-3 rounded-2xl bg-white dark:bg-slate-900 border border-rose-200 dark:border-rose-900/60 shadow-xs">
+                      <span className="font-black text-rose-700 dark:text-rose-400 text-xs uppercase tracking-wider block mb-1">
+                        {isKhmer ? "រូបមន្តត្រឹមត្រូវ៖" : "Correct Formula:"}
+                      </span>
+                      <div className="text-base sm:text-lg font-black font-mono text-emerald-600 dark:text-emerald-400 flex items-center gap-2 flex-wrap">
+                        {currentQ.target_sequence_ids.map((id, idx) => {
+                          const v = currentQ.variables_pool.find((p) => p.id === id);
+                          return (
+                            <span key={idx} className="px-2 py-0.5 rounded-lg bg-emerald-50 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 border border-emerald-200">
+                              {v ? v.symbol : id}
+                            </span>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  )}
+
+                  {(currentQ.type === "concept_choice" || currentQ.type === "lab_calculation") && explanation && (
+                    <div className="p-3 rounded-2xl bg-white dark:bg-slate-900 border border-rose-200 dark:border-rose-900/60 shadow-xs text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
+                      <span className="font-bold text-slate-900 dark:text-white block mb-1">
+                        {isKhmer ? "ដំណោះស្រាយលម្អិត ៖" : "Step-by-Step Solution:"}
+                      </span>
+                      <QuizMarkdownContent content={explanation} />
+                    </div>
+                  )}
+
+                  {mistakes.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        sounds.playPop();
+                        openMistakesDrawer();
+                      }}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 min-h-[36px] rounded-xl bg-white dark:bg-slate-900 border border-cyan-300 dark:border-cyan-800 text-xs font-bold text-cyan-700 dark:text-cyan-300 hover:bg-cyan-50 transition shadow-2xs cursor-pointer"
+                    >
+                      <Target className="h-3.5 w-3.5" />
+                      <span>
+                        {isKhmer ? `កែកំហុសទាំងអស់ (${mistakes.length})` : `Review All Mistakes (${mistakes.length})`}
+                      </span>
+                    </button>
+                  )}
+                </div>
+              )}
             </div>
           )}
 
-          {/* Primary Action Button (CHECK / CONTINUE) */}
-          <div className="ml-auto shrink-0">
+          {/* Primary Action Button (CHECK / TRY AGAIN + CONTINUE) */}
+          <div
+            className={cn(
+              "shrink-0",
+              status === "idle"
+                ? "ml-auto"
+                : status === "wrong"
+                  ? "w-full sm:w-auto sm:ml-auto grid grid-cols-2 sm:flex items-center gap-2.5"
+                  : "w-full sm:w-auto sm:ml-auto flex items-center",
+            )}
+          >
             {status === "idle" ? (
               <button
                 type="button"
@@ -1675,27 +2012,39 @@ function InteractiveQuizPage() {
                 {isKhmer ? "ពិនិត្យ" : "CHECK"}
               </button>
             ) : (
-              <button
-                type="button"
-                onClick={advanceProtocol}
-                className={cn(
-                  "h-13 sm:h-14 px-8 sm:px-12 rounded-2xl font-black uppercase tracking-wider text-sm sm:text-base text-white shadow-lg border-b-[5px] active:border-b-0 active:translate-y-[5px] transition-all cursor-pointer",
-                  status === "correct"
-                    ? "bg-[#58CC02] hover:bg-[#46A302] border-[#46A302]"
-                    : "bg-[#EA2B2B] hover:bg-[#D42020] border-[#B01717]",
+              <>
+                {status === "wrong" && (
+                  <button
+                    type="button"
+                    onClick={handleTryAgainCurrentQuestion}
+                    className="h-12 sm:h-14 px-4 sm:px-6 rounded-2xl font-black uppercase tracking-wider text-xs sm:text-sm bg-white dark:bg-slate-900 text-rose-700 dark:text-rose-300 border-2 border-rose-300 dark:border-rose-800 border-b-[5px] active:border-b-2 active:translate-y-[3px] transition-all cursor-pointer inline-flex items-center justify-center gap-1.5"
+                  >
+                    <RotateCcw className="w-4 h-4 shrink-0" />
+                    <span>{isKhmer ? "សាកម្តងទៀត" : "TRY AGAIN"}</span>
+                  </button>
                 )}
-              >
-                {status === "correct"
-                  ? isKhmer ? "បន្ត" : "CONTINUE"
-                  : isKhmer ? "យល់ហើយ" : "GOT IT"}
-              </button>
+                <button
+                  type="button"
+                  onClick={advanceProtocol}
+                  className={cn(
+                    "h-12 sm:h-14 px-6 sm:px-12 rounded-2xl font-black uppercase tracking-wider text-sm sm:text-base text-white shadow-lg border-b-[5px] active:border-b-0 active:translate-y-[5px] transition-all cursor-pointer w-full sm:w-auto",
+                    status === "correct"
+                      ? "bg-[#58CC02] hover:bg-[#46A302] border-[#46A302]"
+                      : "bg-[#EA2B2B] hover:bg-[#D42020] border-[#B01717]",
+                  )}
+                >
+                  {status === "correct"
+                    ? isKhmer ? "បន្ត" : "CONTINUE"
+                    : isKhmer ? "យល់ហើយ" : "GOT IT"}
+                </button>
+              </>
             )}
           </div>
         </div>
       </footer>
 
-      {/* Out of Hearts Modal Dialog */}
-      {showOutOfHeartsModal && (
+      {/* Out of Hearts Modal Dialog (No manual refill — resets automatically tomorrow) */}
+      {(showOutOfHeartsModal || (hearts <= 0 && !done && status === "idle")) && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-xs p-4 animate-in fade-in duration-200">
           <div className="w-full max-w-sm rounded-3xl bg-white dark:bg-slate-900 p-6 text-center shadow-2xl border border-slate-200 dark:border-slate-800 animate-in zoom-in-95 duration-200 space-y-4">
             <div className="mx-auto w-16 h-16 rounded-full bg-rose-100 dark:bg-rose-950/80 flex items-center justify-center text-3xl shadow-inner">
@@ -1703,32 +2052,22 @@ function InteractiveQuizPage() {
             </div>
             <div>
               <h3 className="text-xl font-black text-slate-900 dark:text-white">
-                {isKhmer ? "អ្នកបានអស់ជីវិតហើយ!" : "You're Out of Hearts!"}
+                {isKhmer ? "អ្នកបានអស់ជីវិតសម្រាប់ថ្ងៃនេះហើយ!" : "You're Out of Hearts for Today!"}
               </h3>
               <p className="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed font-medium">
                 {isKhmer
-                  ? "កុំបារម្ភ! អ្នកអាចបំពេញ 5 ជីវិតឡើងវិញដោយឥតគិតថ្លៃដើម្បីបន្តរៀនមេរៀននេះ។"
-                  : "Don't worry! Refill 5 hearts for free right now to continue practicing this lesson."}
+                  ? "បេះដូងទាំង ៥ នឹងត្រូវបានកំណត់ឡើងវិញដោយស្វ័យប្រវត្តិនៅថ្ងៃស្អែក។ សូមសម្រាក ឬរំលឹកមេរៀនសិន!"
+                  : "Your 5 hearts will reset automatically tomorrow. Take a break or review your lessons in the meantime!"}
               </p>
             </div>
             <div className="space-y-2 pt-2">
               <button
                 type="button"
                 onClick={() => {
-                  refillHearts();
-                  setShowOutOfHeartsModal(false);
-                }}
-                className="w-full py-3.5 px-4 rounded-2xl bg-[#58CC02] hover:bg-[#46A302] border-b-[5px] border-[#46A302] active:border-b-0 active:translate-y-1 text-white font-black uppercase tracking-wider text-sm shadow-md transition cursor-pointer"
-              >
-                {isKhmer ? "បំពេញ ៥ ជីវិតឡើងវិញ ❤️" : "Refill 5 Hearts ❤️"}
-              </button>
-              <button
-                type="button"
-                onClick={() => {
                   setShowOutOfHeartsModal(false);
                   navigate({ to: "/lessons" });
                 }}
-                className="w-full py-3 px-4 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold text-xs transition cursor-pointer"
+                className="w-full py-3.5 px-4 rounded-2xl bg-[#58CC02] hover:bg-[#46A302] border-b-[5px] border-[#46A302] active:border-b-0 active:translate-y-1 text-white font-black uppercase tracking-wider text-sm shadow-md transition cursor-pointer"
               >
                 {isKhmer ? "ត្រឡប់ទៅកម្មវិធីសិក្សា" : "Back to Curriculum"}
               </button>

@@ -125,6 +125,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     links: [
       { rel: "manifest", href: "/manifest.json" },
+      { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
+      { rel: "apple-touch-icon", href: "/favicon.svg" },
       { rel: "stylesheet", href: resolvedAppCss },
       { rel: "canonical", href: SITE_CONFIG.siteUrl },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },

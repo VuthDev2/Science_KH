@@ -9,14 +9,13 @@ import {
   GraduationCap,
   ChevronDown,
   Flame,
-  Sparkles,
+  Trophy,
   Heart,
   Globe2,
   Bell,
   Check,
   UserRound,
   Layers,
-  Sparkle,
 } from "lucide-react";
 import { useAuth, GUEST_USER_ID } from "@/lib/auth-context";
 import { useProfile } from "@/lib/use-profile";
@@ -339,7 +338,7 @@ export function DesktopHeader({
                 className="hidden sm:flex items-center gap-1 font-semibold pr-1.5 border-r border-slate-200 dark:border-slate-700 cursor-default text-slate-700 dark:text-slate-200"
                 title="XP"
               >
-                <Sparkles className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
+                <Trophy className="h-3 w-3 text-emerald-600 dark:text-emerald-400" />
                 <span>{profile?.xp ?? 0}</span>
               </span>
 

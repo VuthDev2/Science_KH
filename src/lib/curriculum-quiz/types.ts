@@ -17,9 +17,12 @@ export type QuantumVariable = {
   category?: "variable" | "operator" | "constant";
 };
 
+export type QuestionDifficulty = "basic" | "medium" | "advanced";
+
 export type BaseQuestion = {
   id: string;
   type: QuestionType;
+  difficulty?: QuestionDifficulty;
   stage_name_km: string;
   stage_name_en: string;
   prompt_km: string;

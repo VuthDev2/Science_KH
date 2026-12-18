@@ -7,7 +7,6 @@
 
 import { useState } from "react";
 import {
-  Sparkles,
   Heart,
   Target,
   Crown,
@@ -19,6 +18,7 @@ import {
 import { useSuper } from "@/lib/super-context";
 import { useProfile } from "@/lib/use-profile";
 import { Button } from "@/components/ui/button";
+import { ScienceMascot } from "@/components/ui/science-mascot";
 import { cn } from "@/lib/utils";
 import { sounds } from "@/lib/sound-effects";
 
@@ -62,7 +62,7 @@ export function SuperPostLessonInterstitial({
         {/* Small "AD" / "SPONSORED" Badge + Close Button */}
         <div className="flex items-center justify-between">
           <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/10 border border-white/15 text-[10px] font-black uppercase tracking-wider text-cyan-300">
-            <Sparkles className="h-3 w-3 fill-cyan-400 text-cyan-400" />
+            <Crown className="h-3 w-3 text-cyan-400" />
             <span>{isKhmer ? "ការណែនាំពិសេស" : "SUPER AD"}</span>
           </div>
 
@@ -77,13 +77,11 @@ export function SuperPostLessonInterstitial({
           </button>
         </div>
 
-        {/* Center Mascot / Diamond Emblem */}
+        {/* Center Mascot Emblem */}
         <div className="text-center space-y-2 pt-1">
           <div className="relative mx-auto inline-block">
-            <div className="grid h-20 w-20 place-items-center rounded-3xl bg-gradient-to-br from-emerald-400 via-cyan-500 to-indigo-600 text-white shadow-xl shadow-cyan-500/25 ring-4 ring-cyan-400/30">
-              <span className="text-4xl drop-shadow-md">💎</span>
-            </div>
-            <span className="absolute -top-1.5 -right-1.5 flex h-6 w-6 items-center justify-center rounded-full bg-amber-400 text-slate-950 font-black text-xs shadow-md">
+            <ScienceMascot pose="excited" size="lg" animate />
+            <span className="absolute -top-1 -right-1 flex h-6 w-6 items-center justify-center rounded-full bg-amber-400 text-slate-950 font-black text-xs shadow-md">
               <Zap className="h-3.5 w-3.5 fill-current" />
             </span>
           </div>
@@ -162,7 +160,7 @@ export function SuperPostLessonInterstitial({
             onClick={handleTrySuper}
             className="w-full h-12 rounded-2xl bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 hover:brightness-110 active:scale-[0.98] text-slate-950 font-black text-sm transition-all shadow-lg flex items-center justify-center gap-2 cursor-pointer"
           >
-            <Sparkles className="h-4 w-4 fill-slate-950" />
+            <Zap className="h-4 w-4 fill-slate-950" />
             <span>
               {isKhmer
                 ? "សាកល្បង Super (80,000 KHR/ឆ្នាំ)"

@@ -1,0 +1,29 @@
+{
+  "id": "bio-mitosis",
+  "slug": "mitosis-onion-root-tip-microscope",
+  "subject": "biology",
+  "gradeRange": [12, 12],
+  "grades": [12],
+  "title": { "km": "វគ្គមីតូសក្នុងចុងឫសខ្ទឹមក្រហម (400×)", "en": "Mitosis in Onion Root Tip (400×)" },
+  "subtitle": { "km": "សម្គាល់ដំណាក់កាល Interphase, Prophase, Metaphase, Anaphase, Telophase និងគណនាសន្ទស្សន៍មីតូស", "en": "Classify root-tip squash cells across all 5 phases & compute the Mitotic Index" },
+  "objective": { "km": "កំណត់អត្តសញ្ញាណកោសិកាក្នុងវគ្គនីមួយៗនៃមីតូស និងគណនាសន្ទស្សន៍មីតូស MI (%)។", "en": "Identify mitotic phases under 400× magnification and calculate the Mitotic Index (%)." },
+  "topics": ["mitosis", "cell cycle", "chromosomes", "microscopy"],
+  "tags": { "km": ["មីតូស", "ក្រូម៉ូសូម", "កោសិកា", "ជីវវិទ្យា"], "en": ["mitosis", "prophase", "metaphase", "anaphase", "telophase"] },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 16,
+  "prerequisites": [{ "km": "វដ្តកោសិកា និងក្រូម៉ូសូម", "en": "Cell cycle & chromosomes" }],
+  "apparatus": [
+    { "id": "slide", "name": { "km": "ស្លាយចុងឫសខ្ទឹមក្រហម", "en": "Stained Onion Root-Tip Slide" } },
+    { "id": "microscope", "name": { "km": "មីក្រូទស្សន៍ 400×", "en": "400× Microscope" } }
+  ],
+  "parameters": [],
+  "measuredQuantities": [
+    { "id": "mitoticIndex", "label": { "km": "សន្ទស្សន៍មីតូស MI", "en": "Mitotic Index" }, "symbol": "MI", "unit": "%", "studentMeasured": true }
+  ],
+  "steps": [
+    { "id": "mt-1", "order": 1, "title": { "km": "ចុចកោសិកា និងសម្គាល់វគ្គមីតូស", "en": "Inspect & Classify Root-Tip Cells" }, "instruction": { "km": "ចុចលើកោសិកានីមួយៗលើស្លាយ 400× រួចជ្រើសរើសដំណាក់កាលដែលត្រូវគ្នា។", "en": "Tap cells in the 400× squash field and classify each as Interphase, Prophase, Metaphase, Anaphase, or Telophase." }, "observe": { "km": "Metaphase តម្រៀបក្រូម៉ូសូមនៅប្លង់កណ្តាល; Anaphase ទាញទៅប៉ូលទាំងសងខាង។", "en": "Metaphase aligns chromosomes at the equator; Anaphase pulls sister chromatids apart." } }
+  ],
+  "safetyRules": [],
+  "safetyNotes": [{ "km": "សង្កេតចលនាក្រូម៉ូសូមដោយប្រុងប្រយ័ត្នមុនជ្រើសរើសវគ្គ។", "en": "Inspect chromosome alignment carefully before classifying each cell." }],
+  "isFlagshipReady": true
+}

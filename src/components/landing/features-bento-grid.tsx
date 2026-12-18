@@ -1,9 +1,10 @@
 import { useState } from "react";
-import { Compass, Flame, Heart, Bot, Languages, Sparkles, Check, CheckCircle2 } from "lucide-react";
+import { Compass, Flame, Heart, GraduationCap, Languages, Check, CheckCircle2 } from "lucide-react";
 import { sounds } from "@/lib/sound-effects";
 import { launchConfetti } from "@/lib/confetti";
 import type { LandingCopy } from "./types";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
+import { ScienceMascot } from "@/components/ui/science-mascot";
 
 interface FeaturesBentoGridProps {
   copy: LandingCopy["features"];
@@ -157,15 +158,15 @@ export function FeaturesBentoGrid({ copy, isKhmer }: FeaturesBentoGridProps) {
             </div>
 
             <div className="p-4 rounded-xl bg-amber-50/50 border border-amber-200/50 flex items-center justify-between group-hover:bg-amber-50 transition-colors">
-              <div className="flex items-center gap-2">
-                <Flame className="w-7 h-7 fill-amber-500 text-amber-500 animate-pulse" />
+              <div className="flex items-center gap-2.5">
+                <ScienceMascot pose="excited" size="xs" animate className="shrink-0" />
                 <div>
                   <p className="text-xs font-bold text-amber-950">៧ ថ្ងៃជាប់គ្នា (Streak)</p>
                   <p className="text-[11px] text-amber-800">ការពារការភ្លេចរូបមន្ត</p>
                 </div>
               </div>
               <div className="flex items-center gap-1 text-rose-500 font-bold text-xs">
-                <Heart className="w-4 h-4 fill-rose-500 animate-bounce" />
+                <Heart className="w-4 h-4 fill-rose-500" />
                 <span>5/5</span>
               </div>
             </div>
@@ -180,7 +181,7 @@ export function FeaturesBentoGrid({ copy, isKhmer }: FeaturesBentoGridProps) {
           >
             <div className="space-y-3">
               <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-emerald-50 text-emerald-700 text-xs font-bold border border-emerald-200/60 group-hover:bg-emerald-100/70 transition-colors">
-                <Sparkles className="w-3.5 h-3.5 group-hover:scale-110 transition-transform" />
+                <GraduationCap className="w-3.5 h-3.5 group-hover:scale-110 transition-transform" />
                 <span>{copy.tutor.tag}</span>
               </div>
               <h3 className="text-xl font-bold text-slate-900 group-hover:text-emerald-950 transition-colors">
@@ -189,11 +190,14 @@ export function FeaturesBentoGrid({ copy, isKhmer }: FeaturesBentoGridProps) {
               <p className="text-sm text-slate-600 leading-relaxed">{copy.tutor.desc}</p>
             </div>
 
-            <div className="p-3.5 rounded-xl bg-slate-900 text-white text-xs space-y-2 group-hover:shadow-md transition-shadow">
-              <p className="text-slate-400 font-medium">សិស្ស៖ "ហេតុអ្វីបានជាអាតូមអព្យាក្រឹត?"</p>
-              <p className="text-emerald-300 font-normal leading-relaxed">
-                លោកគ្រូ វុឌ្ឍ៖ "ព្រោះចំនួនប្រូតុង (+) ស្មើនឹងអេឡិចត្រុង (-)..."
-              </p>
+            <div className="p-3.5 rounded-xl bg-slate-900 text-white text-xs flex items-start gap-3 group-hover:shadow-md transition-shadow">
+              <ScienceMascot pose="studying" size="xs" className="shrink-0 mt-0.5" />
+              <div className="space-y-1.5 min-w-0">
+                <p className="text-slate-400 font-medium">សិស្ស៖ "ហេតុអ្វីបានជាអាតូមអព្យាក្រឹត?"</p>
+                <p className="text-emerald-300 font-normal leading-relaxed">
+                  លោកគ្រូ វុឌ្ឍ៖ "ព្រោះចំនួនប្រូតុង (+) ស្មើនឹងអេឡិចត្រុង (-)..."
+                </p>
+              </div>
             </div>
           </ScrollReveal>
 

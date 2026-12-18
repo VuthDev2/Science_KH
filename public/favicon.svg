@@ -1,1 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#059669"/><text x="16" y="21" font-size="16" text-anchor="middle" fill="white" font-weight="bold">S</text></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96" role="img" aria-label="ScienceKH">
+  <title>ScienceKH</title>
+  <rect width="96" height="96" rx="22" fill="#047857" />
+
+  <!-- Open book -->
+  <path d="M47 64C40 60 30 58.5 20 59.5V69C30 68 40 70 47 75Z" fill="#34D399" />
+  <path d="M49 64C56 60 66 58.5 76 59.5V69C66 68 56 70 49 75Z" fill="#6EE7B7" />
+
+  <!-- Flask -->
+  <path id="f" d="M43 24V32L35.5 53Q34 57.5 39 57.5H57Q62 57.5 60.5 53L53 32V24Z" fill="#ECFDF5" />
+  <clipPath id="c"><use href="#f" /></clipPath>
+  <g clip-path="url(#c)">
+    <rect x="32" y="45" width="32" height="14" fill="#34D399" />
+  </g>
+  <rect x="40" y="20" width="16" height="5" rx="2.5" fill="#ECFDF5" />
+</svg>

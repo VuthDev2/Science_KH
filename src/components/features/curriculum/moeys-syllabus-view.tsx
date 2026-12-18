@@ -29,7 +29,6 @@ import {
   FileText,
   Atom,
   Layers,
-  Sparkles,
   Calendar,
   ExternalLink,
   ChevronRight,

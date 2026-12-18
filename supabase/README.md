@@ -77,5 +77,7 @@ Every table enforces PostgreSQL Row Level Security (RLS):
 ### To initialize a fresh Supabase database:
 1. Open your **Supabase Dashboard** > **SQL Editor**.
 2. Run `supabase/00_master_schema.sql`.
-3. All tables, triggers, indexes, RLS policies, and the 10 MoEYS curriculum subjects will be set up automatically.
+3. Run `supabase/migrations/20261117160000_create_reference_library.sql` to create the reference tables queried by the lesson and reference pages.
+4. Run `supabase/migrations/20261117170000_seed_reference_library.sql` to populate the MoEYS reference entries.
+5. The master schema installs the core tables, triggers, indexes, RLS policies, and 10 MoEYS curriculum subjects; the reference library requires the two additional scripts above.
 

@@ -2,11 +2,9 @@ import { useState } from "react";
 import {
   Flame,
   Heart,
-  Sparkles,
   CheckCircle2,
   XCircle,
   RotateCcw,
-  Bot,
   Compass,
   Trophy,
   ArrowRight,
@@ -359,7 +357,7 @@ export function HeroDemoConsole({ copy, isKhmer }: HeroDemoConsoleProps) {
                 : "text-slate-400 hover:text-white hover:bg-slate-800/80"
             }`}
           >
-            <Sparkles className="w-3.5 h-3.5 text-emerald-300" />
+            <BookOpen className="w-3.5 h-3.5 text-emerald-300" />
             <span>{copy.demoTabs.quiz}</span>
           </button>
 
@@ -391,7 +389,7 @@ export function HeroDemoConsole({ copy, isKhmer }: HeroDemoConsoleProps) {
                 : "text-slate-400 hover:text-white hover:bg-slate-800/80"
             }`}
           >
-            <Bot className="w-3.5 h-3.5" />
+            <GraduationCap className="w-3.5 h-3.5" />
             <span>{copy.demoTabs.tutor}</span>
           </button>
 
@@ -420,7 +418,7 @@ export function HeroDemoConsole({ copy, isKhmer }: HeroDemoConsoleProps) {
             <span>{streak}</span>
           </div>
           <div className="flex items-center gap-1 text-emerald-400">
-            <Sparkles className="w-3.5 h-3.5" />
+            <Trophy className="w-3.5 h-3.5" />
             <span>{xp} XP</span>
           </div>
           <div
@@ -582,7 +580,7 @@ export function HeroDemoConsole({ copy, isKhmer }: HeroDemoConsoleProps) {
                     onClick={() => setActiveTab("tutor")}
                     className="px-2.5 py-1.5 rounded-lg bg-white border border-rose-300 text-rose-900 font-bold text-xs hover:bg-rose-50 transition-colors shrink-0 flex items-center gap-1"
                   >
-                    <Sparkles className="w-3.5 h-3.5 text-rose-700" />
+                    <GraduationCap className="w-3.5 h-3.5 text-rose-700" />
                     <span>{isKhmer ? "សួរលោកគ្រូ វុឌ្ឍ" : "Ask Kru Vuth"}</span>
                   </button>
                   <button
@@ -760,7 +758,7 @@ export function HeroDemoConsole({ copy, isKhmer }: HeroDemoConsoleProps) {
           </div>
         )}
 
-        {/* TAB 3: DR. SOKHA SOCRATIC AI TUTOR (Grades 7–12 Prompts) */}
+        {/* TAB 3: SOCRATIC STEM MENTOR KRU VUTH (Grades 7–12 Prompts) */}
         {activeTab === "tutor" && (
           <div className="space-y-3">
             {/* Chat Messages */}
@@ -774,7 +772,7 @@ export function HeroDemoConsole({ copy, isKhmer }: HeroDemoConsoleProps) {
                 >
                   {msg.role === "tutor" && (
                     <div className="w-7 h-7 rounded-lg bg-emerald-600 text-white flex items-center justify-center shrink-0 mt-0.5">
-                      <Bot className="w-4 h-4" />
+                      <GraduationCap className="w-4 h-4" />
                     </div>
                   )}
                   <div
@@ -816,9 +814,9 @@ export function HeroDemoConsole({ copy, isKhmer }: HeroDemoConsoleProps) {
                       : "How to calculate derivatives for Grade 12",
                   )
                 }
-                className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs text-slate-700 hover:border-emerald-500 hover:text-emerald-700 transition-colors shadow-2xs shrink-0"
+                className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs text-slate-700 hover:border-emerald-500 hover:text-emerald-700 transition-colors shadow-2xs shrink-0 cursor-pointer"
               >
-                {isKhmer ? "📐 គណិត (ដេរីវេ ទី ១២)" : "📐 Math (Derivatives G12)"}
+                {isKhmer ? "គណិត (ដេរីវេ ទី ១២)" : "Math (Derivatives G12)"}
               </button>
               <button
                 type="button"
@@ -827,9 +825,9 @@ export function HeroDemoConsole({ copy, isKhmer }: HeroDemoConsoleProps) {
                     isKhmer ? "តើកោសិកាមានសមាសធាតុអ្វីខ្លះ?" : "What are the components of a cell?",
                   )
                 }
-                className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs text-slate-700 hover:border-emerald-500 hover:text-emerald-700 transition-colors shadow-2xs shrink-0"
+                className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs text-slate-700 hover:border-emerald-500 hover:text-emerald-700 transition-colors shadow-2xs shrink-0 cursor-pointer"
               >
-                {isKhmer ? "🔬 កោសិកា (ថ្នាក់ទី ៧)" : "🔬 Cell Biology (G7)"}
+                {isKhmer ? "កោសិកា (ថ្នាក់ទី ៧)" : "Cell Biology (G7)"}
               </button>
               <button
                 type="button"
@@ -840,9 +838,9 @@ export function HeroDemoConsole({ copy, isKhmer }: HeroDemoConsoleProps) {
                       : "How to balance equations for Brevet",
                   )
                 }
-                className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs text-slate-700 hover:border-emerald-500 hover:text-emerald-700 transition-colors shadow-2xs shrink-0"
+                className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs text-slate-700 hover:border-emerald-500 hover:text-emerald-700 transition-colors shadow-2xs shrink-0 cursor-pointer"
               >
-                {isKhmer ? "🧪 តុល្យការសមីការ (ឌីប្លូម ទី ៩)" : "🧪 Equations (Brevet G9)"}
+                {isKhmer ? "តុល្យការសមីការ (ឌីប្លូម ទី ៩)" : "Equations (Brevet G9)"}
               </button>
               <button
                 type="button"
@@ -851,9 +849,9 @@ export function HeroDemoConsole({ copy, isKhmer }: HeroDemoConsoleProps) {
                     isKhmer ? "ពន្យល់ច្បាប់ទី២ ញូតុន" : "Explain Newton's Second Law",
                   )
                 }
-                className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs text-slate-700 hover:border-emerald-500 hover:text-emerald-700 transition-colors shadow-2xs shrink-0"
+                className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs text-slate-700 hover:border-emerald-500 hover:text-emerald-700 transition-colors shadow-2xs shrink-0 cursor-pointer"
               >
-                {isKhmer ? "⚡ ច្បាប់ទី២ ញូតុន (ទី ១២)" : "⚡ Newton's Law (G12)"}
+                {isKhmer ? "ច្បាប់ទី២ ញូតុន (ទី ១២)" : "Newton's Law (G12)"}
               </button>
               <button
                 type="button"
@@ -862,9 +860,9 @@ export function HeroDemoConsole({ copy, isKhmer }: HeroDemoConsoleProps) {
                     isKhmer ? "វិភាគរឿងកុលាបប៉ៃលិន" : "Analysis of Kulap Pailin novel",
                   )
                 }
-                className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs text-slate-700 hover:border-emerald-500 hover:text-emerald-700 transition-colors shadow-2xs shrink-0"
+                className="px-2.5 py-1 rounded-lg bg-white border border-slate-200 text-xs text-slate-700 hover:border-emerald-500 hover:text-emerald-700 transition-colors shadow-2xs shrink-0 cursor-pointer"
               >
-                {isKhmer ? "📖 ភាសាខ្មែរ (កុលាបប៉ៃលិន)" : "📖 Khmer Lit (Kulap Pailin)"}
+                {isKhmer ? "ភាសាខ្មែរ (កុលាបប៉ៃលិន)" : "Khmer Lit (Kulap Pailin)"}
               </button>
             </div>
           </div>

@@ -1,0 +1,116 @@
+{
+  "id": "chem-titration",
+  "slug": "acid-base-titration",
+  "subject": "chemistry",
+  "gradeRange": [9, 12],
+  "grades": [9, 12],
+  "title": {
+    "km": "អត្រាកម្មអាស៊ីត-បាស (HCl + NaOH)",
+    "en": "Acid-Base Titration & pH Testing"
+  },
+  "subtitle": {
+    "km": "អានម៉េនីសប៊ុយរ៉ែត តាមដានខ្សែកោង pH និងរកចំណុចសមមូល",
+    "en": "Read the burette meniscus, track pH, and detect the equivalence point"
+  },
+  "objective": {
+    "km": "កំណត់កំហាប់សូលុយស្យុងអាស៊ីត HCl ដោយបន្តក់បាស NaOH ពីប៊ុយរ៉ែត និងអានម៉ាឌនៅចំណុចសមមូល។",
+    "en": "Determine unknown HCl concentration by titrating with NaOH from a burette and reading the meniscus at the equivalence point."
+  },
+  "topics": ["titration", "pH", "acid", "base", "neutralization", "equivalence"],
+  "tags": {
+    "km": ["អត្រាកម្ម", "pH", "តេស្ត pH", "អាស៊ីត", "បាស", "លាយ"],
+    "en": ["titration", "test ph", "ph", "acid", "base", "mix", "test"]
+  },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 18,
+  "prerequisites": [
+    { "km": "មាត្រដ្ឋាន pH និងម៉ូល", "en": "pH scale & molarity" }
+  ],
+  "apparatus": [
+    { "id": "burette", "name": { "km": "ប៊ុយរ៉ែត 50 mL", "en": "50 mL Burette" } },
+    { "id": "flask", "name": { "km": "ដបអ៊ែរឡែនម៉ាយអ៊ែរ", "en": "Erlenmeyer Flask" } },
+    { "id": "ph-meter", "name": { "km": "ឧបករណ៍វាស់ pH", "en": "Digital pH Meter" } }
+  ],
+  "parameters": [
+    {
+      "id": "acidMolarity",
+      "label": { "km": "កំហាប់ HCl", "en": "HCl Concentration" },
+      "unit": "M",
+      "min": 0.05,
+      "max": 0.25,
+      "step": 0.01,
+      "defaultValue": 0.1,
+      "precision": 2
+    },
+    {
+      "id": "baseMolarity",
+      "label": { "km": "កំហាប់ NaOH", "en": "NaOH Concentration" },
+      "unit": "M",
+      "min": 0.05,
+      "max": 0.25,
+      "step": 0.01,
+      "defaultValue": 0.1,
+      "precision": 2
+    },
+    {
+      "id": "volumeAddedMl",
+      "label": { "km": "មាឌ NaOH បន្ថែម", "en": "NaOH Added" },
+      "unit": "mL",
+      "min": 0,
+      "max": 50,
+      "step": 0.1,
+      "defaultValue": 0,
+      "precision": 1
+    }
+  ],
+  "measuredQuantities": [
+    {
+      "id": "equivalenceMl",
+      "label": { "km": "មាឌនៅចំណុចសមមូល", "en": "Equivalence Volume" },
+      "symbol": "V_eq",
+      "unit": "mL",
+      "studentMeasured": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "tit-step-1",
+      "order": 1,
+      "title": { "km": "បើកក្បាលប៊ុយរ៉ែតបន្តិចម្តងៗ", "en": "Add NaOH Slowly" },
+      "instruction": {
+        "km": "ប៉ះសន្ទះប៊ុយរ៉ែតដើម្បីបន្តក់ ឬអូសឡើងដើម្បីបើកខ្លាំង។ អូសហ្លាស់ដើម្បីក្រឡុក មុនពេលអាន pH។ ជិតចំណុចសមមូល បិទសន្ទះឱ្យនៅត្រឹមដំណក់។",
+        "en": "Tap the burette stopcock to drip, or drag it upward for a faster stream. Drag the flask to swirl before you trust the pH reading. Near the endpoint, close the valve so only single drops fall."
+      },
+      "observe": {
+        "km": "ពណ៌ប្តូរត្រង់ដំណក់ដែលប៉ះសូលុយស្យុង ហើយ pH លោតឡើងបន្ទាប់ពីក្រឡុកហ្លាស់។",
+        "en": "Color flashes where each drop hits, and the pH jumps only after you swirl the flask."
+      },
+      "highlightTarget": "burette"
+    }
+  ],
+  "safetyRules": [
+    {
+      "id": "tit-overshoot",
+      "triggerCondition": "overshoot > 2",
+      "severity": "critical",
+      "title": { "km": "ហួសចំណុចសមមូល (Overshoot)", "en": "Endpoint Overshot" },
+      "whyHappened": {
+        "km": "អ្នកបានបន្ថែម NaOH ច្រើនហួសចំណុចសមមូល ធ្វើឱ្យសូលុយស្យុងឡើងពណ៌ផ្កាឈូកចាស់ ហើយទិន្នន័យសាកល្បងនេះមិនអាចប្រើរកកំហាប់ពិតបានទេ។",
+        "en": "Too much NaOH was added past equivalence, turning the flask deep magenta and invalidating this trial's endpoint reading."
+      },
+      "realLabAdvice": {
+        "km": "នៅក្នុងបន្ទប់ពិសោធន៍ពិត អ្នកត្រូវលាងដប រួចចាប់ផ្តើមអត្រាកម្មសារជាថ្មី ដោយបន្តក់ម្តង ១ ដំណក់ជិតចំណុចសមមូល។",
+        "en": "In a real lab, you would rinse the flask and repeat the titration dropwise near the endpoint."
+      }
+    }
+  ],
+  "safetyNotes": [
+    {
+      "km": "ពាក់វ៉ែនតាការពារភ្នែកជានិច្ចពេលប្រើអាស៊ីតខ្លាំង និងបាសខ្លាំង។",
+      "en": "Always wear safety goggles when handling strong acids and bases."
+    }
+  ],
+  "isFlagshipReady": false,
+  "legacyLabId": "lab-ph-titration",
+  "tryNextIds": ["phys-pendulum"]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "chem-flame-tests",
+  "slug": "flame-tests-metal-cations",
+  "subject": "chemistry",
+  "gradeRange": [10, 10],
+  "grades": [10],
+  "title": { "km": "ការធ្វើតេស្តអណ្តាតភ្លើងអ៊ីយ៉ុងលោហៈ", "en": "Flame Tests for Metal Cations" },
+  "subtitle": { "km": "សម្គាល់ Na⁺, K⁺, Ca²⁺, Cu²⁺, Ba²⁺ និងដោះស្រាយអំបិលអាថ៌កំបាំង", "en": "Identify Na⁺, K⁺, Ca²⁺, Cu²⁺, Ba²⁺ emission colors & solve the Mystery Salt" },
+  "objective": { "km": "លាងលួសនីក្រូមជាមួយអាស៊ីត HCl សង្កេតពណ៌អណ្តាតភ្លើង និងប្រើកញ្ចក់កូបាល់ដើម្បីសម្គាល់ K⁺។", "en": "Clean the nichrome wire in HCl, observe characteristic emission spectra, and identify an unknown salt." },
+  "topics": ["flame test", "cations", "emission spectrum", "alkali metals"],
+  "tags": { "km": ["អណ្តាតភ្លើង", "អ៊ីយ៉ុងលោហៈ", "HCl", "គីមីវិទ្យា"], "en": ["flame test", "cations", "spectrum", "na", "cu", "k"] },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 15,
+  "prerequisites": [{ "km": "រចនាសម្ព័ន្ធអាតូម និងកម្រិតថាមពល", "en": "Atomic energy levels & electron excitation" }],
+  "apparatus": [
+    { "id": "bunsen", "name": { "km": "ចង្កៀងប៊ុនសែន", "en": "Bunsen Burner (Blue Flame)" } },
+    { "id": "wire", "name": { "km": "លួសនីក្រូម", "en": "Nichrome Wire Loop" } },
+    { "id": "hcl", "name": { "km": "អាស៊ីត HCl លាងលួស", "en": "Dilute HCl Wash" } },
+    { "id": "cobalt", "name": { "km": "កញ្ចក់ពណ៌ខៀវកូបាល់", "en": "Cobalt Blue Glass" } }
+  ],
+  "parameters": [],
+  "measuredQuantities": [
+    { "id": "wavelengthNm", "label": { "km": "ជំហានរលក λ", "en": "Emission λ" }, "symbol": "λ", "unit": "nm", "studentMeasured": true }
+  ],
+  "steps": [
+    { "id": "ft-1", "order": 1, "title": { "km": "លាងលួស និងដុតសាកល្បងអ៊ីយ៉ុង", "en": "Clean Wire & Test Metal Salts" }, "instruction": { "km": "ចុចលាងលួសក្នុង HCl រួចជ្រើសរើសអំបិល និងដាក់ចូលក្នុងអណ្តាតភ្លើងពណ៌ខៀវ។", "en": "Dip the wire in HCl first, pick a metal salt, and hold it in the hot blue Bunsen cone." }, "observe": { "km": "បើមិនលាងលួស Na⁺ នឹងបាំងពណ៌ K⁺! សាកប្រើកញ្ចក់កូបាល់ដើម្បីមើលពណ៌ស្វាយ។", "en": "Uncleaned Na⁺ residue masks K⁺ unless you view through Cobalt Blue Glass." } }
+  ],
+  "safetyRules": [],
+  "safetyNotes": [{ "km": "ត្រូវលាងលួសនីក្រូមក្នុង HCl រាល់ពេលប្តូរអំបិលថ្មី។", "en": "Always clean the nichrome loop in HCl between different salt samples." }],
+  "isFlagshipReady": true
+}

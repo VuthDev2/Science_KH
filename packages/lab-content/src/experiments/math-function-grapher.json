@@ -1,0 +1,93 @@
+{
+  "id": "math-function-grapher",
+  "slug": "function-grapher",
+  "subject": "math",
+  "gradeRange": [7, 12],
+  "grades": [7, 8, 9, 10, 11, 12],
+  "title": {
+    "km": "ក្រាបអនុគមន៍ និងគណិតវិទ្យាវិភាគ",
+    "en": "Function Grapher & Calculus Explorer"
+  },
+  "subtitle": {
+    "km": "គូសក្រាបអនុគមន៍លីនេអ៊ែរ ដឺក្រេទី២ ត្រីកោណមាត្រ បន្ទាត់ប៉ះ និងផ្ទៃក្រោមខ្សែកោង",
+    "en": "Plot linear, quadratic, and trig functions with tangent lines and area under curve"
+  },
+  "objective": {
+    "km": "សង្កេតឥទ្ធិពលនៃប៉ារ៉ាម៉ែត្រ a, b, c លើរូបរាងក្រាប មេគុណប្រាប់ទិសបន្ទាត់ប៉ះ និងអាំងតេក្រាលកំណត់។",
+    "en": "Explore how parameters a, b, c transform graphs, inspect tangent slopes, and measure area under curves."
+  },
+  "topics": ["function", "graph", "quadratic", "trigonometry", "tangent", "integral"],
+  "tags": {
+    "km": ["គូសក្រាប", "អនុគមន៍", "បន្ទាត់ប៉ះ", "ត្រីកោណមាត្រ", "ក្រាប"],
+    "en": ["plot", "plot a function", "graph", "function", "tangent", "integral"]
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 15,
+  "prerequisites": [
+    { "km": "តម្រុយអរតូណរម៉ាល់ (x, y)", "en": "Cartesian coordinate plane (x, y)" }
+  ],
+  "apparatus": [
+    { "id": "graph-canvas", "name": { "km": "ផ្ទាំងក្រាបអន្តរកម្ម", "en": "Interactive Graphing Canvas" } },
+    { "id": "tangent-probe", "name": { "km": "ឧបករណ៍វាស់បន្ទាត់ប៉ះ", "en": "Tangent Slope Probe" } }
+  ],
+  "parameters": [
+    {
+      "id": "a",
+      "label": { "km": "មេគុណ a", "en": "Parameter a" },
+      "unit": "",
+      "min": -5,
+      "max": 5,
+      "step": 0.25,
+      "defaultValue": 1,
+      "precision": 2
+    },
+    {
+      "id": "b",
+      "label": { "km": "មេគុណ b", "en": "Parameter b" },
+      "unit": "",
+      "min": -5,
+      "max": 5,
+      "step": 0.25,
+      "defaultValue": 0,
+      "precision": 2
+    },
+    {
+      "id": "c",
+      "label": { "km": "ចំនួនថេរ c", "en": "Constant c" },
+      "unit": "",
+      "min": -5,
+      "max": 5,
+      "step": 0.25,
+      "defaultValue": 0,
+      "precision": 2
+    }
+  ],
+  "measuredQuantities": [
+    {
+      "id": "tangentSlope",
+      "label": { "km": "មេគុណប្រាប់ទិសបន្ទាត់ប៉ះ", "en": "Tangent Slope" },
+      "symbol": "f'(x)",
+      "unit": "",
+      "studentMeasured": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "math-step-1",
+      "order": 1,
+      "title": { "km": "ផ្លាស់ប្តូរមេគុណ a", "en": "Vary Parameter a" },
+      "instruction": {
+        "km": "ទាញរំកិល a ពីវិជ្ជមានទៅអវិជ្ជមាន ហើយសង្កេតទិសបើកនៃប៉ារ៉ាបូល។",
+        "en": "Slide parameter a from positive to negative and observe the parabola's orientation."
+      },
+      "observe": {
+        "km": "ពេល a > 0 ខ្សែកោងបើកឡើងលើ; ពេល a < 0 បើកចុះក្រោម។",
+        "en": "When a > 0 the curve opens upward; when a < 0 it opens downward."
+      }
+    }
+  ],
+  "safetyRules": [],
+  "safetyNotes": [],
+  "isFlagshipReady": false,
+  "tryNextIds": ["phys-pendulum"]
+}

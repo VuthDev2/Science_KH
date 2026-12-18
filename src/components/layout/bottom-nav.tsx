@@ -1,5 +1,11 @@
 import { Link, useRouterState } from "@tanstack/react-router";
-import { Home, Compass, BookOpen, Trophy, UserRound } from "lucide-react";
+import {
+  NavHomeIcon,
+  NavCurriculumIcon,
+  NavLabsIcon,
+  NavExploreIcon,
+  NavProfileIcon,
+} from "./nav-icons";
 import { useProfile } from "@/lib/use-profile";
 import { triggerHapticSelection } from "@/lib/native-mobile";
 import { cn } from "@/lib/utils";
@@ -13,27 +19,27 @@ export function BottomNav() {
     {
       to: "/home",
       label: isKhmer ? "ទំព័រដើម" : "Home",
-      icon: Home,
+      icon: NavHomeIcon,
     },
     {
       to: "/lessons",
       label: isKhmer ? "រៀន" : "Learn",
-      icon: BookOpen,
+      icon: NavCurriculumIcon,
+    },
+    {
+      to: "/labs",
+      label: isKhmer ? "ពិសោធន៍" : "Labs",
+      icon: NavLabsIcon,
     },
     {
       to: "/explore",
       label: isKhmer ? "ស្វែងយល់" : "Explore",
-      icon: Compass,
-    },
-    {
-      to: "/leaderboard",
-      label: isKhmer ? "វឌ្ឍនភាព" : "Progress",
-      icon: Trophy,
+      icon: NavExploreIcon,
     },
     {
       to: "/profile",
       label: isKhmer ? "គណនី" : "Profile",
-      icon: UserRound,
+      icon: NavProfileIcon,
     },
   ];
 
@@ -45,10 +51,10 @@ export function BottomNav() {
         WebkitBackdropFilter: "blur(24px) saturate(180%)",
       }}
     >
-      {/* Specular Edge Highlight Gradient (Glass Top Bevel) */}
+      {/* Specular Edge Highlight (Flat crisp top bevel) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-gradient-to-r from-transparent via-white dark:via-white/25 to-transparent opacity-90"
+        className="pointer-events-none absolute inset-x-0 top-0 h-[1px] bg-slate-200/80 dark:bg-slate-800/80"
       />
 
       <ul className="mx-auto flex h-14 w-full max-w-md sm:max-w-lg md:max-w-xl lg:max-w-2xl items-center justify-around px-2">
@@ -87,11 +93,10 @@ export function BottomNav() {
                 <div className="relative z-10 transition-transform duration-200">
                   <Icon
                     className={cn(
-                      "h-5 w-5 transition-all duration-200",
-                      active
-                        ? "scale-105 stroke-[2.2] text-emerald-600 dark:text-emerald-400"
-                        : "stroke-[1.8] group-hover:scale-105"
+                      "h-5.5 w-5.5 transition-all duration-200",
+                      active ? "scale-105" : "opacity-85 group-hover:opacity-100 group-hover:scale-105"
                     )}
+                    active={active}
                   />
                 </div>
 

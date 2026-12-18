@@ -11,7 +11,6 @@ import {
   Landmark,
   Compass,
   ArrowRight,
-  Sparkles,
 } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import type { LandingCopy } from "./types";
@@ -153,7 +152,7 @@ export function CurriculumSection({ copy, isKhmer }: CurriculumSectionProps) {
         <ScrollReveal animation="fade-up" delay={180} duration={600}>
           <div className="text-center mb-8">
             <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-xs font-bold text-emerald-800 transition-all duration-300">
-              <Sparkles className="w-3.5 h-3.5 text-emerald-600" />
+              <BookOpen className="w-3.5 h-3.5 text-emerald-600" />
               <span>
                 {isKhmer
                   ? `កម្មវិធីសិក្សា MoEYS ថ្នាក់ទី ${selectedGrade} ${

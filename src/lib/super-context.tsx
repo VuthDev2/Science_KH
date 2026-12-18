@@ -2,13 +2,13 @@
 // ScienceKH — Super ScienceKH Subscription & Hearts Context
 // Modeled after Super Duolingo's iconic gamification & learning mechanics:
 //   1. Unlimited Hearts (❤️ ∞)
-//   2. AI Smart Mistake Vault (ធនាគារកែកំហុស)
+//   2. Smart Mistake Vault (ធនាគារកែកំហុសឆ្លាតវៃ)
 //   3. Unlimited Bac II Timed Exam Simulators
-//   4. Priority Kru Vuth Socratic AI Tutor
+//   4. Priority Kru Vuth Socratic STEM Mentor
 //   5. Holographic VIP Leaderboard Aura
 // ==============================================================================
 
-import { createContext, useContext, useState, useEffect, useCallback, type ReactNode } from "react";
+import { createContext, useContext, useState, useEffect, useCallback, useRef, type ReactNode } from "react";
 import { launchConfetti } from "@/lib/confetti";
 import { sounds } from "@/lib/sound-effects";
 import { toast } from "sonner";
@@ -22,6 +22,12 @@ export interface MistakeItem {
   promptEn: string;
   correctAnswerKm: string;
   correctAnswerEn: string;
+  optionsKm?: string[];
+  optionsEn?: string[];
+  selectedWrongKm?: string;
+  selectedWrongEn?: string;
+  whyWrongKm?: string;
+  whyWrongEn?: string;
   explanationKm: string;
   explanationEn: string;
   timestamp: number;
@@ -42,7 +48,6 @@ export interface SuperContextValue {
   activateSuper: (plan?: "monthly" | "annual") => void;
   cancelSuper: () => void;
   loseHeart: () => boolean;
-  refillHearts: () => void;
   recordMistake: (mistake: Omit<MistakeItem, "timestamp">) => void;
   resolveMistake: (id: string) => void;
 }
@@ -56,6 +61,14 @@ const STORAGE_KEYS = {
   MISTAKES: "sciencekh_mistake_vault",
   LAST_REFILL: "sciencekh_last_heart_refill",
 };
+
+function getTodayHeartDateKey(): string {
+  const now = new Date();
+  const y = now.getFullYear();
+  const m = String(now.getMonth() + 1).padStart(2, "0");
+  const d = String(now.getDate()).padStart(2, "0");
+  return `${y}-${m}-${d}`;
+}
 
 export function SuperProvider({ children }: { children: ReactNode }) {
   // 1. Subscription State (default to standard learning mode)
@@ -77,11 +90,18 @@ export function SuperProvider({ children }: { children: ReactNode }) {
     }
   });
 
-  // 2. Finite Hearts State (Standard 5 Hearts Gamification)
+  // 2. Finite Hearts State (Standard 5 Hearts Gamification — auto-resets daily, no manual refill)
   const maxHearts = 5;
   const [hearts, setHearts] = useState<number>(() => {
     if (typeof window === "undefined") return 5;
     try {
+      const today = getTodayHeartDateKey();
+      const lastResetDate = localStorage.getItem(STORAGE_KEYS.LAST_REFILL);
+      if (lastResetDate !== today) {
+        localStorage.setItem(STORAGE_KEYS.LAST_REFILL, today);
+        localStorage.setItem(STORAGE_KEYS.HEARTS, "5");
+        return 5;
+      }
       const saved = localStorage.getItem(STORAGE_KEYS.HEARTS);
       if (!saved || saved === "Infinity" || saved === "NaN") return 5;
       const parsed = parseInt(saved, 10);
@@ -105,6 +125,31 @@ export function SuperProvider({ children }: { children: ReactNode }) {
       return [];
     }
   });
+
+  // Automatically reset hearts to 5/5 whenever a new calendar day starts
+  useEffect(() => {
+    const checkDailyReset = () => {
+      try {
+        const today = getTodayHeartDateKey();
+        const lastResetDate = localStorage.getItem(STORAGE_KEYS.LAST_REFILL);
+        if (lastResetDate !== today) {
+          localStorage.setItem(STORAGE_KEYS.LAST_REFILL, today);
+          localStorage.setItem(STORAGE_KEYS.HEARTS, String(maxHearts));
+          setHearts(maxHearts);
+        }
+      } catch {
+        // ignore storage errors
+      }
+    };
+
+    checkDailyReset();
+    const interval = window.setInterval(checkDailyReset, 60_000);
+    window.addEventListener("focus", checkDailyReset);
+    return () => {
+      window.clearInterval(interval);
+      window.removeEventListener("focus", checkDailyReset);
+    };
+  }, [maxHearts]);
 
   // Sync state to local storage
   useEffect(() => {
@@ -159,20 +204,15 @@ export function SuperProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
-  const loseHeart = useCallback((): boolean => {
-    let currentHearts = 5;
-    setHearts((prev) => {
-      currentHearts = Math.max(0, prev - 1);
-      return currentHearts;
-    });
-    sounds.playHeartLost();
-    return currentHearts > 0;
-  }, []);
+  const heartsRef = useRef(hearts);
+  heartsRef.current = hearts;
 
-  const refillHearts = useCallback(() => {
-    setHearts(5);
-    sounds.playCorrect(3);
-    toast.success("បេះដូងត្រូវបានបំពេញពេញ 5/5 ឡើងវិញ! ❤️");
+  const loseHeart = useCallback((): boolean => {
+    const nextHearts = Math.max(0, heartsRef.current - 1);
+    heartsRef.current = nextHearts;
+    setHearts(nextHearts);
+    sounds.playHeartLost();
+    return nextHearts > 0;
   }, []);
 
   const recordMistake = useCallback((item: Omit<MistakeItem, "timestamp">) => {
@@ -186,8 +226,6 @@ export function SuperProvider({ children }: { children: ReactNode }) {
 
   const resolveMistake = useCallback((id: string) => {
     setMistakes((prev) => prev.filter((m) => m.id !== id));
-    // Reward student with 1 heart when resolving a mistake!
-    setHearts((prev) => (prev === Infinity ? Infinity : Math.min(5, prev + 1)));
     sounds.playCorrect(4);
   }, []);
 
@@ -208,7 +246,6 @@ export function SuperProvider({ children }: { children: ReactNode }) {
         activateSuper,
         cancelSuper,
         loseHeart,
-        refillHearts,
         recordMistake,
         resolveMistake,
       }}

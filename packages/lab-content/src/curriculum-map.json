@@ -1,0 +1,571 @@
+{
+  "grades": {
+    "7": {
+      "math": [
+        {
+          "unitId": "unit-g7-math-1",
+          "title": { "km": "ចំនួនគត់ និងចំនួនគត់រ៉ឺឡាទីប", "en": "Integers & Signed Numbers" },
+          "experimentIds": [],
+          "plannedIds": ["math-algebra-balance"]
+        },
+        {
+          "unitId": "unit-g7-math-4",
+          "title": { "km": "ធរណីមាត្រក្នុងប្លង់ និងសូលីត", "en": "Geometry & 3D Solids" },
+          "experimentIds": [],
+          "plannedIds": ["math-geometry-constructions"]
+        },
+        {
+          "unitId": "unit-g7-math-5",
+          "title": { "km": "ស្ថិតិ និងប្រូបាប", "en": "Statistics & Probability" },
+          "experimentIds": ["math-probability"]
+        }
+      ],
+      "physics": [
+        {
+          "unitId": "unit-g7-phys-1",
+          "title": { "km": "ការវាស់វែង ដង់ស៊ីតេ កម្លាំង និងម៉ាស៊ីនសាមញ្ញ", "en": "Measurement, Density, Forces & Simple Machines" },
+          "experimentIds": ["lab-density-displacement"],
+          "plannedIds": ["phys-measurement-si", "phys-simple-machines", "phys-hookes-law"]
+        },
+        {
+          "unitId": "unit-g7-phys-2",
+          "title": { "km": "សីតុណ្ហភាព កម្ដៅ និងការបញ្ជូនកម្ដៅ", "en": "Temperature, Heat & Heat Transfer" },
+          "experimentIds": [],
+          "plannedIds": ["phys-thermal-heat"]
+        },
+        {
+          "unitId": "unit-g7-phys-3",
+          "title": { "km": "អគ្គិសនីបឋម និងសម្ពាធ", "en": "Elementary Electricity & Pressure" },
+          "experimentIds": ["phys-circuits"],
+          "plannedIds": ["phys-pressure-pascal"]
+        }
+      ],
+      "chemistry": [
+        {
+          "unitId": "unit-g7-chem-1",
+          "title": { "km": "រូបធាតុ សម្ភារៈ ល្បាយ និងវិធីញែក", "en": "Matter, Mixtures & Separation" },
+          "experimentIds": [],
+          "plannedIds": ["chem-separation"]
+        },
+        {
+          "unitId": "unit-g7-chem-2",
+          "title": { "km": "ទឹក និងសូលុយស្យុង", "en": "Water & Solutions" },
+          "experimentIds": [],
+          "plannedIds": ["chem-solutions-dilution"]
+        },
+        {
+          "unitId": "unit-g7-chem-3",
+          "title": { "km": "ខ្យល់ និងអំពើឆេះ", "en": "Air & Combustion" },
+          "experimentIds": [],
+          "plannedIds": ["chem-gas-tests"]
+        }
+      ],
+      "biology": [
+        {
+          "unitId": "unit-g7-bio-1",
+          "title": { "km": "កោសិកា មីក្រូទស្សន៍ និងចំណាត់ថ្នាក់", "en": "Cells, Microscopy & Classification" },
+          "experimentIds": ["bio-microscope"]
+        },
+        {
+          "unitId": "unit-g7-bio-2",
+          "title": { "km": "សរីរាង្គរុក្ខជាតិ ផ្កា និងរស្មីសំយោគ", "en": "Plant Anatomy, Flowering & Photosynthesis" },
+          "experimentIds": [],
+          "plannedIds": ["bio-photosynthesis", "bio-flower-ecosystem"]
+        }
+      ],
+      "earth": [
+        {
+          "unitId": "unit-g7-earth-1",
+          "title": { "km": "ប្រព័ន្ធព្រះអាទិត្យ ចលនាផែនដី និងព្រះច័ន្ទ", "en": "Solar System, Earth Motion & Moon" },
+          "experimentIds": [],
+          "plannedIds": ["earth-solar-kepler"]
+        }
+      ]
+    },
+    "8": {
+      "math": [
+        {
+          "unitId": "unit-g8-math-3",
+          "title": { "km": "សមីការ វិសមីការ និងក្រាបបន្ទាត់", "en": "Equations, Inequalities & Linear Graphs" },
+          "experimentIds": ["math-function-grapher"]
+        },
+        {
+          "unitId": "unit-g8-math-4",
+          "title": { "km": "ធរណីមាត្រប្លង់ ពីតាក័រ និងរង្វង់", "en": "Plane Geometry, Pythagoras & Circles" },
+          "experimentIds": [],
+          "plannedIds": ["math-geometry-constructions"]
+        },
+        {
+          "unitId": "unit-g8-math-5",
+          "title": { "km": "ស្ថិតិ និងប្រូបាបគ្រឹះ", "en": "Statistics & Basic Probability" },
+          "experimentIds": ["math-probability"]
+        }
+      ],
+      "physics": [
+        {
+          "unitId": "unit-g8-phys-1",
+          "title": { "km": "ចលនាត្រង់ កម្លាំង និងនិចលភាព", "en": "Rectilinear Motion, Forces & Inertia" },
+          "experimentIds": ["lab-kinematics-motion"]
+        },
+        {
+          "unitId": "unit-g8-phys-2",
+          "title": { "km": "សម្ពាធ និងកម្លាំងអាកស៊ីម៉ែត", "en": "Pressure & Archimedes' Buoyancy" },
+          "experimentIds": ["lab-archimedes-buoyancy"],
+          "plannedIds": ["phys-pressure-pascal"]
+        },
+        {
+          "unitId": "unit-g8-phys-3",
+          "title": { "km": "កម្តៅ និងម៉ាញេទិច", "en": "Thermal Energy & Magnetism" },
+          "experimentIds": [],
+          "plannedIds": ["phys-calorimetry", "phys-electromagnetism"]
+        },
+        {
+          "unitId": "unit-g8-phys-4",
+          "title": { "km": "អគ្គិសនី និងសៀគ្វី", "en": "Electricity & Circuits" },
+          "experimentIds": ["phys-circuits"]
+        }
+      ],
+      "chemistry": [
+        {
+          "unitId": "unit-g8-chem-1",
+          "title": { "km": "អាតូម ម៉ូលេគុល និងតារាងខួប", "en": "Atoms, Molecules & Periodic Table" },
+          "experimentIds": [],
+          "plannedIds": ["chem-atom-bonding"]
+        },
+        {
+          "unitId": "unit-g8-chem-2",
+          "title": { "km": "ច្បាប់រក្សាម៉ាស និងតុល្យភាពសមីការ", "en": "Mass Conservation & Balancing Equations" },
+          "experimentIds": [],
+          "plannedIds": ["chem-mass-conservation"]
+        },
+        {
+          "unitId": "unit-g8-chem-3",
+          "title": { "km": "អុកស៊ីសែន និងអេឡិចត្រូលីសទឹក", "en": "Oxygen & Water Electrolysis" },
+          "experimentIds": [],
+          "plannedIds": ["chem-gas-tests", "chem-electrochemistry"]
+        },
+        {
+          "unitId": "unit-g8-chem-5",
+          "title": { "km": "អាស៊ីត បាស អំបិល និង pH", "en": "Acids, Bases, Salts & pH" },
+          "experimentIds": ["chem-titration"]
+        }
+      ],
+      "biology": [
+        {
+          "unitId": "unit-g8-bio-1",
+          "title": { "km": "បន្សាយ និងអូស្មូស", "en": "Diffusion & Osmosis" },
+          "experimentIds": ["bio-osmosis", "bio-microscope"]
+        },
+        {
+          "unitId": "unit-g8-bio-2",
+          "title": { "km": "អាហារូបត្ថម្ភ និងប្រព័ន្ធរំលាយអាហារ", "en": "Nutrition, Food Tests & Digestion" },
+          "experimentIds": [],
+          "plannedIds": ["bio-food-tests", "bio-enzymes"]
+        },
+        {
+          "unitId": "unit-g8-bio-4",
+          "title": { "km": "របត់ឈាម និងក្រុមឈាម", "en": "Circulation & Blood Groups" },
+          "experimentIds": [],
+          "plannedIds": ["bio-blood-typing"]
+        }
+      ],
+      "earth": [
+        {
+          "unitId": "unit-g8-earth-1",
+          "title": { "km": "ផ្លាកតិចតូនិច ភ្នំភ្លើង និងរញ្ជួយដី", "en": "Plate Tectonics, Volcanoes & Earthquakes" },
+          "experimentIds": [],
+          "plannedIds": ["earth-seismograph"]
+        },
+        {
+          "unitId": "unit-g8-earth-2",
+          "title": { "km": "សិលា រ៉ែ និងការសឹករិចរិល", "en": "Rocks, Minerals & Weathering" },
+          "experimentIds": [],
+          "plannedIds": ["earth-minerals-dating"]
+        }
+      ]
+    },
+    "9": {
+      "math": [
+        {
+          "unitId": "unit-g9-math-2",
+          "title": { "km": "សមីការបន្ទាត់ និងប្រព័ន្ធសមីការ", "en": "Linear Graphs & 2x2 Systems" },
+          "experimentIds": ["math-function-grapher"]
+        },
+        {
+          "unitId": "unit-g9-math-4",
+          "title": { "km": "ពីតាក័រ តាឡែស និងត្រីកោណដូចគ្នា", "en": "Pythagoras, Thales & Similar Triangles" },
+          "experimentIds": [],
+          "plannedIds": ["math-geometry-constructions"]
+        },
+        {
+          "unitId": "unit-g9-math-5",
+          "title": { "km": "រង្វង់ ត្រីកោណមាត្រ ស្ថិតិ និងប្រូបាប", "en": "Circles, Trigonometry, Statistics & Probability" },
+          "experimentIds": ["math-probability"],
+          "plannedIds": ["math-unit-circle-trig"]
+        }
+      ],
+      "physics": [
+        {
+          "unitId": "unit-g9-phys-1",
+          "title": { "km": "ម៉ូម៉ង់កម្លាំង និងទីប្រជុំទម្ងន់", "en": "Moments, Vectors & Center of Gravity" },
+          "experimentIds": [],
+          "plannedIds": ["phys-moments-torque"]
+        },
+        {
+          "unitId": "unit-g9-phys-2",
+          "title": { "km": "ម៉ាស៊ីនងាយ (ឃ្នាស់ រ៉ក ស្ពឺ)", "en": "Simple Machines" },
+          "experimentIds": [],
+          "plannedIds": ["phys-simple-machines"]
+        },
+        {
+          "unitId": "unit-g9-phys-3",
+          "title": { "km": "អគ្គិសនី ច្បាប់អូម និងសៀគ្វី", "en": "Electricity, Ohm's Law & Circuits" },
+          "experimentIds": ["phys-circuits", "lab-ohms-law-circuit"]
+        },
+        {
+          "unitId": "unit-g9-phys-4",
+          "title": { "km": "អេឡិចត្រូម៉ាញេទិច និងអាំងឌុចស្យុង", "en": "Electromagnetism & Induction" },
+          "experimentIds": [],
+          "plannedIds": ["phys-electromagnetism"]
+        },
+        {
+          "unitId": "unit-g9-phys-5",
+          "title": { "km": "អុបទិច ចំណាំងផ្លាត និងឡង់ទីស្តើង", "en": "Optics, Refraction & Thin Lenses" },
+          "experimentIds": ["lab-optics-thin-lens"],
+          "plannedIds": ["phys-snell-refraction"]
+        }
+      ],
+      "chemistry": [
+        {
+          "unitId": "unit-g9-chem-3",
+          "title": { "km": "អុកស៊ីត អាស៊ីត បាស និងអំបិល", "en": "Oxides, Acids, Bases & Salts" },
+          "experimentIds": ["chem-titration"]
+        },
+        {
+          "unitId": "unit-g9-chem-4",
+          "title": { "km": "លោហៈសកម្ម និងរេដុក", "en": "Metal Reactivity & Redox" },
+          "experimentIds": [],
+          "plannedIds": ["chem-metal-reactivity"]
+        }
+      ],
+      "biology": [
+        {
+          "unitId": "unit-g9-bio-1",
+          "title": { "km": "រស្មីសំយោគ និងដង្ហើមរុក្ខជាតិ", "en": "Photosynthesis & Plant Respiration" },
+          "experimentIds": ["bio-microscope"],
+          "plannedIds": ["bio-photosynthesis"]
+        },
+        {
+          "unitId": "unit-g9-bio-5",
+          "title": { "km": "ក្រូម៉ូសូម និងតំណពូជម៉ង់ដែល", "en": "Chromosomes & Mendelian Genetics" },
+          "experimentIds": ["lab-genetics-punnett"]
+        }
+      ]
+    },
+    "10": {
+      "math": [
+        {
+          "unitId": "unit-g10-math-3",
+          "title": { "km": "អនុគមន៍ដឺក្រេទី ២ និងប៉ារ៉ាបូល", "en": "Quadratic Functions & Parabolas" },
+          "experimentIds": ["math-function-grapher"]
+        },
+        {
+          "unitId": "unit-g10-math-4",
+          "title": { "km": "វ៉ិចទ័រក្នុងប្លង់ និងកូអរដោនេ", "en": "2D Vectors & Coordinates" },
+          "experimentIds": [],
+          "plannedIds": ["math-vectors-3d"]
+        },
+        {
+          "unitId": "unit-g10-math-5",
+          "title": { "km": "ត្រីកោណមាត្រកម្រិតខ្ពស់", "en": "Advanced Trigonometry" },
+          "experimentIds": [],
+          "plannedIds": ["math-unit-circle-trig"]
+        }
+      ],
+      "physics": [
+        {
+          "unitId": "unit-g10-phys-1",
+          "title": { "km": "រង្វាស់ SI និងស៊ីនេម៉ាទិច", "en": "SI Measurement & Linear Kinematics" },
+          "experimentIds": ["lab-kinematics-motion"],
+          "plannedIds": ["phys-measurement-si"]
+        },
+        {
+          "unitId": "unit-g10-phys-2",
+          "title": { "km": "ឌីណាមិច ច្បាប់ញូតុន និងកកិត", "en": "Dynamics, Newton's Laws & Friction" },
+          "experimentIds": ["phys-hookes-law"],
+          "plannedIds": ["phys-newtons-laws"]
+        },
+        {
+          "unitId": "unit-g10-phys-3",
+          "title": { "km": "ការងារ និងរក្សាថាមពលមេកានិច", "en": "Work & Mechanical Energy Conservation" },
+          "experimentIds": ["phys-pendulum"]
+        }
+      ],
+      "chemistry": [
+        {
+          "unitId": "unit-g10-chem-1",
+          "title": { "km": "អាតូម អ័រប៊ីតាល់ និងតារាងខួប", "en": "Atomic Structure, Orbitals & Periodic Table" },
+          "experimentIds": ["chem-flame-tests"],
+          "plannedIds": ["chem-atom-bonding"]
+        },
+        {
+          "unitId": "unit-g10-chem-3",
+          "title": { "km": "កំហាប់ម៉ូល និងរេដុក", "en": "Molar Solutions & Redox" },
+          "experimentIds": ["chem-reaction-rate"],
+          "plannedIds": ["chem-solutions-dilution"]
+        },
+        {
+          "unitId": "unit-g10-chem-4",
+          "title": { "km": "គីមីសរីរាង្គ និងអ៊ីដ្រូកាបូន", "en": "Organic Chemistry & Hydrocarbons" },
+          "experimentIds": [],
+          "plannedIds": ["chem-organic-tests"]
+        }
+      ],
+      "biology": [
+        {
+          "unitId": "unit-g10-bio-1",
+          "title": { "km": "គីមីជីវវិទ្យា និងអង់ស៊ីម", "en": "Biochemistry & Enzymes" },
+          "experimentIds": [],
+          "plannedIds": ["bio-food-tests", "bio-enzymes"]
+        },
+        {
+          "unitId": "unit-g10-bio-2",
+          "title": { "km": "កោសិកា និងការដោះដូរតាមភ្នាស", "en": "Cell Architecture & Membrane Transport" },
+          "experimentIds": ["bio-microscope", "bio-osmosis"]
+        }
+      ],
+      "ict": [
+        {
+          "unitId": "unit-g10-ict-2",
+          "title": { "km": "ការសរសេរកម្មវិធី Python និងក្បួនដោះស្រាយ", "en": "Python Programming & Algorithms" },
+          "experimentIds": [],
+          "plannedIds": ["ict-logic-coding"]
+        }
+      ]
+    },
+    "11": {
+      "math": [
+        {
+          "unitId": "unit-g11-math-1",
+          "title": { "km": "អនុគមន៍ត្រីកោណមាត្រ", "en": "Trigonometric Functions & Unit Circle" },
+          "experimentIds": ["math-function-grapher"],
+          "plannedIds": ["math-unit-circle-trig"]
+        },
+        {
+          "unitId": "unit-g11-math-3",
+          "title": { "km": "លីមីត និងដេរីវេនៃអនុគមន៍", "en": "Limits & Derivatives" },
+          "experimentIds": ["math-function-grapher"]
+        },
+        {
+          "unitId": "unit-g11-math-5",
+          "title": { "km": "បន្សំ និងប្រូបាប៊ីលីតេ", "en": "Combinatorics & Probability" },
+          "experimentIds": ["math-probability"]
+        }
+      ],
+      "physics": [
+        {
+          "unitId": "unit-g11-phys-1",
+          "title": { "km": "អគ្គិសនីស្ទាទិច និងកុងដង់សាទ័រ", "en": "Electrostatics & Capacitance" },
+          "experimentIds": [],
+          "plannedIds": ["phys-electrostatics"]
+        },
+        {
+          "unitId": "unit-g11-phys-2",
+          "title": { "km": "ចរន្តអគ្គិសនីជាប់ និងច្បាប់អូមសៀគ្វីបិទ", "en": "DC Circuits & Closed-Loop Ohm's Law" },
+          "experimentIds": ["phys-circuits"],
+          "plannedIds": ["phys-emf-internal-r"]
+        },
+        {
+          "unitId": "unit-g11-phys-3",
+          "title": { "km": "ដែនម៉ាញេទិច និងអាំងឌុចស្យុង", "en": "Magnetic Fields & Electromagnetic Induction" },
+          "experimentIds": ["phys-sound-resonance"],
+          "plannedIds": ["phys-electromagnetism"]
+        }
+      ],
+      "chemistry": [
+        {
+          "unitId": "unit-g11-chem-1",
+          "title": { "km": "ឧស្ម័នបរិសុទ្ធ PV = nRT", "en": "Ideal Gas Law PV = nRT" },
+          "experimentIds": ["lab-ideal-gas-pv"]
+        },
+        {
+          "unitId": "unit-g11-chem-2",
+          "title": { "km": "ស៊ីនេទិចគីមី និងសមតុល្យ", "en": "Chemical Kinetics & Equilibrium" },
+          "experimentIds": ["chem-reaction-rate"],
+          "plannedIds": ["chem-le-chatelier"]
+        },
+        {
+          "unitId": "unit-g11-chem-3",
+          "title": { "km": "អ៊ីដ្រូកាបួ និងសមាសធាតុមានអុកស៊ីសែន", "en": "Hydrocarbons & Oxygenated Organics" },
+          "experimentIds": [],
+          "plannedIds": ["chem-organic-tests"]
+        }
+      ],
+      "biology": [
+        {
+          "unitId": "unit-g11-bio-1",
+          "title": { "km": "រស្មីសំយោគ និងដង្ហើមកោសិកា", "en": "Photosynthesis & Cellular Respiration" },
+          "experimentIds": [],
+          "plannedIds": ["bio-photosynthesis", "bio-respiration"]
+        },
+        {
+          "unitId": "unit-g11-bio-3",
+          "title": { "km": "ប្រព័ន្ធដឹកជញ្ជូនក្នុងរុក្ខជាតិ", "en": "Plant Transport & Transpiration" },
+          "experimentIds": ["bio-stomata"],
+          "plannedIds": ["bio-transpiration"]
+        }
+      ],
+      "earth": [
+        {
+          "unitId": "unit-g11-earth-3",
+          "title": { "km": "វដ្តជីវគីមី និងការប្រែប្រួលអាកាសធាតុ", "en": "Biogeochemical Cycles & Climate Change" },
+          "experimentIds": [],
+          "plannedIds": ["earth-climate-ph"]
+        }
+      ]
+    },
+    "12": {
+      "math": [
+        {
+          "unitId": "unit-g12-math-1",
+          "title": { "km": "លីមីត និងភាពជាប់", "en": "Limits & Continuity" },
+          "experimentIds": ["math-function-grapher"]
+        },
+        {
+          "unitId": "unit-g12-math-2",
+          "title": { "km": "ដេរីវេ និងការសិក្សាអនុគមន៍", "en": "Derivatives & Curve Sketching" },
+          "experimentIds": ["math-function-grapher"]
+        },
+        {
+          "unitId": "unit-g12-math-3",
+          "title": { "km": "ព្រីមីទីវ និងអាំងតេក្រាល", "en": "Primitives & Definite Integrals" },
+          "experimentIds": ["math-function-grapher"]
+        },
+        {
+          "unitId": "unit-g12-math-4",
+          "title": { "km": "សមីការឌីផេរ៉ង់ស្យែល និងចំនួនកុំផ្លិច", "en": "Differential Equations & Complex Numbers" },
+          "experimentIds": [],
+          "plannedIds": ["math-complex-ode"]
+        },
+        {
+          "unitId": "unit-g12-math-6",
+          "title": { "km": "បន្សំ និងប្រូបាប៊ីលីតេ", "en": "Combinatorics & Probability" },
+          "experimentIds": ["math-probability"]
+        },
+        {
+          "unitId": "unit-g12-math-7",
+          "title": { "km": "ធរណីមាត្រក្នុងលំហ Oxyz", "en": "3D Analytic Geometry" },
+          "experimentIds": [],
+          "plannedIds": ["math-vectors-3d"]
+        },
+        {
+          "unitId": "unit-g12-math-8",
+          "title": { "km": "កោនិក (ប៉ារាបូល អេលីប អ៊ីពែបូល)", "en": "Conic Sections" },
+          "experimentIds": ["math-function-grapher"]
+        },
+        {
+          "unitId": "unit-g12-math-9",
+          "title": { "km": "ស្ថិតិពីរអថេរ និងបន្ទាត់តម្រែតម្រង់", "en": "Two-Variable Statistics & Linear Regression" },
+          "experimentIds": ["math-probability"]
+        }
+      ],
+      "physics": [
+        {
+          "unitId": "unit-g12-phys-1",
+          "title": { "km": "មេកានិច និងលំយោលសេរី", "en": "Mechanics & Simple Harmonic Motion" },
+          "experimentIds": ["phys-pendulum"]
+        },
+        {
+          "unitId": "unit-g12-phys-2",
+          "title": { "km": "រលកមេកានិច និងរលកសំឡេង", "en": "Mechanical Waves & Sound" },
+          "experimentIds": ["phys-sound-resonance", "phys-gas-laws"],
+          "plannedIds": ["phys-waves-sound"]
+        },
+        {
+          "unitId": "unit-g12-phys-3",
+          "title": { "km": "អគ្គិសនីឆ្លាស់ និងសៀគ្វី RLC", "en": "AC Circuits, RLC & Resonance" },
+          "experimentIds": ["phys-circuits"],
+          "plannedIds": ["phys-ac-rlc"]
+        },
+        {
+          "unitId": "unit-g12-phys-4",
+          "title": { "km": "អុបទិក និងរលកពន្លឺ", "en": "Optics, Thin Lenses & Double Slit" },
+          "experimentIds": ["lab-optics-thin-lens"],
+          "plannedIds": ["phys-snell-refraction", "phys-double-slit"]
+        },
+        {
+          "unitId": "unit-g12-phys-5",
+          "title": { "km": "រូបវិទ្យានុយក្លេអ៊ែរ និងកង់ទិច", "en": "Nuclear & Quantum Physics" },
+          "experimentIds": [],
+          "plannedIds": ["phys-quantum-nuclear"]
+        }
+      ],
+      "chemistry": [
+        {
+          "unitId": "unit-g12-chem-1",
+          "title": { "km": "ស៊ីនេទិចគីមី", "en": "Chemical Kinetics" },
+          "experimentIds": ["chem-reaction-rate"]
+        },
+        {
+          "unitId": "unit-g12-chem-2",
+          "title": { "km": "លំនឹងគីមី (Le Chatelier)", "en": "Chemical Equilibrium" },
+          "experimentIds": [],
+          "plannedIds": ["chem-le-chatelier"]
+        },
+        {
+          "unitId": "unit-g12-chem-3",
+          "title": { "km": "អាស៊ីត-បាស និងអត្រាកម្ម", "en": "Acids, Bases & Titration" },
+          "experimentIds": ["chem-titration"],
+          "plannedIds": ["chem-buffers"]
+        },
+        {
+          "unitId": "unit-g12-chem-4",
+          "title": { "km": "អេឡិចត្រូគីមី", "en": "Electrochemistry & Galvanic Cells" },
+          "experimentIds": [],
+          "plannedIds": ["chem-electrochemistry"]
+        },
+        {
+          "unitId": "unit-g12-chem-5",
+          "title": { "km": "គីមីសរីរាង្គ", "en": "Organic Chemistry" },
+          "experimentIds": ["chem-organic-ester"],
+          "plannedIds": ["chem-organic-tests"]
+        }
+      ],
+      "biology": [
+        {
+          "unitId": "unit-g12-bio-1",
+          "title": { "km": "ហ្សែនវិទ្យាម៉ូលេគុល (DNA/RNA)", "en": "Molecular Genetics (DNA & Protein Synthesis)" },
+          "experimentIds": ["bio-microscope", "bio-mitosis"],
+          "plannedIds": ["bio-dna-protein"]
+        },
+        {
+          "unitId": "unit-g12-bio-2",
+          "title": { "km": "តំណពូជម៉ង់ដែល", "en": "Mendelian Genetics" },
+          "experimentIds": ["bio-genetics"]
+        },
+        {
+          "unitId": "unit-g12-bio-3",
+          "title": { "km": "ប្រព័ន្ធការពាររាងកាយ", "en": "Immunology & Blood Typing" },
+          "experimentIds": [],
+          "plannedIds": ["bio-blood-typing"]
+        }
+      ],
+      "earth": [
+        {
+          "unitId": "unit-g12-earth-1",
+          "title": { "km": "ភូគព្ភសាស្ត្រ រញ្ជួយដី និងតារាសាស្ត្រ", "en": "Geology, Seismology & Astrophysics" },
+          "experimentIds": [],
+          "plannedIds": ["earth-seismograph", "earth-solar-kepler"]
+        }
+      ],
+      "ict": [
+        {
+          "unitId": "unit-g12-ict-1",
+          "title": { "km": "មូលដ្ឋានគ្រឹះសរសេរកម្មវិធី និង SQL", "en": "Programming & SQL Databases" },
+          "experimentIds": [],
+          "plannedIds": ["ict-logic-coding"]
+        }
+      ]
+    }
+  }
+}

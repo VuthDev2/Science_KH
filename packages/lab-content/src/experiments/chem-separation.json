@@ -1,0 +1,27 @@
+{
+  "id": "chem-separation",
+  "slug": "separation-of-mixtures",
+  "subject": "chemistry",
+  "gradeRange": [7, 8],
+  "grades": [7, 8],
+  "title": { "km": "ការញែកល្បាយ (ដែក ខ្សាច់ និងអំបិល)", "en": "Separation of Mixtures (Fe, Sand & Salt)" },
+  "subtitle": { "km": "ឆក់ដែក រំលាយអំបិល ច្រោះខ្សាច់ និងរំហួតយកក្រាមអំបិល", "en": "Magnet sweep, filtration & evaporation to separate Fe, SiO₂, and NaCl" },
+  "objective": { "km": "ញែកសមាសធាតុទាំង ៣ ចេញពីល្បាយដោយប្រើលក្ខណៈរូបផ្សេងគ្នា។", "en": "Separate iron filings, sand, and salt cleanly using magnetism, filtration, and evaporation." },
+  "topics": ["mixtures", "separation", "filtration", "evaporation", "magnetism"],
+  "tags": { "km": ["ល្បាយ", "ញែក", "ច្រោះ", "រំហួត", "ដែក"], "en": ["mixture", "separation", "filter", "evaporate", "magnet", "mix"] },
+  "difficulty": "beginner",
+  "estimatedMinutes": 15,
+  "prerequisites": [{ "km": "រូបធាតុ និងល្បាយ", "en": "Matter & mixtures" }],
+  "apparatus": [
+    { "id": "magnet", "name": { "km": "មេដែក", "en": "Bar Magnet" } },
+    { "id": "funnel", "name": { "km": "ជីឡាវច្រោះ", "en": "Filter Funnel" } },
+    { "id": "burner", "name": { "km": "ចង្កៀងអាល់កុល", "en": "Burner" } }
+  ],
+  "parameters": [],
+  "measuredQuantities": [{ "id": "saltCrystalsG", "label": { "km": "ម៉ាសអំបិលទទួលបាន", "en": "Recovered Salt" }, "symbol": "m_NaCl", "unit": "g", "studentMeasured": true }],
+  "steps": [{ "id": "sep-1", "order": 1, "title": { "km": "ឆក់ដែក -> រំលាយ -> ច្រោះ -> រំហួត", "en": "Magnet -> Dissolve -> Filter -> Evaporate" }, "instruction": { "km": "ចុចតាមលំដាប់ពីឆ្វេងទៅស្តាំលើតុពិសោធន៍។", "en": "Perform the 4 separation stations from left to right on the bench." }, "observe": { "km": "ប្រើភ្លើងតិចៗពេលរំហួតជិតស្ងួត។", "en": "Keep the flame gentle near dryness to prevent crystal spitting." } }],
+  "safetyRules": [],
+  "safetyNotes": [{ "km": "ពាក់វ៉ែនតាការពារពេលរំហួតអំបិល។", "en": "Wear safety goggles during evaporation; hot salt crystals can spit." }],
+  "isFlagshipReady": true,
+  "tryNextIds": ["phys-density", "earth-soil-permeability"]
+}

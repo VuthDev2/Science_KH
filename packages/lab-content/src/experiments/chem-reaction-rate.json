@@ -1,0 +1,23 @@
+{
+  "id": "chem-reaction-rate",
+  "slug": "reaction-rate-kinetics",
+  "subject": "chemistry",
+  "gradeRange": [10, 12],
+  "grades": [10, 11, 12],
+  "title": { "km": "ល្បឿនប្រតិកម្មគីមីតាមសីតុណ្ហភាព", "en": "Reaction Rate vs Temperature" },
+  "subtitle": { "km": "សង្កេតឥទ្ធិពលនៃសីតុណ្ហភាព និងកំហាប់លើល្បឿនប្រតិកម្ម", "en": "Observe how temperature and concentration accelerate reaction rates" },
+  "objective": { "km": "វាស់ពេលប្រតិកម្មតាមសីតុណ្ហភាព ដើម្បីផ្ទៀងផ្ទាត់ទ្រឹស្តីប៉ះទង្គិច។", "en": "Measure reaction speed across temperatures to verify collision theory." },
+  "topics": ["kinetics", "reaction rate", "temperature", "concentration"],
+  "tags": { "km": ["ល្បឿនប្រតិកម្ម", "សីតុណ្ហភាព", "លាយ", "គីមី"], "en": ["reaction", "rate", "temperature", "mix", "test"] },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 15,
+  "prerequisites": [{ "km": "កំហាប់ម៉ូល", "en": "Molarity" }],
+  "apparatus": [{ "id": "water-bath", "name": { "km": "អាងទឹកក្តៅ", "en": "Water Bath" } }],
+  "parameters": [{ "id": "temperatureC", "label": { "km": "សីតុណ្ហភាព T", "en": "Temperature T" }, "unit": "°C", "min": 10, "max": 70, "step": 5, "defaultValue": 25, "precision": 0 }],
+  "measuredQuantities": [{ "id": "rate", "label": { "km": "ល្បឿនប្រតិកម្ម", "en": "Reaction Rate" }, "symbol": "r", "unit": "M/s", "studentMeasured": true }],
+  "steps": [{ "id": "kin-1", "order": 1, "title": { "km": "ផ្លាស់ប្តូរសីតុណ្ហភាព", "en": "Vary Temperature" }, "instruction": { "km": "បង្កើន T ពី 20°C ដល់ 50°C។", "en": "Increase T from 20°C to 50°C." }, "observe": { "km": "ល្បឿនកើនឡើងយ៉ាងឆាប់រហ័ស។", "en": "Reaction rate rises exponentially." } }],
+  "safetyRules": [],
+  "safetyNotes": [{ "km": "ប្រយ័ត្នកំដៅពេលប្រើអាងទឹកក្តៅ។", "en": "Use tongs when handling heated flasks." }],
+  "isFlagshipReady": false,
+  "tryNextIds": ["chem-titration"]
+}

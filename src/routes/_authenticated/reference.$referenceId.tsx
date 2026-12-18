@@ -21,7 +21,6 @@ import {
   Share2,
   ExternalLink,
   BookOpen,
-  Sparkles,
   HelpCircle,
   ShieldCheck,
   Layers,
@@ -862,7 +861,7 @@ function ReferenceDetailPage() {
                     : "text-slate-500 hover:text-slate-900 dark:hover:text-white"
                 )}
               >
-                <Sparkles className="h-3.5 w-3.5 text-emerald-500" />
+                <Lightbulb className="h-3.5 w-3.5 text-emerald-500" />
                 <span>{isKhmer ? "គន្លឹះយល់ងាយ ScienceKH" : "Student-Friendly Guide"}</span>
               </button>
               <button
@@ -897,7 +896,7 @@ function ReferenceDetailPage() {
                 <div className="space-y-4">
                   <div className="p-4 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-emerald-900 dark:text-emerald-200">
                     <div className="flex items-center gap-2 font-bold mb-1 text-emerald-700 dark:text-emerald-300 text-xs">
-                      <Sparkles className="h-4 w-4" />
+                      <Lightbulb className="h-4 w-4" />
                       <span>{isKhmer ? "វិធីសាស្ត្រចងចាំបែបងាយយល់" : "Pedagogical Memory Trick"}</span>
                     </div>
                     <p className="text-sm leading-relaxed">

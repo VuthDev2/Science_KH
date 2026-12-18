@@ -1,0 +1,38 @@
+{
+  "acids": [
+    {
+      "id": "hcl",
+      "formula": "HCl",
+      "name": { "km": "អាស៊ីតក្លរីឌ្រីក (HCl)", "en": "Hydrochloric Acid (HCl)" },
+      "strong": true,
+      "ka": null
+    },
+    {
+      "id": "ch3cooh",
+      "formula": "CH₃COOH",
+      "name": { "km": "អាស៊ីតអាសេទិច (CH₃COOH)", "en": "Acetic Acid (CH₃COOH)" },
+      "strong": false,
+      "ka": 1.8e-5
+    }
+  ],
+  "indicators": [
+    {
+      "id": "phenolphthalein",
+      "name": { "km": "ផេណុលផ្តាលេអ៊ីន", "en": "Phenolphthalein" },
+      "lowPh": 8.2,
+      "highPh": 10.0,
+      "acidColor": "rgba(241, 245, 249, 0.55)",
+      "endpointColor": "rgba(244, 114, 182, 0.42)",
+      "baseColor": "rgba(219, 39, 119, 0.78)"
+    },
+    {
+      "id": "bromothymol-blue",
+      "name": { "km": "ប្រូម៉ូទីមុលខៀវ", "en": "Bromothymol Blue" },
+      "lowPh": 6.0,
+      "highPh": 7.6,
+      "acidColor": "rgba(250, 204, 21, 0.68)",
+      "endpointColor": "rgba(52, 211, 153, 0.62)",
+      "baseColor": "rgba(37, 99, 235, 0.72)"
+    }
+  ]
+}

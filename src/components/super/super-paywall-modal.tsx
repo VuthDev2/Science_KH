@@ -6,11 +6,9 @@
 
 import { useState } from "react";
 import {
-  Sparkles,
   Heart,
   Target,
   Zap,
-  Bot,
   Crown,
   Check,
   X,
@@ -75,7 +73,7 @@ export function SuperPaywallModal() {
             {/* Super Header Emblem */}
             <div className="text-center space-y-2 pt-2">
               <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-gradient-to-r from-emerald-500/20 via-cyan-500/20 to-purple-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-black tracking-widest uppercase shadow-sm">
-                <Sparkles className="h-3.5 w-3.5 fill-emerald-400 text-emerald-400 animate-spin" style={{ animationDuration: "6s" }} />
+                <Crown className="h-3.5 w-3.5 text-emerald-400" />
                 <span>SUPER SCIENCEKH</span>
               </div>
 
@@ -205,7 +203,7 @@ export function SuperPaywallModal() {
               onClick={handleStartUpgrade}
               className="w-full h-12 rounded-2xl bg-gradient-to-r from-emerald-500 via-teal-400 to-cyan-500 hover:from-emerald-400 hover:to-cyan-400 text-slate-950 font-black text-sm tracking-wide shadow-lg shadow-emerald-500/25 transition-all active:scale-98 gap-2"
             >
-              <Sparkles className="h-4 w-4 fill-slate-950" />
+              <Zap className="h-4 w-4 fill-slate-950" />
               <span>ដំឡើងទៅ SUPER ឥឡូវនេះ (Upgrade Now)</span>
               <ArrowRight className="h-4 w-4" />
             </Button>

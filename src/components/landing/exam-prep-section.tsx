@@ -2,6 +2,7 @@ import { GraduationCap, FileText, CheckCircle2, ArrowRight } from "lucide-react"
 import { Link } from "@tanstack/react-router";
 import type { LandingCopy } from "./types";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
+import { ScienceMascot } from "@/components/ui/science-mascot";
 
 interface ExamPrepSectionProps {
   copy: LandingCopy["examPrep"];
@@ -14,7 +15,7 @@ export function ExamPrepSection({ copy, isKhmer }: ExamPrepSectionProps) {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <ScrollReveal animation="fade-up" duration={600}>
-          <div className="text-center max-w-3xl mx-auto space-y-3 mb-10 sm:mb-14">
+          <div className="text-center max-w-3xl mx-auto space-y-3 mb-10 sm:mb-12">
             <span className="inline-block px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-semibold uppercase tracking-wider">
               {copy.badge}
             </span>
@@ -22,6 +23,40 @@ export function ExamPrepSection({ copy, isKhmer }: ExamPrepSectionProps) {
               {copy.title}
             </h2>
             <p className="text-slate-600 text-sm sm:text-base leading-relaxed">{copy.subtitle}</p>
+          </div>
+        </ScrollReveal>
+
+        {/* Minimalist Exam Mastery Visual Banner */}
+        <ScrollReveal animation="zoom-in" duration={650} className="max-w-5xl mx-auto mb-8 sm:mb-10">
+          <div className="group rounded-3xl border border-slate-200/80 bg-slate-50/70 p-4 sm:p-6 flex flex-col sm:flex-row items-center gap-5 sm:gap-8 hover:bg-white hover:shadow-lg transition-all duration-500">
+            <div className="w-36 sm:w-44 shrink-0 overflow-hidden rounded-2xl bg-white border border-slate-200/60 p-2">
+              <img
+                src="/images/landing/bacii-exam-mastery.png"
+                alt={copy.title}
+                loading="lazy"
+                className="w-full h-auto object-contain animate-float-gentle group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+            <div className="flex-1 text-center sm:text-left space-y-2">
+              <div className="inline-flex items-center gap-2">
+                <ScienceMascot
+                  pose="congrats"
+                  size="xs"
+                  interactive
+                  isKhmer={isKhmer}
+                  speechKm="ត្រៀមប្រឡងជាតិបាន ១០០%!"
+                  speechEn="Ready for Brevet & BacII!"
+                />
+                <span className="text-xs font-bold uppercase tracking-wider text-emerald-700">
+                  {isKhmer ? "វិញ្ញាសាផ្លូវការ MoEYS" : "Official MoEYS Exam Readiness"}
+                </span>
+              </div>
+              <p className="text-sm sm:text-base font-semibold text-slate-800 leading-relaxed">
+                {isKhmer
+                  ? "ហាត់ធ្វើវិញ្ញាសាប្រឡងសញ្ញាបត្រមធ្យមសិក្សាបឋមភូមិ (ឌីប្លូម) និងទុតិយភូមិ (បាក់ឌុប) ជាមួយការវិភាគចម្លើយលម្អិត។"
+                  : "Practice authentic Brevet (Grade 9) and BacII (Grade 12) past papers with step-by-step solutions and score tracking."}
+              </p>
+            </div>
           </div>
         </ScrollReveal>
 

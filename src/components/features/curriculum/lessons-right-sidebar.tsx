@@ -1,13 +1,12 @@
 // ==============================================================================
 // ScienceKH — Desktop Contextual Right Sidebar for Curriculum & Lessons
-// Displays subject mastery, quick unit jump index, and contextual AI Tutor launcher
+// Displays subject mastery, quick unit jump index, and contextual STEM Mentor launcher
 // ==============================================================================
 
 import { Link } from "@tanstack/react-router";
 import {
   BookOpen,
   GraduationCap,
-  Sparkles,
   CheckCircle2,
   ChevronRight,
   Calculator,

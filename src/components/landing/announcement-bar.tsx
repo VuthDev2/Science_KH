@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Sparkles, X, ArrowRight } from "lucide-react";
+import { GraduationCap, X, ArrowRight } from "lucide-react";
 import type { LandingCopy } from "./types";
 
 interface AnnouncementBarProps {
@@ -43,7 +43,7 @@ export function AnnouncementBar({ copy }: AnnouncementBarProps) {
       <div className="max-w-7xl mx-auto flex items-center justify-between gap-3">
         <div className="flex-1 flex items-center justify-center gap-2 flex-wrap text-center pr-6 sm:pr-0">
           <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-semibold text-xs border border-emerald-500/30">
-            <Sparkles className="w-3 h-3 text-emerald-400" aria-hidden="true" />
+            <GraduationCap className="w-3 h-3 text-emerald-400" aria-hidden="true" />
             {copy.badge}
           </span>
           <span className="text-slate-200 font-medium">{copy.text}</span>

@@ -33,7 +33,6 @@ import { cn } from "@/lib/utils";
 import { CURATED_MOEYS_LESSONS as MOEYS_BANK_LESSONS } from "@/lib/curated-lessons";
 import { sounds } from "@/lib/sound-effects";
 import { LearningPath, type LessonNode } from "@/components/learning-path";
-import { MoeysSyllabusView } from "@/components/features/curriculum/moeys-syllabus-view";
 import { groupLessonsIntoUnits } from "@/lib/curriculum/units";
 import { JsonLd } from "@/components/seo/json-ld";
 import { generateCourseSchema, generateBreadcrumbSchema } from "@/lib/seo/schema-generator";
@@ -215,7 +214,6 @@ function LessonsIndex() {
 
   const [q, setQ] = useState("");
   const [showGradeSheet, setShowGradeSheet] = useState(false);
-  const [viewMode, setViewMode] = useState<"path" | "syllabus">("path");
   const [streamFilter, setStreamFilter] = useState<"all" | "science" | "social">("all");
 
   // Student's profile grade (defaults to 12)
@@ -541,43 +539,6 @@ function LessonsIndex() {
                   <ChevronDown className="h-3 w-3 text-slate-400 shrink-0" />
                 </button>
 
-                {/* View Mode Toggle Pill (Learning Path vs MoEYS Syllabus) */}
-                <div className="inline-flex items-center p-0.5 rounded-full bg-slate-100 dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 shrink-0">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      sounds.playPop();
-                      setViewMode("path");
-                    }}
-                    className={cn(
-                      "px-2 py-1 rounded-full text-[11px] font-bold transition flex items-center gap-1 cursor-pointer",
-                      viewMode === "path"
-                        ? "bg-emerald-600 text-white shadow-xs font-black"
-                        : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
-                    )}
-                    title={isKhmer ? "គន្លងសិក្សា (Learning Path)" : "Learning Path"}
-                  >
-                    <Compass className="h-3 w-3" />
-                    <span>{isKhmer ? "គន្លង" : "Path"}</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      sounds.playPop();
-                      setViewMode("syllabus");
-                    }}
-                    className={cn(
-                      "px-2 py-1 rounded-full text-[11px] font-bold transition flex items-center gap-1 cursor-pointer",
-                      viewMode === "syllabus"
-                        ? "bg-emerald-600 text-white shadow-xs font-black"
-                        : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
-                    )}
-                    title={isKhmer ? "មាតិកាសៀវភៅពុម្ព MoEYS" : "Official Syllabus"}
-                  >
-                    <BookOpen className="h-3 w-3" />
-                    <span>{isKhmer ? "មាតិកា" : "Syllabus"}</span>
-                  </button>
-                </div>
               </div>
             </div>
 
@@ -672,41 +633,6 @@ function LessonsIndex() {
               )}
             </div>
 
-            {/* Desktop View Mode Toggle */}
-            <div className="flex items-center gap-1 p-1 rounded-2xl bg-white dark:bg-slate-900 border border-[#E5EAF0] dark:border-slate-800 shadow-2xs">
-              <button
-                type="button"
-                onClick={() => {
-                  sounds.playPop();
-                  setViewMode("path");
-                }}
-                className={cn(
-                  "px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer",
-                  viewMode === "path"
-                    ? "bg-emerald-600 text-white shadow-xs"
-                    : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
-                )}
-              >
-                <Compass className="h-3.5 w-3.5" />
-                <span>{isKhmer ? "គន្លងសិក្សា" : "Learning Path"}</span>
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  sounds.playPop();
-                  setViewMode("syllabus");
-                }}
-                className={cn(
-                  "px-3 py-1.5 rounded-xl text-xs font-bold transition flex items-center gap-1.5 cursor-pointer",
-                  viewMode === "syllabus"
-                    ? "bg-emerald-600 text-white shadow-xs"
-                    : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
-                )}
-              >
-                <BookOpen className="h-3.5 w-3.5" />
-                <span>{isKhmer ? "មាតិកាកម្មវិធីសិក្សា" : "Official Syllabus"}</span>
-              </button>
-            </div>
           </div>
 
           {/* Desktop Subject Filter Tabs */}
@@ -959,7 +885,7 @@ function LessonsIndex() {
                 })}
               </div>
             </div>
-          ) : viewMode === "path" ? (
+          ) : (
             /* ================================================================ */
             /* VIEW 2: AUTHENTIC DUOLINGO-STYLE WINDING STEPPING STONE PATHWAY   */
             /* ================================================================ */
@@ -972,22 +898,6 @@ function LessonsIndex() {
                 subjectTitle={isKhmer ? activeSubjectObj.name_km : activeSubjectObj.name_en}
                 subjectSlug={activeSubjectSlug}
                 grade={currentGrade}
-              />
-            </div>
-          ) : (
-            /* ================================================================ */
-            /* VIEW 3: OFFICIAL MOEYS SYLLABUS & TEXTBOOK CHAPTER VIEW          */
-            /* ================================================================ */
-            <div className="py-2">
-              <MoeysSyllabusView
-                unitsWithLessons={unitsWithLessons}
-                completedIds={completedIds}
-                inProgressIds={inProgressIds}
-                lang={isKhmer ? "km" : "en"}
-                grade={currentGrade}
-                subjectSlug={activeSubjectSlug}
-                subjectNameKm={activeSubjectObj.name_km}
-                subjectNameEn={activeSubjectObj.name_en}
               />
             </div>
           )}

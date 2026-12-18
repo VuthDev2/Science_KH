@@ -1,22 +1,28 @@
 // ==============================================================================
-// ScienceKH — AI Smart Mistake Vault Drawer (ធនាគារកែកំហុស AI)
+// ScienceKH — Smart Mistake Vault Drawer (ធនាគារកែកំហុសឆ្លាតវៃ)
 // Modeled after Super Duolingo's Practice Mistakes Hub
 // Students drill and master questions they missed until 100% mastery.
 // ==============================================================================
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import {
   Target,
   CheckCircle2,
   XCircle,
-  Sparkles,
   ArrowRight,
   BookOpen,
   X,
   Trophy,
   RotateCcw,
+  AlertCircle,
+  ChevronDown,
+  ChevronUp,
 } from "lucide-react";
 import { useSuper, type MistakeItem } from "@/lib/super-context";
+import {
+  analyzeWrongChoice,
+  deterministicShuffleOptions,
+} from "@/lib/curriculum/mistake-feedback";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { sounds } from "@/lib/sound-effects";
@@ -27,12 +33,39 @@ export function MistakeReviewDrawer() {
   const [activeMistakeIndex, setActiveMistakeIndex] = useState(0);
   const [selectedAnswer, setSelectedAnswer] = useState<string | null>(null);
   const [feedback, setFeedback] = useState<"correct" | "wrong" | null>(null);
-
-  if (!isMistakesDrawerOpen) return null;
+  const [showExplanation, setShowExplanation] = useState<boolean>(false);
 
   const currentMistake: MistakeItem | undefined = mistakes[activeMistakeIndex];
 
+  const practiceOptions = useMemo(() => {
+    if (!isMistakesDrawerOpen || !currentMistake) return [];
+    const baseOpts =
+      currentMistake.optionsKm && currentMistake.optionsKm.length >= 2
+        ? currentMistake.optionsKm
+        : [
+            currentMistake.correctAnswerKm,
+            ...(currentMistake.selectedWrongKm ? [currentMistake.selectedWrongKm] : []),
+          ];
+    return deterministicShuffleOptions(baseOpts, currentMistake.id);
+  }, [isMistakesDrawerOpen, currentMistake]);
+
+  const wrongAnalysis = useMemo(() => {
+    if (!isMistakesDrawerOpen || !currentMistake || feedback !== "wrong") return null;
+    return analyzeWrongChoice({
+      questionType: "concept_choice",
+      selectedTextKm: selectedAnswer || currentMistake.selectedWrongKm,
+      correctTextKm: currentMistake.correctAnswerKm,
+      explicitReasonKm: currentMistake.whyWrongKm,
+      explicitReasonEn: currentMistake.whyWrongEn,
+      fallbackExplanationKm: currentMistake.explanationKm,
+      fallbackExplanationEn: currentMistake.explanationEn,
+    });
+  }, [isMistakesDrawerOpen, currentMistake, feedback, selectedAnswer]);
+
+  if (!isMistakesDrawerOpen) return null;
+
   const handleSelectOption = (option: string) => {
+    if (feedback) return;
     sounds.playPop();
     setSelectedAnswer(option);
   };
@@ -50,6 +83,13 @@ export function MistakeReviewDrawer() {
     }
   };
 
+  const handleTryAgain = () => {
+    sounds.playPop();
+    setFeedback(null);
+    setSelectedAnswer(null);
+    setShowExplanation(false);
+  };
+
   const handleNext = () => {
     if (!currentMistake) return;
 
@@ -59,6 +99,7 @@ export function MistakeReviewDrawer() {
 
     setFeedback(null);
     setSelectedAnswer(null);
+    setShowExplanation(false);
 
     if (activeMistakeIndex >= mistakes.length - 1) {
       setActiveMistakeIndex(0);
@@ -141,49 +182,80 @@ export function MistakeReviewDrawer() {
 
             {/* Options */}
             <div className="space-y-2">
-              {[currentMistake.correctAnswerKm, "ជម្រើសផ្សេងទៀត ក (Alternative A)", "ជម្រើសផ្សេងទៀត ខ (Alternative B)"].map(
-                (opt, i) => (
-                  <button
-                    key={i}
-                    type="button"
-                    onClick={() => handleSelectOption(opt)}
-                    className={cn(
-                      "w-full p-3.5 rounded-xl border text-left text-xs font-medium transition active:scale-98 cursor-pointer flex items-center justify-between",
-                      selectedAnswer === opt
-                        ? "border-primary bg-primary/10 text-primary font-bold shadow-xs"
-                        : "border-border hover:bg-muted/60 text-foreground",
-                    )}
-                  >
-                    <span>{opt}</span>
-                    {selectedAnswer === opt && <CheckCircle2 className="h-4 w-4 text-primary shrink-0" />}
-                  </button>
-                ),
-              )}
+              {practiceOptions.map((opt, i) => (
+                <button
+                  key={i}
+                  type="button"
+                  disabled={Boolean(feedback)}
+                  onClick={() => handleSelectOption(opt)}
+                  className={cn(
+                    "w-full min-h-[44px] p-3.5 rounded-xl border text-left text-xs font-medium transition active:scale-98 cursor-pointer flex items-center justify-between leading-relaxed",
+                    selectedAnswer === opt
+                      ? feedback === "correct"
+                        ? "border-emerald-500 bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 font-bold"
+                        : feedback === "wrong"
+                          ? "border-red-500 bg-red-500/10 text-red-700 dark:text-red-300 font-bold"
+                          : "border-primary bg-primary/10 text-primary font-bold shadow-xs"
+                      : "border-border hover:bg-muted/60 text-foreground",
+                  )}
+                >
+                  <span>{opt}</span>
+                  {selectedAnswer === opt && <CheckCircle2 className="h-4 w-4 shrink-0" />}
+                </button>
+              ))}
             </div>
 
-            {/* Feedback Message */}
+            {/* Feedback Message: Instant Feedback + Why This Is Wrong + Show Explanation */}
             {feedback && (
               <div
                 className={cn(
-                  "p-3.5 rounded-xl text-xs font-semibold animate-in fade-in flex items-start gap-2",
+                  "p-3.5 rounded-xl text-xs animate-in fade-in space-y-2.5",
                   feedback === "correct"
                     ? "bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-400"
                     : "bg-red-500/10 border border-red-500/30 text-red-700 dark:text-red-400",
                 )}
               >
-                {feedback === "correct" ? (
-                  <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
-                ) : (
-                  <XCircle className="h-4 w-4 shrink-0 text-red-600" />
-                )}
-                <div>
-                  <div className="font-bold">
-                    {feedback === "correct" ? "ត្រឹមត្រូវណាស់! 🎉" : "នៅមិនទាន់ត្រឹមត្រូវទេ"}
-                  </div>
-                  <div className="mt-0.5 text-[11px] font-normal text-muted-foreground">
-                    {currentMistake.explanationKm}
+                <div className="flex items-start gap-2">
+                  {feedback === "correct" ? (
+                    <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600 mt-0.5" />
+                  ) : (
+                    <XCircle className="h-4 w-4 shrink-0 text-red-600 mt-0.5" />
+                  )}
+                  <div className="space-y-1">
+                    <div className="font-bold">
+                      {feedback === "correct" ? "ត្រឹមត្រូវណាស់! 🎉 (Correct!)" : "មិនទាន់ត្រឹមត្រូវទេ (Not quite right)"}
+                    </div>
+                    {feedback === "wrong" && wrongAnalysis && (
+                      <div className="flex items-start gap-1.5 text-[11px] font-medium text-red-800 dark:text-red-200 leading-relaxed">
+                        <AlertCircle className="h-3.5 w-3.5 shrink-0 mt-0.5" />
+                        <span>{wrongAnalysis.whyWrongKm}</span>
+                      </div>
+                    )}
                   </div>
                 </div>
+
+                {(currentMistake.explanationKm || currentMistake.explanationEn) && (
+                  <div className="pt-1 border-t border-current/15">
+                    <button
+                      type="button"
+                      onClick={() => setShowExplanation((p) => !p)}
+                      className="inline-flex items-center gap-1.5 text-[11px] font-bold underline underline-offset-2 cursor-pointer"
+                    >
+                      <BookOpen className="h-3.5 w-3.5" />
+                      <span>
+                        {showExplanation
+                          ? "លាក់ការពន្យល់ (Hide Explanation)"
+                          : "បង្ហាញការពន្យល់ (Show Explanation)"}
+                      </span>
+                      {showExplanation ? <ChevronUp className="h-3.5 w-3.5" /> : <ChevronDown className="h-3.5 w-3.5" />}
+                    </button>
+                    {showExplanation && (
+                      <div className="mt-2 rounded-lg bg-white/80 dark:bg-slate-900/80 p-2.5 text-[11px] text-slate-700 dark:text-slate-200 leading-relaxed">
+                        {currentMistake.explanationKm || currentMistake.explanationEn}
+                      </div>
+                    )}
+                  </div>
+                )}
               </div>
             )}
 
@@ -194,24 +266,37 @@ export function MistakeReviewDrawer() {
                   type="button"
                   disabled={!selectedAnswer}
                   onClick={handleVerify}
-                  className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-bold shadow-md"
+                  className="w-full min-h-[44px] bg-primary hover:bg-primary/90 text-primary-foreground font-bold shadow-md cursor-pointer"
                 >
                   ផ្ទៀងផ្ទាត់ចម្លើយ (Check Answer)
                 </Button>
               ) : (
-                <Button
-                  type="button"
-                  onClick={handleNext}
-                  className={cn(
-                    "w-full font-bold shadow-md gap-2",
-                    feedback === "correct"
-                      ? "bg-emerald-600 hover:bg-emerald-700 text-white"
-                      : "bg-slate-800 hover:bg-slate-900 text-white",
+                <div className="flex items-center gap-2">
+                  {feedback === "wrong" && (
+                    <Button
+                      type="button"
+                      variant="outline"
+                      onClick={handleTryAgain}
+                      className="flex-1 min-h-[44px] font-bold gap-1.5 cursor-pointer"
+                    >
+                      <RotateCcw className="h-4 w-4" />
+                      <span>សាកល្បងម្តងទៀត (Try Again)</span>
+                    </Button>
                   )}
-                >
-                  <span>បន្តបន្ទាប់ (Continue)</span>
-                  <ArrowRight className="h-4 w-4" />
-                </Button>
+                  <Button
+                    type="button"
+                    onClick={handleNext}
+                    className={cn(
+                      "flex-1 min-h-[44px] font-bold shadow-md gap-2 cursor-pointer",
+                      feedback === "correct"
+                        ? "bg-emerald-600 hover:bg-emerald-700 text-white"
+                        : "bg-slate-800 hover:bg-slate-900 text-white",
+                    )}
+                  >
+                    <span>បន្តបន្ទាប់ (Continue)</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </Button>
+                </div>
               )}
             </div>
           </div>

@@ -1,0 +1,156 @@
+// ==============================================================================
+// Grade 7 Physics — Per-Lesson Inline Concept Checks & Practice Exercises (18 Blocks)
+// ==============================================================================
+
+import { chk, ex, type LessonConceptCheck } from "./practice-builders";
+import type { PracticeExercise } from "./types";
+
+export const G7_PHYSICS_CONCEPT_CHECKS: Record<string, LessonConceptCheck> = {
+  "les-g7-phys-01": chk("cp01", "បំប្លែងខ្នាត៖ $1.5\\text{ kg} = ?\\text{ g}$ និង $400\\text{ cm} = ?\\text{ m}$", "Convert: $1.5\\text{ kg} = ?\\text{ g}$ and $400\\text{ cm} = ?\\text{ m}$",
+    [["1,500 g និង 4 m", "1,500 g and 4 m"], ["150 g និង 40 m", "150 g and 40 m"], ["1,500 g និង 40 m", "1,500 g and 40 m"], ["15 g និង 0.4 m", "15 g and 0.4 m"]],
+    "$1\\text{ kg} = 1{,}000\\text{ g}$ និង $1\\text{ m} = 100\\text{ cm}$។", "Multiply kg by 1000; divide cm by 100."),
+  "les-g7-phys-01-p1": chk("cp01p", "ស៊ីឡាំងទឹកដើម $25\\text{ mL}$ ដាក់កូនសោចូលឡើងដល់ $33\\text{ mL}$។ មាឌកូនសោស្មើប៉ុន្មាន?", "Water rises from 25 mL to 33 mL when a key is dropped in. Key volume?",
+    [["8 cm³", "8 cm³"], ["58 cm³", "58 cm³"], ["33 cm³", "33 cm³"], ["25 cm³", "25 cm³"]],
+    "$33 - 25 = 8\\text{ mL} = 8\\text{ cm}^3$។", "$V = 33 - 25 = 8\\text{ cm}^3$."),
+  "les-g7-phys-03": chk("cp03", "ដុំអង្គធាតុម៉ាស $m = 150\\text{ g}$, មាឌ $V = 50\\text{ cm}^3$។ រក $D$ និងថាតើអណ្តែតឬលិច?", "Object m = 150 g, V = 50 cm³. Density D and flotation?",
+    [["D = 3 g/cm³ (លិចក្នុងទឹក)", "D = 3 g/cm³ (Sinks)"], ["D = 0.33 g/cm³ (អណ្តែត)", "D = 0.33 g/cm³ (Floats)"], ["D = 100 g/cm³ (លិច)", "D = 100 g/cm³ (Sinks)"], ["D = 3 g/cm³ (អណ្តែត)", "D = 3 g/cm³ (Floats)"]],
+    "$D = 150 \\div 50 = 3\\text{ g/cm}^3 > 1$ (ទឹក) ដូច្នេះលិច។", "$D = 3\\text{ g/cm}^3 > 1$, so it sinks."),
+  "les-g7-phys-04": chk("cp04", "ម៉ាស $m = 6\\text{ kg}$ ($g = 10\\text{ N/kg}$) មានទម្ងន់ $P$ ប៉ុន្មានញូតុន?", "Mass 6 kg (g = 10 N/kg) has what weight P?",
+    [["60 N", "60 N"], ["0.6 N", "0.6 N"], ["16 N", "16 N"], ["6 N", "6 N"]],
+    "$P = m \\cdot g = 6 \\times 10 = 60\\text{ N}$។", "$P = 6 \\times 10 = 60\\text{ N}$."),
+  "les-g7-phys-04-p1": chk("cp04p", "ទាញទៅស្តាំ $35\\text{ N}$ និងកម្លាំងកកិតទៅឆ្វេង $10\\text{ N}$។ កម្លាំងផ្គួប?", "Pull right 35 N against 10 N friction left. Net force?",
+    [["25 N ទៅស្តាំ", "25 N right"], ["45 N ទៅស្តាំ", "45 N right"], ["25 N ទៅឆ្វេង", "25 N left"], ["3.5 N", "3.5 N"]],
+    "$35 - 10 = 25\\text{ N}$ ទៅស្តាំ។", "$35 - 10 = 25\\text{ N}$ right."),
+  "les-g7-phys-02": chk("cp02", "ឃ្នាស់លំនឹង $F_1 = 20\\text{ N}, d_1 = 2\\text{ m}, d_2 = 0.5\\text{ m}$។ រក $F_2$៖", "Balanced lever: F₁ = 20 N, d₁ = 2 m, d₂ = 0.5 m. Find F₂:",
+    [["80 N", "80 N"], ["5 N", "5 N"], ["40 N", "40 N"], ["20 N", "20 N"]],
+    "$F_2 = (20 \\times 2) \\div 0.5 = 80\\text{ N}$។", "$F_2 = 40 / 0.5 = 80\\text{ N}$."),
+  "les-g7-phys-02-p1": chk("cp02p", "លើកវត្ថុ $100\\text{ N}$ ដោយប្រើរ៉កចល័ត ១ ត្រូវការកម្លាំងប៉ុន្មាន?", "Force to lift 100 N with 1 movable pulley?",
+    [["50 N", "50 N"], ["100 N", "100 N"], ["200 N", "200 N"], ["25 N", "25 N"]],
+    "រ៉កចល័តបន្ថយកម្លាំងពាក់កណ្តាល ($100 \\div 2 = 50\\text{ N}$)។", "$F = 100/2 = 50\\text{ N}$."),
+  "les-g7-phys-u1-exam": chk("cpu1", "វត្ថុម៉ាស $40\\text{ g}$ មាឌ $80\\text{ cm}^3$ អណ្តែត ឬលិចក្នុងទឹក?", "Object m = 40 g, V = 80 cm³ floats or sinks in water?",
+    [["អណ្តែត (D = 0.5 g/cm³)", "Floats (D = 0.5 g/cm³)"], ["លិច (D = 0.5 g/cm³)", "Sinks (D = 0.5 g/cm³)"], ["អណ្តែត (D = 2 g/cm³)", "Floats (D = 2 g/cm³)"], ["លិច (D = 2 g/cm³)", "Sinks (D = 2 g/cm³)"]],
+    "$D = 40/80 = 0.5 < 1 \\implies$ អណ្តែត។", "$D = 0.5 < 1$, floats."),
+  "les-g7-phys-06": chk("cp06", "បម្លែង $0^\\circ\\text{C}$ ទៅជា កែលវិន (K) និង $^\\circ\\text{F}$៖", "Convert 0°C to Kelvin and Fahrenheit:",
+    [["273 K និង 32°F", "273 K and 32°F"], ["273 K និង 0°F", "273 K and 0°F"], ["0 K និង 32°F", "0 K and 32°F"], ["373 K និង 212°F", "373 K and 212°F"]],
+    "$0 + 273 = 273\\text{ K}$ និង $1.8(0)+32 = 32^\\circ\\text{F}$។", "$0 + 273 = 273\\text{ K}$; $32^\\circ\\text{F}$."),
+  "les-g7-phys-05": chk("cp05", "រវាង សូលីត រាវ និងឧស្ម័ន តើមួយណារីកមាឌខ្លាំងជាងគេពេលត្រូវកម្ដៅ?", "Which state expands the most when heated equally?",
+    [["ឧស្ម័ន", "Gases"], ["អង្គធាតុរាវ", "Liquids"], ["អង្គធាតុរឹង", "Solids"], ["ស្មើគ្នា", "Equal"]],
+    "ឧស្ម័នរីកមាឌខ្លាំងជាងគេ (ឧស្ម័ន > រាវ > រឹង)។", "Gases > Liquids > Solids."),
+  "les-g7-phys-07": chk("cp07", "កម្ដៅព្រះអាទិត្យមកដល់ផែនដីតាមរបៀបបញ្ជូនកម្ដៅណា?", "Solar heat reaches Earth across empty space via:",
+    [["រស្មីកម្ដៅ (Radiation)", "Radiation"], ["ចម្លងកម្ដៅ", "Conduction"], ["របនកម្ដៅ", "Convection"], ["រំហួត", "Evaporation"]],
+    "រស្មីកម្ដៅឆ្លងសុញ្ញាកាសបានដោយគ្មានមជ្ឈដ្ឋាន។", "Radiation needs no medium."),
+  "les-g7-phys-07-p1": chk("cp07p", "បម្លែង $300\\text{ K}$ ទៅជា $^\\circ\\text{C}$៖", "Convert 300 K to °C:",
+    [["27°C", "27°C"], ["573°C", "573°C"], ["30°C", "30°C"], ["0°C", "0°C"]],
+    "$300 - 273 = 27^\\circ\\text{C}$។", "$300 - 273 = 27^\\circ\\text{C}$."),
+  "les-g7-phys-u2-exam": chk("cpu2", "នៅពេលអង្គធាតុរាវក្តៅរីកមាឌ តើដង់ស៊ីតេរបស់វាប្រែប្រួលយ៉ាងណា?", "When a liquid expands upon heating, its density:",
+    [["ថយចុះ", "Decreases"], ["កើនឡើង", "Increases"], ["នៅថេរ", "Stays constant"], ["ស្មើសូន្យ", "Becomes zero"]],
+    "$m$ ថេរ តែ $V$ កើន $\\implies D = m/V$ ថយចុះ។", "Volume grows with same mass, so density drops."),
+  "les-g7-phys-08": chk("cp08", "វ៉ុលម៉ែត្រ (Voltmeter) ត្រូវតភ្ជាប់ក្នុងសៀគ្វីតាមរបៀបណា?", "How must a voltmeter be wired across a component?",
+    [["តជាខ្នែង (Parallel)", "In parallel"], ["តជាស៊េរី (Series)", "In series"], ["មិនបាច់តខ្សែ", "Unconnected"], ["តជំនួសថ្មពិល", "Replacing the battery"]],
+    "វ៉ុលម៉ែត្រតជាខ្នែង; អំពែម៉ែត្រតជាស៊េរី។", "Voltmeters connect in parallel."),
+  "les-g7-phys-08-p1": chk("cp08p", "រេស៊ីស្ត័រ $R = 8\\ \\Omega$ មានចរន្ត $I = 0.5\\text{ A}$។ រកតង់ស្យុង $U$៖", "R = 8 Ω carrying I = 0.5 A. Voltage U?",
+    [["4 V", "4 V"], ["16 V", "16 V"], ["8.5 V", "8.5 V"], ["0.06 V", "0.06 V"]],
+    "$U = R \\cdot I = 8 \\times 0.5 = 4\\text{ V}$។", "$U = 8 \\times 0.5 = 4\\text{ V}$."),
+  "les-g7-phys-09": chk("cp09", "កម្លាំង $F = 100\\text{ N}$ សង្កត់លើផ្ទៃ $S = 0.25\\text{ m}^2$។ គណនាសម្ពាធ $P$៖", "Force 100 N on area 0.25 m². Pressure P?",
+    [["400 Pa", "400 Pa"], ["25 Pa", "25 Pa"], ["100 Pa", "100 Pa"], ["40 Pa", "40 Pa"]],
+    "$P = 100 \\div 0.25 = 400\\text{ Pa}$។", "$P = 100 / 0.25 = 400\\text{ Pa}$."),
+  "les-g7-phys-09-p1": chk("cp09p", "បើផ្ទៃប៉ះ $S$ ថយចុះពាក់កណ្តាល ដោយកម្លាំង $F$ នៅដដែល តើសម្ពាធ $P$ យ៉ាងណា?", "If contact area S halves with constant force F, pressure P:",
+    [["កើនឡើង ២ ដង", "Doubles"], ["ថយចុះពាក់កណ្តាល", "Halves"], ["នៅដដែល", "Stays same"], ["ថយ ៤ ដង", "Drops 4x"]],
+    "សម្ពាធ $P = F/S$ ច្រាសនឹងផ្ទៃប៉ះ $S$។", "Pressure varies inversely with area."),
+  "les-g7-phys-u3-exam": chk("cpu3", "អំពូល $R = 20\\ \\Omega$ ប្រើជាមួយថ្មពិល $U = 10\\text{ V}$។ គណនាចរន្ត $I$៖", "A 20 Ω bulb on a 10 V supply. Current I?",
+    [["0.5 A", "0.5 A"], ["2 A", "2 A"], ["200 A", "200 A"], ["10 A", "10 A"]],
+    "$I = U / R = 10 / 20 = 0.5\\text{ A}$។", "$I = 10/20 = 0.5\\text{ A}$."),
+};
+
+export const G7_PHYSICS_PRACTICE_EXERCISES: Record<string, PracticeExercise[]> = {
+  "les-g7-phys-01": [
+    ex("ex-p01-1", "លំហាត់ ៖ បម្លែងខ្នាត SI និងវាស់មាឌ", "Drill: SI & Volume Displacement",
+      "ស៊ីឡាំងក្រិតមានទឹក $35\\text{ mL}$។ ដាក់កូនឃ្លីដែកចូល ទឹកឡើងដល់ $55\\text{ mL}$។ គណនាមាឌកូនឃ្លី៖", "Water rises from 35 mL to 55 mL. Steel marble volume?",
+      "V = V_2 - V_1",
+      [["20 cm³", "20 cm³"], ["90 cm³", "90 cm³"], ["35 cm³", "35 cm³"], ["55 cm³", "55 cm³"]],
+      "$V = 55 - 35 = 20\\text{ mL} = 20\\text{ cm}^3$។", "$V = 55 - 35 = 20\\text{ cm}^3$.",
+      "1 mL = 1 cm³ ជានិច្ច!"),
+  ],
+  "les-g7-phys-02": [
+    ex("ex-p02-1", "លំហាត់ ៖ ច្បាប់លំនឹងឃ្នាស់", "Drill: Lever Equilibrium",
+      "ឃ្នាស់លំនឹង $F_1 = 25\\text{ N}, d_1 = 1.6\\text{ m}, d_2 = 0.4\\text{ m}$។ រកទម្ងន់ $F_2$៖", "Lever: F₁ = 25 N, d₁ = 1.6 m, d₂ = 0.4 m. Load F₂?",
+      "F_1 \\cdot d_1 = F_2 \\cdot d_2",
+      [["100 N", "100 N"], ["40 N", "40 N"], ["6.25 N", "6.25 N"], ["62.5 N", "62.5 N"]],
+      "$F_2 = \\frac{25 \\times 1.6}{0.4} = \\frac{40}{0.4} = 100\\text{ N}$។", "$F_2 = 40 / 0.4 = 100\\text{ N}$.",
+      "ផលគុណកម្លាំង × ដៃឃ្នាស់ទាំងសងខាងត្រូវស្មើគ្នា!"),
+  ],
+  "les-g7-phys-03": [
+    ex("ex-p03-1", "លំហាត់ ៖ គណនាម៉ាសមាឌ (ដង់ស៊ីតេ)", "Drill: Density D = m / V",
+      "ដុំលោហៈម៉ាស $m = 270\\text{ g}$ និងមាឌ $V = 100\\text{ cm}^3$។ រក $D$ និងថាតើអណ្តែតឬលិច?", "Metal block: m = 270 g, V = 100 cm³. Density & flotation?",
+      "D = \\frac{m}{V}",
+      [["D = 2.7 g/cm³ (លិចក្នុងទឹក)", "D = 2.7 g/cm³ (Sinks)"], ["D = 2.7 g/cm³ (អណ្តែត)", "D = 2.7 g/cm³ (Floats)"], ["D = 0.37 g/cm³ (អណ្តែត)", "D = 0.37 g/cm³ (Floats)"], ["D = 27 g/cm³ (លិច)", "D = 27 g/cm³ (Sinks)"]],
+      "$D = 270 / 100 = 2.7\\text{ g/cm}^3 > 1\\text{ g/cm}^3$ ដូច្នេះ **លិចក្នុងទឹក**។", "$D = 2.7 > 1\\text{ g/cm}^3$, sinks.",
+      "ដង់ស៊ីតេទឹកសុទ្ធ = 1 g/cm³ = 1,000 kg/m³!"),
+  ],
+  "les-g7-phys-04": [
+    ex("ex-p04-1", "លំហាត់ ៖ ទម្ងន់ និងកម្លាំងផ្គួប", "Drill: Weight & Net Force",
+      "រទេះម៉ាស $10\\text{ kg}$ ត្រូវគេរុញទៅមុខ $70\\text{ N}$ និងមានកកិតប្រឆាំង $20\\text{ N}$។ រកទម្ងន់ $P$ ($g=10$) និងកម្លាំងផ្គួបផ្ដេក៖", "A 10 kg cart is pushed 70 N forward with 20 N friction. Find weight P (g=10) & horizontal net force:",
+      "P = m\\cdot g, \\quad F_{\\text{net}} = F_1 - f",
+      [["P = 100 N, F = 50 N", "P = 100 N, F = 50 N"], ["P = 100 N, F = 90 N", "P = 100 N, F = 90 N"], ["P = 10 N, F = 50 N", "P = 10 N, F = 50 N"], ["P = 50 N, F = 100 N", "P = 50 N, F = 100 N"]],
+      "$P = 10 \\times 10 = 100\\text{ N}$ និង $F_{\\text{ផ្គួប}} = 70 - 20 = 50\\text{ N}$។", "$P = 100\\text{ N}$; $F_{\\text{net}} = 50\\text{ N}$.",
+      "កម្លាំងទំនាញឈរចុះក្រោម $P=m\\cdot g$, ឯកម្លាំងផ្គួបផ្ដេកដកកកិតចេញ!"),
+  ],
+  "les-g7-phys-05": [
+    ex("ex-p05-1", "លំហាត់ ៖ ការរីកមាឌដោយកម្ដៅ", "Drill: Thermal Expansion",
+      "ហេតុអ្វីទើបកែវក្រាស់ងាយប្រេះបែកនៅពេលចាក់ទឹកពុះចូលភ្លាមៗ?", "Why can thick glass crack when boiling water is poured in suddenly?",
+      "\\text{ផ្ទៃខាងក្នុងក្តៅរីកមាឌមុនផ្ទៃខាងក្រៅ}",
+      [["ផ្ទៃខាងក្នុងរីកមាឌលឿនជាងផ្ទៃខាងក្រៅបង្កកម្លាំងទាញផ្តាច់", "Inner wall expands faster than outer wall causing stress"], ["ទឹកពុះធ្ងន់ពេក", "Boiling water is too heavy"], ["កែវរួមមាឌពេលក្តៅ", "Glass shrinks when hot"], ["សម្ពាធបរិយាកាសចុះខ្សោយ", "Air pressure drops"]],
+      "កែវចម្លងកម្ដៅយឺត ធ្វើឱ្យស្រទាប់ក្នុងក្តៅរីកមាឌមុនស្រទាប់ក្រៅដែលនៅត្រជាក់។", "Uneven thermal expansion creates internal stress.",
+      "កែវជាអ៊ីសូឡង់កម្ដៅ ចម្លងកម្ដៅយឺត!"),
+  ],
+  "les-g7-phys-06": [
+    ex("ex-p06-1", "លំហាត់ ៖ បម្លែង °C, K និង °F", "Drill: Temperature Scales",
+      "បម្លែង $40^\\circ\\text{C}$ ទៅជា កែលវិន ($K$) និង ហ្វារ៉ិនហៃ ($^\\circ\\text{F}$)៖", "Convert 40°C to Kelvin and Fahrenheit:",
+      "T = t + 273, \\quad t_{\\text{F}} = 1.8 t + 32",
+      [["313 K និង 104°F", "313 K and 104°F"], ["233 K និង 104°F", "233 K and 104°F"], ["313 K និង 72°F", "313 K and 72°F"], ["273 K និង 140°F", "273 K and 140°F"]],
+      "$40 + 273 = 313\\text{ K}$ និង $1.8(40) + 32 = 72 + 32 = 104^\\circ\\text{F}$។", "$313\\text{ K}$ and $104^\\circ\\text{F}$.",
+      "គុណ $1.8$ មុនបូក $32$!"),
+  ],
+  "les-g7-phys-07": [
+    ex("ex-p07-1", "លំហាត់ ៖ របៀបបញ្ជូនកម្ដៅទាំង ៣", "Drill: Heat Transfer",
+      "ដាំទឹកក្នុងឆ្នាំងដែកលើចង្ក្រានភ្លើង៖ កម្ដៅឆ្លងបាតឆ្នាំងដោយ _____, ទឹកពុះវិលក្នុងឆ្នាំងដោយ _____ ៖", "Heating water in a pot: heat passes metal base by ___, water circulates by ___:",
+      "\\text{រឹង} = \\text{ចម្លង}, \\quad \\text{រាវ} = \\text{របន}",
+      [["ចម្លងកម្ដៅ និង របនកម្ដៅ", "Conduction and Convection"], ["របនកម្ដៅ និង ចម្លងកម្ដៅ", "Convection and Conduction"], ["រស្មីកម្ដៅ និង ចម្លង", "Radiation and Conduction"], ["ចម្លង និង ចម្លង", "Conduction and Conduction"]],
+      "បាតដែករឹងប្រើ **ចម្លងកម្ដៅ**, ទឹករាវប្រើ **របនកម្ដៅ**។", "Metal base = conduction; boiling water = convection.",
+      "រឹង $\\to$ ចម្លង; រាវ/ឧស្ម័ន $\\to$ របន; លំហ $\\to$ រស្មី!"),
+  ],
+  "les-g7-phys-08": [
+    ex("ex-p08-1", "លំហាត់ ៖ ច្បាប់អូម U = R·I", "Drill: Ohm's Law",
+      "រេស៊ីស្ត័រ $R = 25\\ \\Omega$ មានចរន្ត $I = 0.4\\text{ A}$ ឆ្លងកាត់។ គណនាតង់ស្យុង $U$៖", "A 25 Ω resistor carries 0.4 A. Voltage U?",
+      "U = R \\cdot I",
+      [["10 V", "10 V"], ["62.5 V", "62.5 V"], ["25.4 V", "25.4 V"], ["4 V", "4 V"]],
+      "$U = 25 \\times 0.4 = 10\\text{ V}$។", "$U = 10\\text{ V}$.",
+      "U = R·I; I = U/R; R = U/I!"),
+  ],
+  "les-g7-phys-09": [
+    ex("ex-p09-1", "លំហាត់ ៖ គណនាសម្ពាធ P = F / S", "Drill: Pressure P = F / S",
+      "កម្លាំង $F = 600\\text{ N}$ សង្កត់លើផ្ទៃ $S = 0.03\\text{ m}^2$។ គណនាសម្ពាធ $P$៖", "Force 600 N on area 0.03 m². Pressure P?",
+      "P = \\frac{F}{S}",
+      [["20,000 Pa (20 kPa)", "20,000 Pa (20 kPa)"], ["18 Pa", "18 Pa"], ["2,000 Pa", "2,000 Pa"], ["180,000 Pa", "180,000 Pa"]],
+      "$P = \\frac{600}{0.03} = 20{,}000\\text{ Pa} = 20\\text{ kPa}$។", "$P = 20{,}000\\text{ Pa}$.",
+      "1 Pa = 1 N/m², 1 kPa = 1,000 Pa!"),
+  ],
+};
+
+const PHYS_LINKED: Record<string, string> = {
+  "les-g7-phys-01-p1": "les-g7-phys-03",
+  "les-g7-phys-04-p1": "les-g7-phys-04",
+  "les-g7-phys-02-p1": "les-g7-phys-02",
+  "les-g7-phys-u1-exam": "les-g7-phys-03",
+  "les-g7-phys-07-p1": "les-g7-phys-06",
+  "les-g7-phys-u2-exam": "les-g7-phys-07",
+  "les-g7-phys-08-p1": "les-g7-phys-08",
+  "les-g7-phys-09-p1": "les-g7-phys-09",
+  "les-g7-phys-u3-exam": "les-g7-phys-09",
+};
+
+export function getG7PhysicsInlinePractice(lessonId: string): PracticeExercise[] | null {
+  if (G7_PHYSICS_PRACTICE_EXERCISES[lessonId]) return G7_PHYSICS_PRACTICE_EXERCISES[lessonId];
+  const base = PHYS_LINKED[lessonId];
+  return base ? G7_PHYSICS_PRACTICE_EXERCISES[base] || null : null;
+}

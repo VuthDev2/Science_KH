@@ -7,9 +7,16 @@
 
 import { useState, useMemo, useEffect } from "react";
 import { Link } from "@tanstack/react-router";
+import { ScienceMascot, type MascotPose } from "@/components/ui/science-mascot";
+import { launchConfetti } from "@/lib/confetti";
+import {
+  claimStudentGift,
+  pickMysteryGift,
+  STUDENT_GIFT_CATALOG,
+  type GiftItemType,
+} from "@/lib/student-gifts";
 import {
   Check,
-  Sparkles,
   Play,
   Clock,
   ArrowRight,
@@ -248,6 +255,24 @@ function getLessonPracticalInsight(lesson: LessonNode, isKhmer: boolean): string
     : "A solid grasp of core definitions and regular problem-solving builds strong foundations for national examinations.";
 }
 
+const ROAD_MASCOT_POSES: MascotPose[] = [
+  "hero",
+  "studying",
+  "thinking",
+  "excited",
+  "great",
+  "congrats",
+];
+
+function hashString(input: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < input.length; i++) {
+    h ^= input.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
 // Alternating Stepping Stone Positions (Center, Left, Center, Right, Center)
 const STEP_X_POSITIONS = [
   "translate-x-0", // Step 0: Center
@@ -294,6 +319,7 @@ export function LearningPath({
     unitId: string;
     unitNumber: number;
     xpBonus: number;
+    giftType: GiftItemType;
   } | null>(null);
 
   // Group lessons into official MoEYS units
@@ -310,9 +336,41 @@ export function LearningPath({
     return lessons[0]?.id ?? null;
   }, [unitsWithLessons, completedIds, lessons]);
 
+  // Deterministic shuffled mascot poses along the road (never repeating consecutively)
+  const roadMascotByLessonId = useMemo(() => {
+    const map = new Map<string, { pose: MascotPose; side: "left" | "right" }>();
+    let prevPose: MascotPose | null = null;
+    let slotCount = 0;
+
+    for (const group of unitsWithLessons) {
+      group.lessons.forEach((lesson, idx) => {
+        const isMascotSpot =
+          group.lessons.length === 1 ? idx === 0 : idx % 2 === 1;
+        if (!isMascotSpot) return;
+
+        const candidates = prevPose
+          ? ROAD_MASCOT_POSES.filter((p) => p !== prevPose)
+          : ROAD_MASCOT_POSES;
+        const seed = hashString(`${grade}-${subjectSlug}-${group.unit.id}-${lesson.id}-${slotCount}`);
+        const pose = candidates[seed % candidates.length];
+        const side: "left" | "right" = slotCount % 2 === 0 ? "right" : "left";
+
+        map.set(lesson.id, { pose, side });
+        prevPose = pose;
+        slotCount += 1;
+      });
+    }
+
+    return map;
+  }, [unitsWithLessons, grade, subjectSlug]);
+
   // Handle chest claiming
   const handleClaimChest = (unitId: string, unitNumber: number) => {
     sounds.playVictory();
+    launchConfetti();
+    const giftType = pickMysteryGift(`${unitId}-${unitNumber}`);
+    claimStudentGift(giftType, 40, false);
+
     const updated = new Set(claimedChestUnits);
     updated.add(unitId);
     setClaimedChestUnits(updated);
@@ -325,6 +383,7 @@ export function LearningPath({
       unitId,
       unitNumber,
       xpBonus: 40,
+      giftType,
     });
   };
 
@@ -402,7 +461,7 @@ export function LearningPath({
               {/* ------------------------------------------------------------- */}
               <div
                 className={cn(
-                  "relative overflow-hidden rounded-3xl p-5 text-white shadow-sm transition-all",
+                  "relative overflow-hidden rounded-3xl p-4 sm:p-5 text-white shadow-sm transition-all",
                   `bg-gradient-to-r ${biome.gradient}`,
                 )}
               >
@@ -410,21 +469,35 @@ export function LearningPath({
                 <div className="absolute -right-6 -bottom-6 h-28 w-28 rounded-full border-4 border-white/10 pointer-events-none" />
                 <div className="absolute right-8 -top-8 h-24 w-24 rounded-full border-4 border-white/10 pointer-events-none" />
 
-                <div className="relative z-10 space-y-2.5">
-                  {/* Eyebrow: Unit Number + Status Pill */}
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-black uppercase tracking-wider bg-white/20 backdrop-blur-md text-white border border-white/25">
-                      {isUnitDone ? (
-                        <Check className="h-3 w-3 stroke-[3]" />
-                      ) : isLocked ? (
-                        <Lock className="h-3 w-3 stroke-[2.5]" />
-                      ) : (
-                        <Zap className="h-3 w-3 fill-current text-amber-300" />
-                      )}
-                      <span>
-                        {isKhmer ? `ជំពូកទី ${unit.unitNumber}` : `Unit ${unit.unitNumber}`}
+                <div className="relative z-10 space-y-2 sm:space-y-2.5">
+                  {/* Eyebrow: Unit Number + Difficulty + Status Pill */}
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-1.5 flex-wrap">
+                      <span className="inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-[11px] font-black uppercase tracking-wider bg-white/20 backdrop-blur-md text-white border border-white/25">
+                        {isUnitDone ? (
+                          <Check className="h-3 w-3 stroke-[3]" />
+                        ) : isLocked ? (
+                          <Lock className="h-3 w-3 stroke-[2.5]" />
+                        ) : (
+                          <Zap className="h-3 w-3 fill-current text-amber-300" />
+                        )}
+                        <span>
+                          {unit.isLessonOnly
+                            ? isKhmer ? "មេរៀនសិក្សា" : "Lessons"
+                            : isKhmer ? `ជំពូកទី ${unit.unitNumber}` : `Unit ${unit.unitNumber}`}
+                        </span>
                       </span>
-                    </span>
+
+                      {unit.difficulty && (
+                        <span className="inline-flex items-center rounded-full px-2.5 py-1 text-[10px] font-bold bg-black/20 backdrop-blur-xs text-white/95 border border-white/15">
+                          {unit.difficulty === "easy"
+                            ? isKhmer ? "កម្រិត៖ ងាយ" : "Easy"
+                            : unit.difficulty === "hard"
+                              ? isKhmer ? "កម្រិត៖ លំបាក" : "Hard"
+                              : isKhmer ? "កម្រិត៖ មធ្យម" : "Medium"}
+                        </span>
+                      )}
+                    </div>
 
                     <span className="text-[11px] font-black tracking-wide bg-black/20 backdrop-blur-xs px-2.5 py-1 rounded-full">
                       {completedCount}/{totalCount} {isKhmer ? "មេរៀន" : "Lessons"}
@@ -436,13 +509,13 @@ export function LearningPath({
                     <h3 className="font-display text-lg sm:text-xl font-black text-white leading-snug">
                       {isKhmer ? unit.title_km : unit.title_en}
                     </h3>
-                    <p className="text-xs text-white/85 line-clamp-2 leading-relaxed mt-1">
+                    <p className="text-xs text-white/85 line-clamp-2 leading-relaxed mt-0.5 sm:mt-1">
                       {isKhmer ? unit.description_km : unit.description_en}
                     </p>
                   </div>
 
                   {/* Progress Strip in Header */}
-                  <div className="pt-1 flex items-center gap-2">
+                  <div className="pt-0.5 sm:pt-1 flex items-center gap-2">
                     <div className="h-1.5 flex-1 rounded-full bg-black/25 overflow-hidden">
                       <div
                         className="h-full rounded-full bg-white transition-all duration-500 shadow-2xs"
@@ -472,6 +545,7 @@ export function LearningPath({
                   // Halfway Chest Placement
                   const shouldShowChestAfter =
                     hasChest && lessonIdx === Math.floor(unitLessons.length / 2) - 1;
+                  const mascotSlot = roadMascotByLessonId.get(lesson.id);
 
                   return (
                     <div
@@ -479,6 +553,25 @@ export function LearningPath({
                       id={`step-node-${lesson.id}`}
                       className="relative w-full flex flex-col items-center my-3.5 z-10"
                     >
+                      {/* Shuffled Mascot Companion Along the Road (Interactive on Tap) */}
+                      {mascotSlot && (
+                        <div
+                          className={cn(
+                            "select-none absolute top-1/2 -translate-y-1/2 z-10 flex flex-col items-center",
+                            mascotSlot.side === "left"
+                              ? "left-1 sm:left-6 md:left-12"
+                              : "right-1 sm:right-6 md:right-12"
+                          )}
+                        >
+                          <ScienceMascot
+                            pose={mascotSlot.pose}
+                            size="md"
+                            interactive
+                            isKhmer={isKhmer}
+                            className="w-16 h-16 sm:w-20 sm:h-20 md:w-24 md:h-24 drop-shadow-md"
+                          />
+                        </div>
+                      )}
                       {/* Floating Active "START HERE" Banner */}
                       {isCurrent && (
                         <div className="mb-2 animate-bounce flex flex-col items-center pointer-events-none">
@@ -592,6 +685,7 @@ export function LearningPath({
                                   unitId: unit.id,
                                   unitNumber: unit.unitNumber,
                                   xpBonus: 40,
+                                  giftType: pickMysteryGift(`${unit.id}-${unit.unitNumber}`),
                                 });
                               }
                             }}
@@ -669,9 +763,13 @@ export function LearningPath({
                         )}
                       </div>
                       <h4 className="font-display text-xs sm:text-sm font-bold text-slate-900 dark:text-white truncate">
-                        {isKhmer
-                          ? `តេស្តស្ទាត់ជំនាញជំពូកទី ${unit.unitNumber}`
-                          : `Unit ${unit.unitNumber} Mastery Challenge`}
+                        {unit.isLessonOnly
+                          ? isKhmer
+                            ? "តេស្តស្ទាត់ជំនាញសរុប"
+                            : "Full Course Mastery Challenge"
+                          : isKhmer
+                            ? `តេស្តស្ទាត់ជំនាញជំពូកទី ${unit.unitNumber}`
+                            : `Unit ${unit.unitNumber} Mastery Challenge`}
                       </h4>
                       <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5">
                         {isKhmer
@@ -883,7 +981,7 @@ function LessonQuickPeekDrawer({
             </span>
             <span className="text-slate-300 dark:text-slate-700">•</span>
             <span className="inline-flex items-center gap-1.5 text-amber-600 dark:text-amber-400 font-bold">
-              <Sparkles className="h-3.5 w-3.5" />
+              <Zap className="h-3.5 w-3.5" />
               <span>+{lesson.xp_reward || 35} XP</span>
             </span>
           </div>
@@ -949,12 +1047,13 @@ function MysteryChestModal({
   onClose,
   onClaim,
 }: {
-  modal: { unitId: string; unitNumber: number; xpBonus: number };
+  modal: { unitId: string; unitNumber: number; xpBonus: number; giftType: GiftItemType };
   isKhmer: boolean;
   isClaimed: boolean;
   onClose: () => void;
   onClaim: () => void;
 }) {
+  const giftDef = STUDENT_GIFT_CATALOG[modal.giftType];
   return (
     <>
       <div
@@ -963,9 +1062,17 @@ function MysteryChestModal({
       />
 
       <div className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-50 w-[90%] max-w-sm rounded-3xl bg-white dark:bg-slate-900 p-6 text-center space-y-4 shadow-2xl border border-slate-200 dark:border-slate-800 animate-in zoom-in-95 duration-200">
-        {/* Animated Trophy / Chest */}
-        <div className="relative mx-auto grid h-20 w-20 place-items-center rounded-3xl bg-gradient-to-b from-amber-400 to-amber-500 text-4xl shadow-xl shadow-amber-500/30 animate-bounce">
-          🎁
+        {/* Animated Mascot Reward */}
+        <div className="relative mx-auto flex justify-center">
+          <ScienceMascot
+            pose="excited"
+            size="lg"
+            animate
+            interactive
+            isKhmer={isKhmer}
+            speechKm="រង្វាន់ពិសេស!"
+            speechEn="Bonus XP!"
+          />
         </div>
 
         <div className="space-y-1.5">
@@ -986,10 +1093,23 @@ function MysteryChestModal({
           </p>
         </div>
 
-        {/* Bonus Badge */}
-        <div className="p-3 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 font-black text-amber-700 dark:text-amber-300 text-sm flex items-center justify-center gap-1.5">
-          <Sparkles className="h-4 w-4" />
-          <span>+{modal.xpBonus} XP MoEYS Bonus</span>
+        {/* Bonus Badge + Student Gift Item */}
+        <div className="space-y-2">
+          <div className="p-3 rounded-2xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60 font-black text-amber-700 dark:text-amber-300 text-sm flex items-center justify-center gap-1.5">
+            <Award className="h-4 w-4" />
+            <span>+{modal.xpBonus} XP MoEYS Bonus</span>
+          </div>
+          <div className="p-3 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 text-left flex items-center gap-2.5">
+            <span className="text-xl shrink-0">{giftDef.icon}</span>
+            <div className="min-w-0">
+              <div className="text-xs font-black text-emerald-800 dark:text-emerald-200">
+                {isKhmer ? giftDef.titleKm : giftDef.titleEn}
+              </div>
+              <div className="text-[10px] text-emerald-700/80 dark:text-emerald-300/80 line-clamp-1">
+                {isKhmer ? giftDef.descriptionKm : giftDef.descriptionEn}
+              </div>
+            </div>
+          </div>
         </div>
 
         {/* Action Button */}

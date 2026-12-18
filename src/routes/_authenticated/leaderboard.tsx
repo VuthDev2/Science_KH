@@ -12,7 +12,14 @@ import {
   Clock,
   School,
   ChevronDown,
+  Gift,
 } from "lucide-react";
+import { toast } from "sonner";
+import {
+  loadStudentGifts,
+  sendGiftToClassmate,
+  type StudentGiftState,
+} from "@/lib/student-gifts";
 import { useProfile } from "@/lib/use-profile";
 import { useAuth } from "@/lib/auth-context";
 import { AppShell } from "@/components/layout/app-shell";
@@ -605,6 +612,19 @@ function LeaderboardPage() {
     return students.find((s) => s.isCurrentUser) || students[students.length - 1];
   }, [students]);
 
+  const [giftState, setGiftState] = useState<StudentGiftState>(() => loadStudentGifts());
+
+  const handleSendFriendGift = (studentName: string) => {
+    sounds.playVictory();
+    const next = sendGiftToClassmate(studentName);
+    setGiftState(next);
+    toast.success(
+      isKhmer
+        ? `🎁 បានផ្ញើកាដូលើកទឹកចិត្តជូន ${studentName} (+5 XP)!`
+        : `🎁 Sent a study gift to ${studentName} (+5 XP)!`
+    );
+  };
+
   // Top 3 and Rest of Students
   const top1 = students[0];
   const top2 = students[1];
@@ -1106,6 +1126,35 @@ function LeaderboardPage() {
                                 <span>{isKhmer ? "រៀន (+30 XP)" : "Study (+30)"}</span>
                               </Link>
                             )}
+
+                            {/* Duolingo-style Send Gift to Classmate */}
+                            {!student.isCurrentUser && (() => {
+                              const classmateKey = student.nameEn;
+                              const alreadyGifted = giftState.giftedClassmatesToday.includes(classmateKey);
+                              return (
+                                <button
+                                  type="button"
+                                  disabled={alreadyGifted}
+                                  onClick={() =>
+                                    handleSendFriendGift(isKhmer ? student.nameKm : student.nameEn)
+                                  }
+                                  title={isKhmer ? "ផ្ញើកាដូលើកទឹកចិត្ត" : "Send Study Gift"}
+                                  className={cn(
+                                    "inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-[11px] font-bold border transition cursor-pointer active:scale-95",
+                                    alreadyGifted
+                                      ? "bg-emerald-50 dark:bg-emerald-950/50 border-emerald-200 dark:border-emerald-800 text-emerald-700 dark:text-emerald-300 cursor-default"
+                                      : "bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800 text-amber-700 dark:text-amber-300 hover:bg-amber-100"
+                                  )}
+                                >
+                                  <Gift className="h-3 w-3 shrink-0" />
+                                  <span className="hidden sm:inline">
+                                    {alreadyGifted
+                                      ? isKhmer ? "បានផ្ញើ ✓" : "Sent ✓"
+                                      : isKhmer ? "ផ្ញើកាដូ" : "Send Gift"}
+                                  </span>
+                                </button>
+                              );
+                            })()}
                           </div>
                         </div>
                       </div>

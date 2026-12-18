@@ -1,0 +1,104 @@
+{
+  "id": "bio-microscope",
+  "slug": "microscope-cells",
+  "subject": "biology",
+  "gradeRange": [7, 12],
+  "grades": [7, 8, 9, 10, 12],
+  "title": {
+    "km": "មីក្រូទស្សន៍ និងការសង្កេតកោសិកា",
+    "en": "Microscope & Cell Observation"
+  },
+  "subtitle": {
+    "km": "សង្កេតកោសិកាខ្ទឹមបារាំង និងកោសិកាថ្ពាល់ ជាមួយការកែតម្រូវពន្លឺ និងហ្វូកឹស",
+    "en": "Observe onion & cheek cells with realistic focus, condenser, and objective lenses"
+  },
+  "objective": {
+    "km": "រៀនប្រើកែវពង្រីក 4×, 10×, 40× និងកង់កែហ្វូកឹសលម្អិត ដើម្បីមើលរចនាសម្ព័ន្ធកោសិកា។",
+    "en": "Practice switching 4×, 10×, and 40× objectives with coarse and fine focus to identify cell structures."
+  },
+  "topics": ["cell", "microscope", "onion", "cheek", "nucleus"],
+  "tags": {
+    "km": ["កោសិកា", "មើលកោសិកា", "មីក្រូទស្សន៍", "សង្កេត", "ជីវវិទ្យា"],
+    "en": ["cell", "see a cell", "microscope", "observe", "onion", "biology"]
+  },
+  "difficulty": "beginner",
+  "estimatedMinutes": 12,
+  "prerequisites": [
+    { "km": "ផ្នែកសំខាន់ៗនៃមីក្រូទស្សន៍", "en": "Basic parts of a light microscope" }
+  ],
+  "apparatus": [
+    { "id": "microscope", "name": { "km": "មីក្រូទស្សន៍អុបទិក", "en": "Compound Microscope" } },
+    { "id": "slide", "name": { "km": "ឡាមកញ្ចក់សំណាក", "en": "Prepared Glass Slide" } }
+  ],
+  "parameters": [
+    {
+      "id": "objectivePower",
+      "label": { "km": "កែវពង្រីក", "en": "Objective Lens" },
+      "unit": "×",
+      "min": 4,
+      "max": 40,
+      "step": 6,
+      "defaultValue": 4,
+      "precision": 0
+    },
+    {
+      "id": "focusUm",
+      "label": { "km": "ហ្វូកឹស", "en": "Focus Depth" },
+      "unit": "µm",
+      "min": 0,
+      "max": 100,
+      "step": 1,
+      "defaultValue": 20,
+      "precision": 0
+    }
+  ],
+  "measuredQuantities": [
+    {
+      "id": "cellLengthUm",
+      "label": { "km": "ប្រវែងកោសិកា", "en": "Cell Length" },
+      "symbol": "L",
+      "unit": "µm",
+      "studentMeasured": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "mic-step-1",
+      "order": 1,
+      "title": { "km": "ចាប់ផ្តើមពីកែវ 4×", "en": "Start with 4× Objective" },
+      "instruction": {
+        "km": "ផ្តោតរូបភាពឱ្យច្បាស់នៅកែវ 4× មុនពេលប្តូរទៅ 10× ឬ 40×។",
+        "en": "Focus clearly at 4× scanning power before rotating to 10× or 40×."
+      },
+      "observe": {
+        "km": "សង្កេតជញ្ជាំងកោសិកា និងណ្វៃយ៉ូ។",
+        "en": "Identify the cell wall and nucleus."
+      }
+    }
+  ],
+  "safetyRules": [
+    {
+      "id": "mic-cracked-slide",
+      "triggerCondition": "coarseMoveAt40x",
+      "severity": "critical",
+      "title": { "km": "បែកឡាមកញ្ចក់!", "en": "Cracked Glass Slide!" },
+      "whyHappened": {
+        "km": "នៅកែវ 40× ចម្ងាយពីកែវទៅឡាមតូចណាស់ ការប្រើកង់ធំ (Coarse) អាចបុកបំបែកឡាមកញ្ចក់។",
+        "en": "At 40×, the objective sits fractions of a millimeter above the coverslip—using the coarse knob drives the lens into the glass."
+      },
+      "realLabAdvice": {
+        "km": "នៅក្នុងបន្ទប់ពិសោធន៍ពិត ត្រូវផ្តោតនៅ 4× ជាមុន ហើយប្រើតែកង់លម្អិត (Fine) នៅកែវ 40×។",
+        "en": "In a real lab, focus at 4× first and use only the fine focus knob at 40×."
+      }
+    }
+  ],
+  "safetyNotes": [
+    {
+      "km": "ប្រើកង់លម្អិត (Fine Focus) ជានិច្ចនៅពេលប្រើកែវ 40×។",
+      "en": "Always use only the fine focus knob when viewing under 40×."
+    }
+  ],
+  "isFlagshipReady": false,
+  "legacyLabId": "lab-genetics-punnett",
+  "tryNextIds": ["phys-pendulum"]
+}

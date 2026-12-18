@@ -1,0 +1,30 @@
+{
+  "id": "phys-circuits",
+  "slug": "series-parallel-circuits",
+  "subject": "physics",
+  "gradeRange": [9, 12],
+  "grades": [9, 11, 12],
+  "title": { "km": "សៀគ្វីអគ្គិសនី ស៊េរី និងខ្នែង", "en": "Series & Parallel Circuits" },
+  "subtitle": { "km": "តសៀគ្វី វាស់ចរន្ត និងតង់ស្យុង ជាមួយហ្វុយស៊ីបការពារ", "en": "Measure current & voltage with realistic fuse protection" },
+  "objective": { "km": "ផ្ទៀងផ្ទាត់ច្បាប់អូម U = RI និងសង្កេតផលវិបាកពេលចរន្តលើសកម្រិតហ្វុយស៊ីប។", "en": "Verify Ohm's law U = RI and observe blown-fuse consequences on overcurrent." },
+  "topics": ["circuits", "ohm", "series", "parallel", "voltage", "current"],
+  "tags": { "km": ["សៀគ្វី", "ច្បាប់អូម", "អគ្គិសនី", "វាស់"], "en": ["circuit", "ohm", "voltage", "current", "measure"] },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 15,
+  "prerequisites": [{ "km": "តង់ស្យុង និងរេស៊ីស្តង់", "en": "Voltage & resistance" }],
+  "apparatus": [
+    { "id": "battery", "name": { "km": "ថ្ម 12V", "en": "DC Power Supply" } },
+    { "id": "ammeter", "name": { "km": "អំពែម៉ែត្រ", "en": "Ammeter" } }
+  ],
+  "parameters": [
+    { "id": "voltageV", "label": { "km": "តង់ស្យុង U", "en": "Voltage U" }, "unit": "V", "min": 1.5, "max": 24, "step": 1.5, "defaultValue": 12, "precision": 1 },
+    { "id": "r1Ohm", "label": { "km": "រេស៊ីស្តង់ R₁", "en": "Resistor R₁" }, "unit": "Ω", "min": 1, "max": 100, "step": 1, "defaultValue": 20, "precision": 0 }
+  ],
+  "measuredQuantities": [{ "id": "currentA", "label": { "km": "ចរន្ត I", "en": "Current I" }, "symbol": "I", "unit": "A", "studentMeasured": true }],
+  "steps": [{ "id": "cir-1", "order": 1, "title": { "km": "វាស់ចរន្តសៀគ្វី", "en": "Measure Circuit Current" }, "instruction": { "km": "កំណត់ U និង R រួចអានតម្លៃលើអំពែម៉ែត្រ។", "en": "Set U and R and read the ammeter." }, "observe": { "km": "បើចរន្តលើស 2 A ហ្វុយស៊ីបនឹងឆេះ។", "en": "Exceeding 2 A blows the safety fuse." } }],
+  "safetyRules": [{ "id": "circuit-blown-fuse", "triggerCondition": "currentA > 2", "severity": "critical", "title": { "km": "ឆេះហ្វុយស៊ីប!", "en": "Blown Fuse!" }, "whyHappened": { "km": "ចរន្តលើស 2.0 A ធ្វើឱ្យខ្សែហ្វុយស៊ីបរលាយកាត់ផ្តាច់សៀគ្វី។", "en": "Current exceeded 2.0 A, melting the fuse filament to prevent fire." }, "realLabAdvice": { "km": "នៅក្នុងបន្ទប់ពិសោធន៍ពិត ត្រូវបិទភ្លើងជាមុន មុននឹងប្តូរហ្វុយស៊ីប និងបង្កើនរេស៊ីស្តង់។", "en": "In a real lab, switch off power before replacing the fuse and increase circuit resistance." } }],
+  "safetyNotes": [{ "km": "កុំតភ្ជាប់ផ្ទាល់គ្មានរេស៊ីស្តង់ (Short Circuit)។", "en": "Never short-circuit a power supply without a load resistor." }],
+  "isFlagshipReady": false,
+  "legacyLabId": "lab-ohms-law-circuit",
+  "tryNextIds": ["phys-pendulum"]
+}

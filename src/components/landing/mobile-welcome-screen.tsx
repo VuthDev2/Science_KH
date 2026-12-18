@@ -11,7 +11,6 @@ import {
   BookOpen,
   Trophy,
   Flame,
-  Sparkles,
   ChevronRight,
   ArrowRight,
   ShieldCheck,
@@ -192,11 +191,6 @@ export function MobileWelcomeScreen() {
             )}
           >
             <IconComponent className={cn("w-14 h-14 transition-all duration-300", slide.iconColor)} />
-          </div>
-
-          {/* Sparkle Floating Indicator */}
-          <div className="absolute -top-2 -right-2 bg-white dark:bg-slate-800 rounded-full p-1.5 shadow-md border border-slate-100 dark:border-slate-700">
-            <Sparkles className="w-4 h-4 text-emerald-500 animate-pulse" />
           </div>
         </div>
 

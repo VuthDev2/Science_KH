@@ -12,6 +12,7 @@ import { Haptics, ImpactStyle, NotificationType } from "@capacitor/haptics";
 import { StatusBar, Style } from "@capacitor/status-bar";
 import { SplashScreen } from "@capacitor/splash-screen";
 import { App } from "@capacitor/app";
+import { supabase } from "@/integrations/supabase/client";
 
 /**
  * Check whether the current runtime is an official native iOS or Android app shell
@@ -139,7 +140,7 @@ export const initNativeMobile = async () => {
     });
 
     // 4. Native Deep Linking & OAuth Callback Handler (kh.science.app://)
-    App.addListener("appUrlOpen", (event) => {
+    App.addListener("appUrlOpen", async (event) => {
       try {
         const rawUrl = event.url;
         console.log("[ScienceKH Native] Received deep link:", rawUrl);
@@ -148,11 +149,38 @@ export const initNativeMobile = async () => {
           rawUrl.startsWith("kh.science.app://") ||
           rawUrl.startsWith("sciencekh://")
         ) {
-          // Extract the internal route & hash/query params
+          const parsedUrl = new URL(rawUrl);
+          const code = parsedUrl.searchParams.get("code");
+          const hashParams = new URLSearchParams(
+            parsedUrl.hash.startsWith("#") ? parsedUrl.hash.slice(1) : parsedUrl.hash
+          );
+          const accessToken = hashParams.get("access_token");
+          const refreshToken = hashParams.get("refresh_token");
+
+          if (code) {
+            await supabase.auth.exchangeCodeForSession(code);
+            if (typeof window !== "undefined") {
+              window.location.replace("/home");
+            }
+            return;
+          }
+
+          if (accessToken && refreshToken) {
+            await supabase.auth.setSession({
+              access_token: accessToken,
+              refresh_token: refreshToken,
+            });
+            if (typeof window !== "undefined") {
+              window.location.replace("/home");
+            }
+            return;
+          }
+
+          // Extract the internal route & hash/query params for regular deep links
           const pathAndQuery = rawUrl.replace(/^[^:]+:\/\//, "");
           const targetPath = pathAndQuery.startsWith("/") ? pathAndQuery : `/${pathAndQuery}`;
           if (typeof window !== "undefined") {
-            window.location.href = targetPath || "/home";
+            window.location.href = targetPath === "/auth/callback" ? "/home" : (targetPath || "/home");
           }
         }
       } catch (e) {

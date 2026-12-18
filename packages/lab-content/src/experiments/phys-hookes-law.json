@@ -1,0 +1,31 @@
+{
+  "id": "phys-hookes-law",
+  "slug": "hookes-law-spring-constant",
+  "subject": "physics",
+  "gradeRange": [10, 10],
+  "grades": [10],
+  "title": { "km": "ច្បាប់ហ៊ុក និងថេររ៉ឺស័រ (Hooke's Law)", "en": "Hooke's Law & Spring Constant" },
+  "subtitle": { "km": "វាស់ការលូតវែង Δx ធៀបនឹងទម្ងន់ F និងរកថេររ៉ឺស័រ k ព្រមទាំងដែនអេឡាស្ទិក", "en": "Measure extension Δx vs. load F, plot F–Δx, and test the 500 g elastic limit" },
+  "objective": { "km": "ផ្ទៀងផ្ទាត់ F = k·Δx គណនាថេររ៉ឺស័រ k និងសង្កេតការខូចទ្រង់ទ្រាយអចិន្ត្រៃយ៍ពេលលើស 500 g។", "en": "Verify F = k·Δx, determine spring constant k, and observe plastic deformation beyond 500 g." },
+  "topics": ["hookes law", "spring constant", "elasticity", "force"],
+  "tags": { "km": ["ច្បាប់ហ៊ុក", "រ៉ឺស័រ", "កម្លាំង", "អេឡាស្ទិក"], "en": ["hooke", "spring", "elastic", "force", "constant"] },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 18,
+  "prerequisites": [{ "km": "កម្លាំងទំនាញ F = mg", "en": "Gravitational force F = mg" }],
+  "apparatus": [
+    { "id": "spring", "name": { "km": "រ៉ឺស័រដែក (ទន់/មធ្យម/រឹង)", "en": "Helical Springs (Soft/Med/Stiff)" } },
+    { "id": "masses", "name": { "km": "កូនទម្ងន់ 50g–650g", "en": "Slotted Masses (50g–650g)" } },
+    { "id": "ruler", "name": { "km": "បន្ទាត់មីលីម៉ែត្រ", "en": "Millimeter Scale Ruler" } }
+  ],
+  "parameters": [],
+  "measuredQuantities": [
+    { "id": "extensionCm", "label": { "km": "ការលូតវែង Δx", "en": "Extension Δx" }, "symbol": "Δx", "unit": "cm", "studentMeasured": true },
+    { "id": "springConstant", "label": { "km": "ថេររ៉ឺស័រ k", "en": "Spring Constant k" }, "symbol": "k", "unit": "N/m", "studentMeasured": true }
+  ],
+  "steps": [
+    { "id": "hk-1", "order": 1, "title": { "km": "ព្យួរកូនទម្ងន់ និងកត់ត្រា Δx", "en": "Hang Masses & Record Δx" }, "instruction": { "km": "ជ្រើសរើសរ៉ឺស័រ បន្ថែមទម្ងន់ពី 100g ដល់ 400g ហើយកត់ត្រាទិន្នន័យដើម្បីគូសក្រាប F–Δx។", "en": "Select a spring, add masses from 100g to 400g, and log points to fit the F–Δx slope." }, "observe": { "km": "ក្រាប F ធៀបនឹង Δx ជាបន្ទាត់ត្រង់ក្នុងដែនអេឡាស្ទិក។", "en": "F vs. Δx is linear within the elastic limit." } }
+  ],
+  "safetyRules": [],
+  "safetyNotes": [{ "km": "កុំព្យួរទម្ងន់លើស 500 g បើមិនចង់ឱ្យរ៉ឺស័រខូចទ្រង់ទ្រាយអចិន្ត្រៃយ៍!", "en": "Exceeding 500 g permanently deforms the spring beyond its elastic limit." }],
+  "isFlagshipReady": true
+}

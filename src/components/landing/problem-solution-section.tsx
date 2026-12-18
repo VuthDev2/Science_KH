@@ -1,4 +1,4 @@
-import { X, Check, ArrowDown, Sparkles, Atom, ShieldCheck, Languages, Bot } from "lucide-react";
+import { X, Check, ArrowDown, Atom, ShieldCheck, Languages, GraduationCap } from "lucide-react";
 import type { LandingCopy } from "./types";
 import { ScrollReveal } from "@/components/ui/scroll-reveal";
 
@@ -10,18 +10,18 @@ const ITEM_ICONS: Record<string, React.ElementType> = {
   rote: Atom,
   cost: ShieldCheck,
   language: Languages,
-  feedback: Bot,
+  feedback: GraduationCap,
 };
 
 export function ProblemSolutionSection({ copy }: ProblemSolutionSectionProps) {
   return (
-    <section className="py-20 sm:py-28 bg-[#FBFBFA] border-y border-slate-200/60">
+    <section className="py-16 sm:py-24 bg-[#FBFBFA] border-y border-slate-200/60">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header */}
         <ScrollReveal animation="fade-up" duration={600}>
-          <div className="text-center max-w-3xl mx-auto space-y-3.5 mb-14 sm:mb-16">
+          <div className="text-center max-w-3xl mx-auto space-y-3.5 mb-12 sm:mb-14">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200/80 text-emerald-800 text-xs font-bold uppercase tracking-wider">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-600" />
               <span>{copy.badge}</span>
             </div>
 
@@ -117,7 +117,7 @@ export function ProblemSolutionSection({ copy }: ProblemSolutionSectionProps) {
                   {item.solutionHighlight && (
                     <div className="pl-7.5 pt-1">
                       <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-800 bg-white border border-emerald-300/80 px-2.5 py-1 rounded-lg shadow-2xs group-hover:shadow-xs transition-shadow">
-                        <Sparkles className="w-3 h-3 text-emerald-600 shrink-0" />
+                        <GraduationCap className="w-3 h-3 text-emerald-600 shrink-0" />
                         <span>{item.solutionHighlight}</span>
                       </span>
                     </div>

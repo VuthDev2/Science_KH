@@ -4,7 +4,7 @@
   <!-- 1. Home / Landing Page -->
   <url>
     <loc>https://sciencekh.com/</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="km" href="https://sciencekh.com/?lang=km"/>
@@ -12,79 +12,231 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://sciencekh.com/"/>
   </url>
 
-  <!-- 2. MoEYS Official Exam Archive (High Priority for Bac II Search Traffic) -->
+  <!-- 2. MoEYS Official National Exam Archive (Bac II Grade 12 & Grade 9) -->
   <url>
     <loc>https://sciencekh.com/exams</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.95</priority>
     <xhtml:link rel="alternate" hreflang="km" href="https://sciencekh.com/exams?lang=km"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://sciencekh.com/exams?lang=en"/>
   </url>
+  <url>
+    <loc>https://sciencekh.com/exams?grade=12</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+    <xhtml:link rel="alternate" hreflang="km" href="https://sciencekh.com/exams?grade=12&amp;lang=km"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sciencekh.com/exams?grade=12&amp;lang=en"/>
+  </url>
+  <url>
+    <loc>https://sciencekh.com/exams?grade=9</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="km" href="https://sciencekh.com/exams?grade=9&amp;lang=km"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sciencekh.com/exams?grade=9&amp;lang=en"/>
+  </url>
 
-  <!-- 3. STEM Fundamentals Warehouse (Duolingo Codex for Symbols & Formulas) -->
+  <!-- 3. Virtual STEM Interactive Simulation Labs -->
+  <url>
+    <loc>https://sciencekh.com/labs</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.92</priority>
+    <xhtml:link rel="alternate" hreflang="km" href="https://sciencekh.com/labs?lang=km"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sciencekh.com/labs?lang=en"/>
+  </url>
+
+  <!-- 4. STEM Reference Library & Interactive Formula Codex -->
+  <url>
+    <loc>https://sciencekh.com/reference</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+    <xhtml:link rel="alternate" hreflang="km" href="https://sciencekh.com/reference?lang=km"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sciencekh.com/reference?lang=en"/>
+  </url>
   <url>
     <loc>https://sciencekh.com/vocab</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.90</priority>
     <xhtml:link rel="alternate" hreflang="km" href="https://sciencekh.com/vocab?lang=km"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://sciencekh.com/vocab?lang=en"/>
   </url>
 
-  <!-- 4. National Curriculum Lessons & Units Hub -->
+  <!-- 5. National Curriculum Lessons & Units Hub -->
   <url>
     <loc>https://sciencekh.com/lessons</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.90</priority>
     <xhtml:link rel="alternate" hreflang="km" href="https://sciencekh.com/lessons?lang=km"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://sciencekh.com/lessons?lang=en"/>
   </url>
 
-  <!-- 5. Subject Specific Curriculum Landing URLs -->
+  <!-- 6. Grade-Specific Curriculum Landing Pages -->
   <url>
-    <loc>https://sciencekh.com/lessons?subject=mathematics</loc>
-    <lastmod>2026-11-16</lastmod>
+    <loc>https://sciencekh.com/lessons?grade=12</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.92</priority>
+    <xhtml:link rel="alternate" hreflang="km" href="https://sciencekh.com/lessons?grade=12&amp;lang=km"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sciencekh.com/lessons?grade=12&amp;lang=en"/>
+  </url>
+  <url>
+    <loc>https://sciencekh.com/lessons?grade=11</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="km" href="https://sciencekh.com/lessons?grade=11&amp;lang=km"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sciencekh.com/lessons?grade=11&amp;lang=en"/>
+  </url>
+  <url>
+    <loc>https://sciencekh.com/lessons?grade=10</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="km" href="https://sciencekh.com/lessons?grade=10&amp;lang=km"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sciencekh.com/lessons?grade=10&amp;lang=en"/>
+  </url>
+  <url>
+    <loc>https://sciencekh.com/lessons?grade=9</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="km" href="https://sciencekh.com/lessons?grade=9&amp;lang=km"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sciencekh.com/lessons?grade=9&amp;lang=en"/>
+  </url>
+  <url>
+    <loc>https://sciencekh.com/lessons?grade=8</loc>
+    <lastmod>2026-11-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="km" href="https://sciencekh.com/lessons?grade=8&amp;lang=km"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sciencekh.com/lessons?grade=8&amp;lang=en"/>
+  </url>
+  <url>
+    <loc>https://sciencekh.com/lessons?grade=7</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="km" href="https://sciencekh.com/lessons?grade=7&amp;lang=km"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sciencekh.com/lessons?grade=7&amp;lang=en"/>
+  </url>
+
+  <!-- 7. All 11 National MoEYS Curriculum Subjects -->
+  <url>
+    <loc>https://sciencekh.com/lessons?subject=mathematics</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="km" href="https://sciencekh.com/lessons?subject=mathematics&amp;lang=km"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sciencekh.com/lessons?subject=mathematics&amp;lang=en"/>
   </url>
   <url>
     <loc>https://sciencekh.com/lessons?subject=physics</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="km" href="https://sciencekh.com/lessons?subject=physics&amp;lang=km"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sciencekh.com/lessons?subject=physics&amp;lang=en"/>
   </url>
   <url>
     <loc>https://sciencekh.com/lessons?subject=chemistry</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="km" href="https://sciencekh.com/lessons?subject=chemistry&amp;lang=km"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sciencekh.com/lessons?subject=chemistry&amp;lang=en"/>
   </url>
   <url>
     <loc>https://sciencekh.com/lessons?subject=biology</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="km" href="https://sciencekh.com/lessons?subject=biology&amp;lang=km"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sciencekh.com/lessons?subject=biology&amp;lang=en"/>
+  </url>
+  <url>
+    <loc>https://sciencekh.com/lessons?subject=earth</loc>
+    <lastmod>2026-11-27</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="km" href="https://sciencekh.com/lessons?subject=earth&amp;lang=km"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sciencekh.com/lessons?subject=earth&amp;lang=en"/>
+  </url>
+  <url>
+    <loc>https://sciencekh.com/lessons?subject=khmer</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="km" href="https://sciencekh.com/lessons?subject=khmer&amp;lang=km"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sciencekh.com/lessons?subject=khmer&amp;lang=en"/>
+  </url>
+  <url>
+    <loc>https://sciencekh.com/lessons?subject=history</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="km" href="https://sciencekh.com/lessons?subject=history&amp;lang=km"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sciencekh.com/lessons?subject=history&amp;lang=en"/>
+  </url>
+  <url>
+    <loc>https://sciencekh.com/lessons?subject=geography</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="km" href="https://sciencekh.com/lessons?subject=geography&amp;lang=km"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sciencekh.com/lessons?subject=geography&amp;lang=en"/>
+  </url>
+  <url>
+    <loc>https://sciencekh.com/lessons?subject=ict</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="km" href="https://sciencekh.com/lessons?subject=ict&amp;lang=km"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sciencekh.com/lessons?subject=ict&amp;lang=en"/>
+  </url>
+  <url>
+    <loc>https://sciencekh.com/lessons?subject=morality</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="km" href="https://sciencekh.com/lessons?subject=morality&amp;lang=km"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sciencekh.com/lessons?subject=morality&amp;lang=en"/>
+  </url>
+  <url>
+    <loc>https://sciencekh.com/lessons?subject=english</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="km" href="https://sciencekh.com/lessons?subject=english&amp;lang=km"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sciencekh.com/lessons?subject=english&amp;lang=en"/>
   </url>
 
-  <!-- 6. National Leaderboard & Gamification -->
+  <!-- 8. National Leaderboard & Gamification -->
   <url>
     <loc>https://sciencekh.com/leaderboard</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <changefreq>hourly</changefreq>
     <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="km" href="https://sciencekh.com/leaderboard?lang=km"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sciencekh.com/leaderboard?lang=en"/>
   </url>
 
-  <!-- 7. Dr. Sokha AI STEM Tutor -->
+  <!-- 9. Dr. Sokha AI STEM Tutor -->
   <url>
     <loc>https://sciencekh.com/tutor</loc>
-    <lastmod>2026-11-16</lastmod>
+    <lastmod>2026-11-27</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.70</priority>
+    <priority>0.75</priority>
+    <xhtml:link rel="alternate" hreflang="km" href="https://sciencekh.com/tutor?lang=km"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://sciencekh.com/tutor?lang=en"/>
   </url>
 
-  <!-- 8. Privacy & Terms -->
+  <!-- 10. Privacy & Terms -->
   <url>
     <loc>https://sciencekh.com/privacy</loc>
     <lastmod>2026-11-01</lastmod>

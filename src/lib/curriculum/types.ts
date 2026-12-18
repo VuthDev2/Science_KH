@@ -1,6 +1,7 @@
 // ==============================================================================
-// ScienceKH — Official Cambodian MoEYS STEM Curriculum Types
-// Aligned with the National Ministry of Education, Youth and Sport Standards
+// ScienceKH — Two-Layer Curriculum & Content Architecture (Grades 7–12)
+// Layer 1 (Curriculum): Verified MoEYS grade, subject, units, topics & objectives
+// Layer 2 (Content):    Original ScienceKH lessons, exercises, diagrams & labs
 // ==============================================================================
 
 export interface PracticeExerciseOption {
@@ -22,8 +23,60 @@ export interface PracticeExercise {
   tipKm?: string;
 }
 
+export type SubjectSlug = keyof typeof SUBJECT_METADATA;
+
+export type LessonContentType =
+  | "concept"
+  | "practice"
+  | "checkpoint"
+  | "exam_prep"
+  | "experiment"
+  | "diagram";
+
+/**
+ * Layer 1 — Curriculum Layer (MoEYS Alignment)
+ * Contains only non-copyrightable syllabus metadata: grade, subject, unit,
+ * topic titles, and learning objectives aligned with MoEYS standards.
+ */
+export interface CurriculumObjective {
+  id: string;
+  grade: number;
+  subjectSlug: string;
+  unitId?: string;
+  sortOrder: number;
+  topicKm: string;
+  topicEn: string;
+  learningObjectiveKm: string;
+  learningObjectiveEn: string;
+  moeysAligned: true;
+}
+
+/**
+ * Layer 2 — Content Layer (Original ScienceKH Material)
+ * Contains original explanations, interactive exercises, diagrams, and
+ * experiments authored by ScienceKH and linked to a Layer 1 objective.
+ */
+export interface OriginalLessonContent {
+  lessonId: string;
+  objectiveId: string;
+  contentType: LessonContentType;
+  bodyKm: string;
+  bodyEn: string;
+  xpReward: number;
+  estimatedMinutes: number;
+  coverImageUrl?: string | null;
+  practiceExercises?: PracticeExercise[];
+  isOriginalScienceKH: true;
+}
+
+/**
+ * Unified runtime lesson record combining Layer 1 metadata and Layer 2 content.
+ * Use `extractCurriculumObjective` and `extractOriginalContent` to work with
+ * each layer independently.
+ */
 export interface CuratedLesson {
   id: string;
+  objectiveId?: string;
   grade: number;
   sort_order: number;
   title_km: string;

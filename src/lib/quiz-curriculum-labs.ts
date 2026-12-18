@@ -8,6 +8,66 @@ import { getCuratedLesson } from "./curated-lessons";
 import type { PracticeExercise } from "./curriculum/types";
 import { CURATED_PRACTICE_BANK, getLessonPracticeExercises } from "./curriculum/practice-exercises";
 import { getGradeStratifiedMathDeck } from "./curriculum-quiz/math-decks";
+import { getG7MathBespokeDeck } from "./curriculum-quiz/grade7-math-decks";
+import { getG7PhysicsBespokeDeck } from "./curriculum-quiz/grade7-physics-decks";
+import { getG7ChemistryBespokeDeck } from "./curriculum-quiz/grade7-chemistry-decks";
+import { getG7BiologyBespokeDeck } from "./curriculum-quiz/grade7-biology-decks";
+import { getG7EarthBespokeDeck } from "./curriculum-quiz/grade7-earth-decks";
+import { getG7KhmerBespokeDeck } from "./curriculum-quiz/grade7-khmer-decks";
+import { getG7EnglishBespokeDeck } from "./curriculum-quiz/grade7-english-decks";
+import { getG7HistoryBespokeDeck } from "./curriculum-quiz/grade7-history-decks";
+import { getG7GeographyBespokeDeck } from "./curriculum-quiz/grade7-geography-decks";
+import { getG7ICTBespokeDeck } from "./curriculum-quiz/grade7-ict-decks";
+import { getG7MoralityBespokeDeck } from "./curriculum-quiz/grade7-morality-decks";
+import { getG8MathBespokeDeck } from "./curriculum-quiz/grade8-math-decks";
+import { getG8PhysicsBespokeDeck } from "./curriculum-quiz/grade8-physics-decks";
+import { getG8ChemistryBespokeDeck } from "./curriculum-quiz/grade8-chemistry-decks";
+import { getG8BiologyBespokeDeck } from "./curriculum-quiz/grade8-biology-decks";
+import { getG8EarthBespokeDeck } from "./curriculum-quiz/grade8-earth-decks";
+import { getG8HistoryBespokeDeck } from "./curriculum-quiz/grade8-history-decks";
+import { getG8GeographyBespokeDeck } from "./curriculum-quiz/grade8-geography-decks";
+import { getG8KhmerBespokeDeck } from "./curriculum-quiz/grade8-khmer-decks";
+import { getG8EnglishBespokeDeck } from "./curriculum-quiz/grade8-english-decks";
+import { getG8ICTBespokeDeck } from "./curriculum-quiz/grade8-ict-decks";
+import { getG9MathBespokeDeck } from "./curriculum-quiz/grade9-math-decks";
+import { getG9PhysicsBespokeDeck } from "./curriculum-quiz/grade9-physics-decks";
+import { getG10PhysicsBespokeDeck } from "./curriculum-quiz/grade10-physics-decks";
+import { getG11PhysicsBespokeDeck } from "./curriculum-quiz/grade11-physics-decks";
+import { getG12PhysicsBespokeDeck } from "./curriculum-quiz/grade12-physics-decks";
+import { getG9ChemistryBespokeDeck } from "./curriculum-quiz/grade9-chemistry-decks";
+import { getG10ChemistryBespokeDeck } from "./curriculum-quiz/grade10-chemistry-decks";
+import { getG11ChemistryBespokeDeck } from "./curriculum-quiz/grade11-chemistry-decks";
+import { getG12ChemistryBespokeDeck } from "./curriculum-quiz/grade12-chemistry-decks";
+import { getG9BiologyBespokeDeck } from "./curriculum-quiz/grade9-biology-decks";
+import { getG10BiologyBespokeDeck } from "./curriculum-quiz/grade10-biology-decks";
+import { getG11BiologyBespokeDeck } from "./curriculum-quiz/grade11-biology-decks";
+import { getG12BiologyBespokeDeck } from "./curriculum-quiz/grade12-biology-decks";
+import { getG9EarthBespokeDeck } from "./curriculum-quiz/grade9-earth-decks";
+import { getG10EarthBespokeDeck } from "./curriculum-quiz/grade10-earth-decks";
+import { getG11EarthBespokeDeck } from "./curriculum-quiz/grade11-earth-decks";
+import { getG12EarthBespokeDeck } from "./curriculum-quiz/grade12-earth-decks";
+import { getG9HistoryBespokeDeck } from "./curriculum-quiz/grade9-history-decks";
+import { getG10HistoryBespokeDeck } from "./curriculum-quiz/grade10-history-decks";
+import { getG11HistoryBespokeDeck } from "./curriculum-quiz/grade11-history-decks";
+import { getG12HistoryBespokeDeck } from "./curriculum-quiz/grade12-history-decks";
+import { getG9GeographyBespokeDeck } from "./curriculum-quiz/grade9-geography-decks";
+import { getG10GeographyBespokeDeck } from "./curriculum-quiz/grade10-geography-decks";
+import { getG11GeographyBespokeDeck } from "./curriculum-quiz/grade11-geography-decks";
+import { getG12GeographyBespokeDeck } from "./curriculum-quiz/grade12-geography-decks";
+import { getG9EnglishBespokeDeck } from "./curriculum-quiz/grade9-english-decks";
+import { getG10EnglishBespokeDeck } from "./curriculum-quiz/grade10-english-decks";
+import { getG12EnglishBespokeDeck } from "./curriculum-quiz/grade12-english-decks";
+import { getG10ICTBespokeDeck } from "./curriculum-quiz/grade10-ict-decks";
+import { getG12ICTBespokeDeck } from "./curriculum-quiz/grade12-ict-decks";
+import { getG9MoralityBespokeDeck } from "./curriculum-quiz/grade9-morality-decks";
+import { getG12MoralityBespokeDeck } from "./curriculum-quiz/grade12-morality-decks";
+import { getG9KhmerBespokeDeck } from "./curriculum-quiz/grade9-khmer-decks";
+import { getG10MathBespokeDeck } from "./curriculum-quiz/grade10-math-decks";
+import { getG11MathBespokeDeck } from "./curriculum-quiz/grade11-math-decks";
+import { getG12MathBespokeDeck } from "./curriculum-quiz/grade12-math-decks";
+import { getG10KhmerBespokeDeck } from "./curriculum-quiz/grade10-khmer-decks";
+import { getG11KhmerBespokeDeck } from "./curriculum-quiz/grade11-khmer-decks";
+import { getG12KhmerBespokeDeck } from "./curriculum-quiz/grade12-khmer-decks";
 import { getGradeStratifiedScienceDeck } from "./curriculum-quiz/science-decks";
 import type {
   QuestionType,
@@ -76,6 +136,32 @@ function getRawCurriculumLabQuestions(lessonId: string): QuizQuestionItem[] {
   // 1. MATHEMATICS LABS
   // ============================================================================
   if (subjectSlug === "mathematics" || id.includes("math")) {
+    // Priority 1: Bespoke per-lesson progressive Grade 7 & Grade 8 Math decks (Basic -> Medium -> Advanced)
+    const g7Bespoke = getG7MathBespokeDeck(lessonId);
+    if (g7Bespoke && g7Bespoke.length > 0) {
+      return g7Bespoke;
+    }
+    const g8Bespoke = getG8MathBespokeDeck(lessonId);
+    if (g8Bespoke && g8Bespoke.length > 0) {
+      return g8Bespoke;
+    }
+    const g9Bespoke = getG9MathBespokeDeck(lessonId);
+    if (g9Bespoke && g9Bespoke.length > 0) {
+      return g9Bespoke;
+    }
+    const g10Bespoke = getG10MathBespokeDeck(lessonId);
+    if (g10Bespoke && g10Bespoke.length > 0) {
+      return g10Bespoke;
+    }
+    const g11Bespoke = getG11MathBespokeDeck(lessonId);
+    if (g11Bespoke && g11Bespoke.length > 0) {
+      return g11Bespoke;
+    }
+    const g12Bespoke = getG12MathBespokeDeck(lessonId);
+    if (g12Bespoke && g12Bespoke.length > 0) {
+      return g12Bespoke;
+    }
+
     // 1A. Definite Integrals (G12 Math 01)
     if (id.includes("g12-math-01") || id.includes("int")) {
       return [
@@ -1012,6 +1098,34 @@ function getRawCurriculumLabQuestions(lessonId: string): QuizQuestionItem[] {
   // 2. BIOLOGY LABS
   // ============================================================================
   if (subjectSlug === "biology" || id.includes("bio")) {
+    const g7BioBespoke = getG7BiologyBespokeDeck(lessonId);
+    if (g7BioBespoke && g7BioBespoke.length > 0) {
+      return g7BioBespoke;
+    }
+
+    const g8BioBespoke = getG8BiologyBespokeDeck(lessonId);
+    if (g8BioBespoke && g8BioBespoke.length > 0) {
+      return g8BioBespoke;
+    }
+
+    const g9BioBespoke = getG9BiologyBespokeDeck(lessonId);
+    if (g9BioBespoke && g9BioBespoke.length > 0) {
+      return g9BioBespoke;
+    }
+
+    const g10BioBespoke = getG10BiologyBespokeDeck(lessonId);
+    if (g10BioBespoke && g10BioBespoke.length > 0) {
+      return g10BioBespoke;
+    }
+    const g11BioBespoke = getG11BiologyBespokeDeck(lessonId);
+    if (g11BioBespoke && g11BioBespoke.length > 0) {
+      return g11BioBespoke;
+    }
+    const g12BioBespoke = getG12BiologyBespokeDeck(lessonId);
+    if (g12BioBespoke && g12BioBespoke.length > 0) {
+      return g12BioBespoke;
+    }
+
     const stratifiedBio = getGradeStratifiedScienceDeck("biology", lessonId, lesson);
     if (stratifiedBio) {
       return stratifiedBio;
@@ -1338,6 +1452,36 @@ function getRawCurriculumLabQuestions(lessonId: string): QuizQuestionItem[] {
   // 3. EARTH & ENVIRONMENTAL SCIENCE LABS
   // ============================================================================
   if (subjectSlug === "earth" || id.includes("earth")) {
+    const g7EarthBespoke = getG7EarthBespokeDeck(lessonId);
+    if (g7EarthBespoke && g7EarthBespoke.length > 0) {
+      return g7EarthBespoke;
+    }
+
+    const g8EarthBespoke = getG8EarthBespokeDeck(lessonId);
+    if (g8EarthBespoke && g8EarthBespoke.length > 0) {
+      return g8EarthBespoke;
+    }
+
+    const g9EarthBespoke = getG9EarthBespokeDeck(lessonId);
+    if (g9EarthBespoke && g9EarthBespoke.length > 0) {
+      return g9EarthBespoke;
+    }
+
+    const g10EarthBespoke = getG10EarthBespokeDeck(lessonId);
+    if (g10EarthBespoke && g10EarthBespoke.length > 0) {
+      return g10EarthBespoke;
+    }
+
+    const g11EarthBespoke = getG11EarthBespokeDeck(lessonId);
+    if (g11EarthBespoke && g11EarthBespoke.length > 0) {
+      return g11EarthBespoke;
+    }
+
+    const g12EarthBespoke = getG12EarthBespokeDeck(lessonId);
+    if (g12EarthBespoke && g12EarthBespoke.length > 0) {
+      return g12EarthBespoke;
+    }
+
     return [
       {
         id: "earth-lab-1",
@@ -1523,6 +1667,31 @@ function getRawCurriculumLabQuestions(lessonId: string): QuizQuestionItem[] {
   // 4. CHEMISTRY LABS
   // ============================================================================
   if (subjectSlug === "chemistry" || id.includes("chem")) {
+    const g7ChemBespoke = getG7ChemistryBespokeDeck(lessonId);
+    if (g7ChemBespoke && g7ChemBespoke.length > 0) {
+      return g7ChemBespoke;
+    }
+    const g8ChemBespoke = getG8ChemistryBespokeDeck(lessonId);
+    if (g8ChemBespoke && g8ChemBespoke.length > 0) {
+      return g8ChemBespoke;
+    }
+    const g9ChemBespoke = getG9ChemistryBespokeDeck(lessonId);
+    if (g9ChemBespoke && g9ChemBespoke.length > 0) {
+      return g9ChemBespoke;
+    }
+    const g10ChemBespoke = getG10ChemistryBespokeDeck(lessonId);
+    if (g10ChemBespoke && g10ChemBespoke.length > 0) {
+      return g10ChemBespoke;
+    }
+    const g11ChemBespoke = getG11ChemistryBespokeDeck(lessonId);
+    if (g11ChemBespoke && g11ChemBespoke.length > 0) {
+      return g11ChemBespoke;
+    }
+    const g12ChemBespoke = getG12ChemistryBespokeDeck(lessonId);
+    if (g12ChemBespoke && g12ChemBespoke.length > 0) {
+      return g12ChemBespoke;
+    }
+
     const stratifiedChem = getGradeStratifiedScienceDeck("chemistry", lessonId, lesson);
     if (stratifiedChem) {
       return stratifiedChem;
@@ -1691,6 +1860,26 @@ function getRawCurriculumLabQuestions(lessonId: string): QuizQuestionItem[] {
   // 5. PHYSICS LABS (DEFAULT & SPECIFIC CHAPTERS)
   // ============================================================================
   if (subjectSlug === "physics" || id.includes("phys")) {
+    const g8PhysBespoke = getG8PhysicsBespokeDeck(lessonId);
+    if (g8PhysBespoke && g8PhysBespoke.length > 0) {
+      return g8PhysBespoke;
+    }
+    const g9PhysBespoke = getG9PhysicsBespokeDeck(lessonId);
+    if (g9PhysBespoke && g9PhysBespoke.length > 0) {
+      return g9PhysBespoke;
+    }
+    const g10PhysBespoke = getG10PhysicsBespokeDeck(lessonId);
+    if (g10PhysBespoke && g10PhysBespoke.length > 0) {
+      return g10PhysBespoke;
+    }
+    const g11PhysBespoke = getG11PhysicsBespokeDeck(lessonId);
+    if (g11PhysBespoke && g11PhysBespoke.length > 0) {
+      return g11PhysBespoke;
+    }
+    const g12PhysBespoke = getG12PhysicsBespokeDeck(lessonId);
+    if (g12PhysBespoke && g12PhysBespoke.length > 0) {
+      return g12PhysBespoke;
+    }
     const stratifiedPhys = getGradeStratifiedScienceDeck("physics", lessonId, lesson);
     if (stratifiedPhys) {
       return stratifiedPhys;
@@ -1842,7 +2031,13 @@ function getRawCurriculumLabQuestions(lessonId: string): QuizQuestionItem[] {
     ];
   }
 
-  // 5A. Grade 7 Physics: Measurements & Density (ការវាស់វែង និងដង់ស៊ីតេ D = m / V)
+  // 5A. Grade 7 Physics Bespoke Progressive Decks (Basic -> Medium -> Advanced)
+  const g7PhysBespoke = getG7PhysicsBespokeDeck(lessonId);
+  if (g7PhysBespoke && g7PhysBespoke.length > 0) {
+    return g7PhysBespoke;
+  }
+
+  // 5B. Grade 7 Physics fallback: Measurements & Density
   if (id.includes("g7-phys-01") || id.includes("density")) {
     return [
       {
@@ -1976,6 +2171,32 @@ function getRawCurriculumLabQuestions(lessonId: string): QuizQuestionItem[] {
   // 6. KHMER LITERATURE & POETRY LABS (ភាសាខ្មែរ និងអក្សរសាស្ត្រ)
   // ============================================================================
   if (subjectSlug === "khmer" || id.includes("khmer")) {
+    const g7KhmerBespoke = getG7KhmerBespokeDeck(lessonId);
+    if (g7KhmerBespoke && g7KhmerBespoke.length > 0) {
+      return g7KhmerBespoke;
+    }
+    const g8KhmerBespoke = getG8KhmerBespokeDeck(lessonId);
+    if (g8KhmerBespoke && g8KhmerBespoke.length > 0) {
+      return g8KhmerBespoke;
+    }
+    const g9KhmerBespoke = getG9KhmerBespokeDeck(lessonId);
+    if (g9KhmerBespoke && g9KhmerBespoke.length > 0) {
+      return g9KhmerBespoke;
+    }
+    const g10KhmerBespoke = getG10KhmerBespokeDeck(lessonId);
+    if (g10KhmerBespoke && g10KhmerBespoke.length > 0) {
+      return g10KhmerBespoke;
+    }
+
+    const g11KhmerBespoke = getG11KhmerBespokeDeck(lessonId);
+    if (g11KhmerBespoke && g11KhmerBespoke.length > 0) {
+      return g11KhmerBespoke;
+    }
+    const g12KhmerBespoke = getG12KhmerBespokeDeck(lessonId);
+    if (g12KhmerBespoke && g12KhmerBespoke.length > 0) {
+      return g12KhmerBespoke;
+    }
+
     return [
       {
         id: "khmer-lab-1",
@@ -2108,9 +2329,67 @@ function getRawCurriculumLabQuestions(lessonId: string): QuizQuestionItem[] {
   }
 
   // ============================================================================
-  // 7. CAMBODIAN & WORLD HISTORY LABS (ប្រវត្តិវិទ្យា)
+  // 7. ENGLISH LANGUAGE LABS (ភាសាអង់គ្លេស)
+  // ============================================================================
+  if (subjectSlug === "english" || id.includes("eng")) {
+    const g7EngBespoke = getG7EnglishBespokeDeck(lessonId);
+    if (g7EngBespoke && g7EngBespoke.length > 0) {
+      return g7EngBespoke;
+    }
+    const g8EngBespoke = getG8EnglishBespokeDeck(lessonId);
+    if (g8EngBespoke && g8EngBespoke.length > 0) {
+      return g8EngBespoke;
+    }
+    const g9EngBespoke = getG9EnglishBespokeDeck(lessonId);
+    if (g9EngBespoke && g9EngBespoke.length > 0) {
+      return g9EngBespoke;
+    }
+
+    const g10EngBespoke = getG10EnglishBespokeDeck(lessonId);
+    if (g10EngBespoke && g10EngBespoke.length > 0) {
+      return g10EngBespoke;
+    }
+
+    const g12EngBespoke = getG12EnglishBespokeDeck(lessonId);
+    if (g12EngBespoke && g12EngBespoke.length > 0) {
+      return g12EngBespoke;
+    }
+  }
+
+  // ============================================================================
+  // 8. CAMBODIAN & WORLD HISTORY LABS (ប្រវត្តិវិទ្យា)
   // ============================================================================
   if (subjectSlug === "history" || id.includes("hist")) {
+    const g7HistBespoke = getG7HistoryBespokeDeck(lessonId);
+    if (g7HistBespoke && g7HistBespoke.length > 0) {
+      return g7HistBespoke;
+    }
+
+    const g8HistBespoke = getG8HistoryBespokeDeck(lessonId);
+    if (g8HistBespoke && g8HistBespoke.length > 0) {
+      return g8HistBespoke;
+    }
+
+    const g9HistBespoke = getG9HistoryBespokeDeck(lessonId);
+    if (g9HistBespoke && g9HistBespoke.length > 0) {
+      return g9HistBespoke;
+    }
+
+    const g10HistBespoke = getG10HistoryBespokeDeck(lessonId);
+    if (g10HistBespoke && g10HistBespoke.length > 0) {
+      return g10HistBespoke;
+    }
+
+    const g11HistBespoke = getG11HistoryBespokeDeck(lessonId);
+    if (g11HistBespoke && g11HistBespoke.length > 0) {
+      return g11HistBespoke;
+    }
+
+    const g12HistBespoke = getG12HistoryBespokeDeck(lessonId);
+    if (g12HistBespoke && g12HistBespoke.length > 0) {
+      return g12HistBespoke;
+    }
+
     return [
       {
         id: "hist-lab-1",
@@ -2202,6 +2481,83 @@ function getRawCurriculumLabQuestions(lessonId: string): QuizQuestionItem[] {
           "The 1991 Paris Agreements established the framework for modern peace and constitutional democracy.",
       },
     ];
+  }
+
+  // ============================================================================
+  // 9. CAMBODIAN & WORLD GEOGRAPHY LABS (ភូមិវិទ្យា)
+  // ============================================================================
+  if (subjectSlug === "geography" || id.includes("geo")) {
+    const g7GeoBespoke = getG7GeographyBespokeDeck(lessonId);
+    if (g7GeoBespoke && g7GeoBespoke.length > 0) {
+      return g7GeoBespoke;
+    }
+
+    const g8GeoBespoke = getG8GeographyBespokeDeck(lessonId);
+    if (g8GeoBespoke && g8GeoBespoke.length > 0) {
+      return g8GeoBespoke;
+    }
+
+    const g9GeoBespoke = getG9GeographyBespokeDeck(lessonId);
+    if (g9GeoBespoke && g9GeoBespoke.length > 0) {
+      return g9GeoBespoke;
+    }
+
+    const g10GeoBespoke = getG10GeographyBespokeDeck(lessonId);
+    if (g10GeoBespoke && g10GeoBespoke.length > 0) {
+      return g10GeoBespoke;
+    }
+
+    const g11GeoBespoke = getG11GeographyBespokeDeck(lessonId);
+    if (g11GeoBespoke && g11GeoBespoke.length > 0) {
+      return g11GeoBespoke;
+    }
+
+    const g12GeoBespoke = getG12GeographyBespokeDeck(lessonId);
+    if (g12GeoBespoke && g12GeoBespoke.length > 0) {
+      return g12GeoBespoke;
+    }
+  }
+
+  // ============================================================================
+  // 10. ICT & DIGITAL LITERACY LABS (ព័ត៌មានវិទ្យា)
+  // ============================================================================
+  if (subjectSlug === "ict" || id.includes("ict")) {
+    const g7ICTBespoke = getG7ICTBespokeDeck(lessonId);
+    if (g7ICTBespoke && g7ICTBespoke.length > 0) {
+      return g7ICTBespoke;
+    }
+    const g8ICTBespoke = getG8ICTBespokeDeck(lessonId);
+    if (g8ICTBespoke && g8ICTBespoke.length > 0) {
+      return g8ICTBespoke;
+    }
+    const g10ICTBespoke = getG10ICTBespokeDeck(lessonId);
+    if (g10ICTBespoke && g10ICTBespoke.length > 0) {
+      return g10ICTBespoke;
+    }
+    const g12ICTBespoke = getG12ICTBespokeDeck(lessonId);
+    if (g12ICTBespoke && g12ICTBespoke.length > 0) {
+      return g12ICTBespoke;
+    }
+  }
+
+  // ============================================================================
+  // 11. MORALITY & CIVICS LABS (សីលធម៌-ពលរដ្ឋ)
+  // ============================================================================
+  if (subjectSlug === "morality" || id.includes("moral")) {
+    const g7MoralBespoke = getG7MoralityBespokeDeck(lessonId);
+    if (g7MoralBespoke && g7MoralBespoke.length > 0) {
+      return g7MoralBespoke;
+    }
+
+    const g9MoralBespoke = getG9MoralityBespokeDeck(lessonId);
+    if (g9MoralBespoke && g9MoralBespoke.length > 0) {
+      return g9MoralBespoke;
+    }
+
+    const g12MoralBespoke = getG12MoralityBespokeDeck(lessonId);
+    if (g12MoralBespoke && g12MoralBespoke.length > 0) {
+      return g12MoralBespoke;
+    }
   }
 
   // 5C. Check grade-stratified decks before falling back to generic questions
@@ -2811,6 +3167,248 @@ function ensureDuolingoQuestionCount(
  * Prioritizes curated authentic calculation exercises and grade-stratified syllabus decks.
  */
 export function getCurriculumLabQuestions(lessonId: string): QuizQuestionItem[] {
+  // Bespoke per-lesson progressive decks preserve strict Basic -> Medium -> Advanced ordering
+  const g7MathBespoke = getG7MathBespokeDeck(lessonId);
+  if (g7MathBespoke && g7MathBespoke.length > 0) {
+    return g7MathBespoke;
+  }
+  const g7PhysBespoke = getG7PhysicsBespokeDeck(lessonId);
+  if (g7PhysBespoke && g7PhysBespoke.length > 0) {
+    return g7PhysBespoke;
+  }
+  const g7ChemBespoke = getG7ChemistryBespokeDeck(lessonId);
+  if (g7ChemBespoke && g7ChemBespoke.length > 0) {
+    return g7ChemBespoke;
+  }
+  const g7BioBespoke = getG7BiologyBespokeDeck(lessonId);
+  if (g7BioBespoke && g7BioBespoke.length > 0) {
+    return g7BioBespoke;
+  }
+  const g7EarthBespoke = getG7EarthBespokeDeck(lessonId);
+  if (g7EarthBespoke && g7EarthBespoke.length > 0) {
+    return g7EarthBespoke;
+  }
+  const g7KhmerBespoke = getG7KhmerBespokeDeck(lessonId);
+  if (g7KhmerBespoke && g7KhmerBespoke.length > 0) {
+    return g7KhmerBespoke;
+  }
+  const g7EngBespoke = getG7EnglishBespokeDeck(lessonId);
+  if (g7EngBespoke && g7EngBespoke.length > 0) {
+    return g7EngBespoke;
+  }
+  const g7HistBespoke = getG7HistoryBespokeDeck(lessonId);
+  if (g7HistBespoke && g7HistBespoke.length > 0) {
+    return g7HistBespoke;
+  }
+  const g7GeoBespoke = getG7GeographyBespokeDeck(lessonId);
+  if (g7GeoBespoke && g7GeoBespoke.length > 0) {
+    return g7GeoBespoke;
+  }
+  const g7ICTBespoke = getG7ICTBespokeDeck(lessonId);
+  if (g7ICTBespoke && g7ICTBespoke.length > 0) {
+    return g7ICTBespoke;
+  }
+  const g7MoralBespoke = getG7MoralityBespokeDeck(lessonId);
+  if (g7MoralBespoke && g7MoralBespoke.length > 0) {
+    return g7MoralBespoke;
+  }
+  const g8MathBespoke = getG8MathBespokeDeck(lessonId);
+  if (g8MathBespoke && g8MathBespoke.length > 0) {
+    return g8MathBespoke;
+  }
+  const g8PhysBespoke = getG8PhysicsBespokeDeck(lessonId);
+  if (g8PhysBespoke && g8PhysBespoke.length > 0) {
+    return g8PhysBespoke;
+  }
+  const g8ChemBespoke = getG8ChemistryBespokeDeck(lessonId);
+  if (g8ChemBespoke && g8ChemBespoke.length > 0) {
+    return g8ChemBespoke;
+  }
+  const g8BioBespoke = getG8BiologyBespokeDeck(lessonId);
+  if (g8BioBespoke && g8BioBespoke.length > 0) {
+    return g8BioBespoke;
+  }
+  const g8EarthBespoke = getG8EarthBespokeDeck(lessonId);
+  if (g8EarthBespoke && g8EarthBespoke.length > 0) {
+    return g8EarthBespoke;
+  }
+  const g8HistBespoke = getG8HistoryBespokeDeck(lessonId);
+  if (g8HistBespoke && g8HistBespoke.length > 0) {
+    return g8HistBespoke;
+  }
+  const g8GeoBespoke = getG8GeographyBespokeDeck(lessonId);
+  if (g8GeoBespoke && g8GeoBespoke.length > 0) {
+    return g8GeoBespoke;
+  }
+  const g8KhmerBespoke = getG8KhmerBespokeDeck(lessonId);
+  if (g8KhmerBespoke && g8KhmerBespoke.length > 0) {
+    return g8KhmerBespoke;
+  }
+  const g8EngBespoke = getG8EnglishBespokeDeck(lessonId);
+  if (g8EngBespoke && g8EngBespoke.length > 0) {
+    return g8EngBespoke;
+  }
+  const g8ICTBespoke = getG8ICTBespokeDeck(lessonId);
+  if (g8ICTBespoke && g8ICTBespoke.length > 0) {
+    return g8ICTBespoke;
+  }
+  const g9MathBespoke = getG9MathBespokeDeck(lessonId);
+  if (g9MathBespoke && g9MathBespoke.length > 0) {
+    return g9MathBespoke;
+  }
+  const g9PhysBespoke = getG9PhysicsBespokeDeck(lessonId);
+  if (g9PhysBespoke && g9PhysBespoke.length > 0) {
+    return g9PhysBespoke;
+  }
+  const g9ChemBespoke = getG9ChemistryBespokeDeck(lessonId);
+  if (g9ChemBespoke && g9ChemBespoke.length > 0) {
+    return g9ChemBespoke;
+  }
+  const g9BioBespoke = getG9BiologyBespokeDeck(lessonId);
+  if (g9BioBespoke && g9BioBespoke.length > 0) {
+    return g9BioBespoke;
+  }
+  const g9EarthBespoke = getG9EarthBespokeDeck(lessonId);
+  if (g9EarthBespoke && g9EarthBespoke.length > 0) {
+    return g9EarthBespoke;
+  }
+  const g9HistBespoke = getG9HistoryBespokeDeck(lessonId);
+  if (g9HistBespoke && g9HistBespoke.length > 0) {
+    return g9HistBespoke;
+  }
+  const g9GeoBespoke = getG9GeographyBespokeDeck(lessonId);
+  if (g9GeoBespoke && g9GeoBespoke.length > 0) {
+    return g9GeoBespoke;
+  }
+  const g9EngBespoke = getG9EnglishBespokeDeck(lessonId);
+  if (g9EngBespoke && g9EngBespoke.length > 0) {
+    return g9EngBespoke;
+  }
+  const g9MoralBespoke = getG9MoralityBespokeDeck(lessonId);
+  if (g9MoralBespoke && g9MoralBespoke.length > 0) {
+    return g9MoralBespoke;
+  }
+  const g12MoralBespoke = getG12MoralityBespokeDeck(lessonId);
+  if (g12MoralBespoke && g12MoralBespoke.length > 0) {
+    return g12MoralBespoke;
+  }
+  const g9KhmerBespoke = getG9KhmerBespokeDeck(lessonId);
+  if (g9KhmerBespoke && g9KhmerBespoke.length > 0) {
+    return g9KhmerBespoke;
+  }
+  const g10MathBespoke = getG10MathBespokeDeck(lessonId);
+  if (g10MathBespoke && g10MathBespoke.length > 0) {
+    return g10MathBespoke;
+  }
+  const g11MathBespoke = getG11MathBespokeDeck(lessonId);
+  if (g11MathBespoke && g11MathBespoke.length > 0) {
+    return g11MathBespoke;
+  }
+  const g12MathBespoke = getG12MathBespokeDeck(lessonId);
+  if (g12MathBespoke && g12MathBespoke.length > 0) {
+    return g12MathBespoke;
+  }
+  const g10KhmerBespoke = getG10KhmerBespokeDeck(lessonId);
+  if (g10KhmerBespoke && g10KhmerBespoke.length > 0) {
+    return g10KhmerBespoke;
+  }
+  const g11KhmerBespoke = getG11KhmerBespokeDeck(lessonId);
+  if (g11KhmerBespoke && g11KhmerBespoke.length > 0) {
+    return g11KhmerBespoke;
+  }
+  const g12KhmerBespoke = getG12KhmerBespokeDeck(lessonId);
+  if (g12KhmerBespoke && g12KhmerBespoke.length > 0) {
+    return g12KhmerBespoke;
+  }
+  const g10PhysBespoke = getG10PhysicsBespokeDeck(lessonId);
+  if (g10PhysBespoke && g10PhysBespoke.length > 0) {
+    return g10PhysBespoke;
+  }
+  const g11PhysBespoke = getG11PhysicsBespokeDeck(lessonId);
+  if (g11PhysBespoke && g11PhysBespoke.length > 0) {
+    return g11PhysBespoke;
+  }
+  const g12PhysBespoke = getG12PhysicsBespokeDeck(lessonId);
+  if (g12PhysBespoke && g12PhysBespoke.length > 0) {
+    return g12PhysBespoke;
+  }
+  const g10ChemBespoke = getG10ChemistryBespokeDeck(lessonId);
+  if (g10ChemBespoke && g10ChemBespoke.length > 0) {
+    return g10ChemBespoke;
+  }
+  const g11ChemBespoke = getG11ChemistryBespokeDeck(lessonId);
+  if (g11ChemBespoke && g11ChemBespoke.length > 0) {
+    return g11ChemBespoke;
+  }
+  const g12ChemBespoke = getG12ChemistryBespokeDeck(lessonId);
+  if (g12ChemBespoke && g12ChemBespoke.length > 0) {
+    return g12ChemBespoke;
+  }
+  const g10BioBespoke = getG10BiologyBespokeDeck(lessonId);
+  if (g10BioBespoke && g10BioBespoke.length > 0) {
+    return g10BioBespoke;
+  }
+  const g11BioBespoke = getG11BiologyBespokeDeck(lessonId);
+  if (g11BioBespoke && g11BioBespoke.length > 0) {
+    return g11BioBespoke;
+  }
+  const g12BioBespoke = getG12BiologyBespokeDeck(lessonId);
+  if (g12BioBespoke && g12BioBespoke.length > 0) {
+    return g12BioBespoke;
+  }
+  const g10EarthBespoke = getG10EarthBespokeDeck(lessonId);
+  if (g10EarthBespoke && g10EarthBespoke.length > 0) {
+    return g10EarthBespoke;
+  }
+  const g11EarthBespoke = getG11EarthBespokeDeck(lessonId);
+  if (g11EarthBespoke && g11EarthBespoke.length > 0) {
+    return g11EarthBespoke;
+  }
+  const g12EarthBespoke = getG12EarthBespokeDeck(lessonId);
+  if (g12EarthBespoke && g12EarthBespoke.length > 0) {
+    return g12EarthBespoke;
+  }
+  const g10HistBespoke = getG10HistoryBespokeDeck(lessonId);
+  if (g10HistBespoke && g10HistBespoke.length > 0) {
+    return g10HistBespoke;
+  }
+  const g11HistBespoke = getG11HistoryBespokeDeck(lessonId);
+  if (g11HistBespoke && g11HistBespoke.length > 0) {
+    return g11HistBespoke;
+  }
+  const g12HistBespoke = getG12HistoryBespokeDeck(lessonId);
+  if (g12HistBespoke && g12HistBespoke.length > 0) {
+    return g12HistBespoke;
+  }
+  const g10GeoBespoke = getG10GeographyBespokeDeck(lessonId);
+  if (g10GeoBespoke && g10GeoBespoke.length > 0) {
+    return g10GeoBespoke;
+  }
+  const g11GeoBespoke = getG11GeographyBespokeDeck(lessonId);
+  if (g11GeoBespoke && g11GeoBespoke.length > 0) {
+    return g11GeoBespoke;
+  }
+  const g12GeoBespoke = getG12GeographyBespokeDeck(lessonId);
+  if (g12GeoBespoke && g12GeoBespoke.length > 0) {
+    return g12GeoBespoke;
+  }
+  const g10EngBespoke = getG10EnglishBespokeDeck(lessonId);
+  if (g10EngBespoke && g10EngBespoke.length > 0) {
+    return g10EngBespoke;
+  }
+  const g12EngBespoke = getG12EnglishBespokeDeck(lessonId);
+  if (g12EngBespoke && g12EngBespoke.length > 0) {
+    return g12EngBespoke;
+  }
+  const g10ICTBespoke = getG10ICTBespokeDeck(lessonId);
+  if (g10ICTBespoke && g10ICTBespoke.length > 0) {
+    return g10ICTBespoke;
+  }
+  const g12ICTBespoke = getG12ICTBespokeDeck(lessonId);
+  if (g12ICTBespoke && g12ICTBespoke.length > 0) {
+    return g12ICTBespoke;
+  }
+
   const lesson = getCuratedLesson(lessonId);
   const curatedExercises =
     CURATED_PRACTICE_BANK[lessonId] ||

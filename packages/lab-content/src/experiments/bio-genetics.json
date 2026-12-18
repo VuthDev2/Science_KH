@@ -1,0 +1,29 @@
+{
+  "id": "bio-genetics",
+  "slug": "mendelian-genetics-pedigree-chi-square",
+  "subject": "biology",
+  "gradeRange": [12, 12],
+  "grades": [9, 12],
+  "title": { "km": "តំណពូជម៉ង់ដែល និងតេស្ត Chi-Square (χ²)", "en": "Mendelian Genetics & Chi-Square Lab" },
+  "subtitle": { "km": "បង្កាត់ម៉ូណូអ៊ីប្រ៊ីដ និងឌីអ៊ីប្រ៊ីដ ជាមួយតារាង Punnett និងតេស្ត χ² លើកូន F₂", "en": "Interactive Punnett square, stochastic F₁/F₂ offspring sampling & χ² goodness-of-fit test" },
+  "objective": { "km": "ព្យាករណ៍សមាមាត្រ 3:1 និង 9:3:3:1 ដោយតារាង Punnett និងផ្ទៀងផ្ទាត់ដោយតេស្ត χ²។", "en": "Predict 3:1 and 9:3:3:1 ratios using Punnett squares and test stochastic offspring with χ²." },
+  "topics": ["genetics", "mendel", "punnett square", "chi square"],
+  "tags": { "km": ["តំណពូជ", "ម៉ង់ដែល", "Punnett", "ជីវវិទ្យា"], "en": ["genetics", "mendel", "punnett", "chi-square", "pedigree"] },
+  "difficulty": "intermediate",
+  "estimatedMinutes": 16,
+  "prerequisites": [{ "km": "អាឡែលលេច និងអាឡែលអន់", "en": "Dominant & recessive alleles" }],
+  "apparatus": [
+    { "id": "punnett", "name": { "km": "តារាង Punnett អន្តរកម្ម", "en": "Interactive Punnett Square" } },
+    { "id": "sampler", "name": { "km": "ម៉ាស៊ីនបង្កាត់កូន F₂", "en": "F₂ Offspring Sampler" } }
+  ],
+  "parameters": [],
+  "measuredQuantities": [
+    { "id": "chiSquare", "label": { "km": "តម្លៃ χ²", "en": "Chi-Square χ²" }, "symbol": "χ²", "unit": "", "studentMeasured": true }
+  ],
+  "steps": [
+    { "id": "gn-1", "order": 1, "title": { "km": "ជ្រើសរើសមេបា និងបង្កាត់ 400 កូន", "en": "Cross Parents & Run χ² Test" }, "instruction": { "km": "ជ្រើសរើសសែនមេបា (ឧ. Aa × Aa) ចុចបង្កាត់កូន 400 ដើម រួចពិនិត្យតម្លៃ χ² (p = 0.05)។", "en": "Pick parent genotypes (e.g. Aa × Aa), sample 400 offspring, and check if χ² passes at p = 0.05." }, "observe": { "km": "បើ χ² ≤ 3.841 (df=1) លទ្ធផលសមស្របតាមច្បាប់ម៉ង់ដែល 3:1។", "en": "When χ² ≤ 3.841 (df=1), observed counts fit the 3:1 Mendelian expectation." } }
+  ],
+  "safetyRules": [],
+  "safetyNotes": [{ "km": "សំណាកធំ (400–1000 កូន) ជួយកាត់បន្ថយគម្លាតចៃដន្យ។", "en": "Larger sample sizes (400–1000 offspring) reduce random sampling deviation." }],
+  "isFlagshipReady": true
+}

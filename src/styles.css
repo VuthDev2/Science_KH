@@ -1,5 +1,6 @@
 @import "tailwindcss" source(none);
 @source "../src";
+@source "../packages";
 @import "tw-animate-css";
 @import "katex/dist/katex.min.css";
 
@@ -284,6 +285,48 @@ section[id] {
   animation: typingDot 1.4s infinite ease-in-out 0.4s;
 }
 
+/* Minimalist Floating & Ambient Landing Animations */
+@keyframes floatGentle {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(1.2deg);
+  }
+}
+
+@keyframes shimmerSweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(200%);
+  }
+}
+
+.animate-float-gentle {
+  animation: floatGentle 5.5s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: floatSlow 7s ease-in-out infinite;
+}
+
+.animate-shimmer-sweep {
+  animation: shimmerSweep 3.2s ease-in-out infinite;
+}
+
 /* Accessibility: Respect user motion preferences */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -336,6 +379,10 @@ section[id] {
   font-size: 1.05em;
   text-rendering: auto;
   line-height: 1.2;
+}
+
+.lesson-prose :not(.katex-display) > .katex {
+  margin-inline: 0.125em;
 }
 
 .katex-html {

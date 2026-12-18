@@ -1,0 +1,22 @@
+{
+  "id": "phys-simple-machines",
+  "slug": "levers-and-pulleys",
+  "subject": "physics",
+  "gradeRange": [8, 9],
+  "grades": [8, 9],
+  "title": { "km": "ផលប្រយោជន៍មេកានិច (ឃ្នាស់ និងរ៉ក)", "en": "Mechanical Advantage (Levers & Pulleys)" },
+  "subtitle": { "km": "រកលំនឹងម៉ូម៉ង់ F_E·d_E = F_L·d_L និងប្រៀបធៀបរ៉កនឹង និងរ៉កចល័ត", "en": "Real-time torque balance & fixed vs. movable pulley dynamometer" },
+  "objective": { "km": "ផ្ទៀងផ្ទាត់លក្ខខណ្ឌលំនឹងឃ្នាស់ និងគណនាផលប្រយោជន៍មេកានិច MA = F_L / F_E។", "en": "Verify lever equilibrium F_E·d_E = F_L·d_L and measure mechanical advantage." },
+  "topics": ["lever", "torque", "pulley", "mechanical advantage"],
+  "tags": { "km": ["ឃ្នាស់", "រ៉ក", "ម៉ូម៉ង់", "កម្លាំង"], "en": ["lever", "pulley", "torque", "force", "measure"] },
+  "difficulty": "beginner",
+  "estimatedMinutes": 15,
+  "prerequisites": [{ "km": "កម្លាំង និងប្រវែង", "en": "Force & distance" }],
+  "apparatus": [{ "id": "lever", "name": { "km": "ដងឃ្នាស់", "en": "Meter Lever Beam" } }, { "id": "dynamometer", "name": { "km": "ឌីណាម៉ូម៉ែត្រ", "en": "Spring Balance" } }],
+  "parameters": [],
+  "measuredQuantities": [{ "id": "effortForceN", "label": { "km": "កម្លាំងទាញ F_E", "en": "Balanced Effort F_E" }, "symbol": "F_E", "unit": "N", "studentMeasured": true }],
+  "steps": [{ "id": "sm-1", "order": 1, "title": { "km": "រកលំនឹងដងឃ្នាស់", "en": "Balance the Lever" }, "instruction": { "km": "កែតម្រូវ F_E និង d_E រហូតដល់ភ្លើងពណ៌បៃតងភ្លឺ (លំនឹង)។", "en": "Adjust F_E and d_E until the beam levels and the green balance indicator lights up." }, "observe": { "km": "ពេលមានលំនឹង F_E · d_E = F_L · d_L។", "en": "At balance, F_E · d_E = F_L · d_L." } }],
+  "safetyRules": [],
+  "safetyNotes": [{ "km": "កុំប្រើកម្លាំងលើស 10 N លើឌីណាម៉ូម៉ែត្រ។", "en": "Do not exceed 10 N on the spring balance." }],
+  "isFlagshipReady": true
+}

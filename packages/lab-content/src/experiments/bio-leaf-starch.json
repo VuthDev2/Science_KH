@@ -1,0 +1,22 @@
+{
+  "id": "bio-leaf-starch",
+  "slug": "leaf-starch-test",
+  "subject": "biology",
+  "gradeRange": [8, 9],
+  "grades": [8, 9],
+  "title": { "km": "ការធ្វើតេស្តរកអាមីដុងក្នុងស្លឹកបៃតង", "en": "Testing a Green Leaf for Starch" },
+  "subtitle": { "km": "ស្ងោរស្លឹក បិទភ្លើងមុនដាក់អេតាណុល និងបន្តក់អ៊ីយ៉ូត", "en": "Boiling water, ethanol bath safety check & iodine starch test" },
+  "objective": { "km": "បញ្ជាក់ថាស្លឹកបៃតងដែលត្រូវពន្លឺព្រះអាទិត្យផលិតអាមីដុង (I₂ ប្រែជាពណ៌ខៀវ-ខ្មៅ)។", "en": "Verify photosynthesis produces starch in sunlit leaves while turning burner OFF before ethanol bath." },
+  "topics": ["photosynthesis", "starch", "iodine", "chlorophyll"],
+  "tags": { "km": ["អាមីដុង", "រស្មីសំយោគ", "ស្លឹក", "អ៊ីយ៉ូត"], "en": ["starch", "leaf", "photosynthesis", "iodine", "test"] },
+  "difficulty": "beginner",
+  "estimatedMinutes": 15,
+  "prerequisites": [{ "km": "រស្មីសំយោគ", "en": "Photosynthesis" }],
+  "apparatus": [{ "id": "water-bath", "name": { "km": "អាងទឹកពុះ", "en": "Boiling Water Bath" } }, { "id": "ethanol", "name": { "km": "អេតាណុល", "en": "Ethanol Tube" } }],
+  "parameters": [],
+  "measuredQuantities": [],
+  "steps": [{ "id": "leaf-1", "order": 1, "title": { "km": "ស្ងោរ -> បិទភ្លើង -> អេតាណុល -> អ៊ីយ៉ូត", "en": "Boil -> Burner OFF -> Ethanol -> Iodine" }, "instruction": { "km": "ត្រូវចុចបិទចង្កៀងជាមុន មុនពេលដាក់បំពង់អេតាណុល!", "en": "Switch the burner OFF before placing the ethanol tube into hot water!" }, "observe": { "km": "ស្លឹកត្រូវពន្លឺប្រែជាខៀវ-ខ្មៅជាមួយ I₂។", "en": "Sunlit leaf turns blue-black with iodine." } }],
+  "safetyRules": [],
+  "safetyNotes": [{ "km": "ហាមដុតអេតាណុលផ្ទាល់លើភ្លើង! អេតាណុលងាយឆេះណាស់។", "en": "CRITICAL: Never heat ethanol over an open flame." }],
+  "isFlagshipReady": true
+}
