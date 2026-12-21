@@ -56,6 +56,7 @@ import {
   PlayCircle,
 } from "lucide-react";
 import { MockExamSimulator } from "@/components/features/exams/mock-exam-simulator";
+import { VirtualExamRoom } from "@/components/features/exams/virtual-exam-room";
 import { ExamPrintView } from "@/components/features/exams/exam-print-view";
 import { toast } from "sonner";
 import {
@@ -816,7 +817,7 @@ function formatAttribution(paper: HistoricalExamPaper, isKhmer: boolean = true):
 function ExamsArchivePage() {
   const navigate = useNavigate();
   const search = Route.useSearch();
-  const { lang } = useProfile();
+  const { lang, data: profile } = useProfile();
   const isKhmer = lang === "km";
 
   // ============================================================================
@@ -848,6 +849,25 @@ function ExamsArchivePage() {
     return null;
   });
   const [simulatorExam, setSimulatorExam] = useState<HistoricalExamPaper | null>(null);
+  const [virtualRoomExam, setVirtualRoomExam] = useState<HistoricalExamPaper | null>(null);
+
+  const interactivePapers = useMemo(
+    () => HISTORICAL_EXAM_ARCHIVE.filter((p) => p.questions && p.questions.length > 0),
+    []
+  );
+  const [selectedRoomPaperId, setSelectedRoomPaperId] = useState<string>("");
+
+  const activeRoomPaper = useMemo(() => {
+    if (selectedRoomPaperId) {
+      const found = interactivePapers.find((p) => p.id === selectedRoomPaperId);
+      if (found) return found;
+    }
+    return (
+      interactivePapers.find((p) => p.examinationCategory === category) ||
+      interactivePapers[0] ||
+      null
+    );
+  }, [interactivePapers, selectedRoomPaperId, category]);
   const [printExam, setPrintExam] = useState<HistoricalExamPaper | null>(null);
   const [modalTab, setModalTab] = useState<"paper" | "rubric" | "formulas" | "topics">("paper");
   const [expandedQuestionId, setExpandedQuestionId] = useState<number | null>(null);
@@ -1380,6 +1400,58 @@ function ExamsArchivePage() {
         {/* 2. UNIFIED ACADEMIC SEARCH & CONTROL PANEL (DESKTOP & MOBILE)*/}
         {/* ============================================================ */}
         <section className="w-full mx-auto px-4 sm:px-6 lg:px-0 space-y-4 pb-32 lg:pb-8">
+          {/* Clean ScienceKH Virtual Exam Room Launcher Card */}
+          {activeRoomPaper && (
+            <div className="p-4 sm:p-5 rounded-3xl bg-white dark:bg-slate-900 border border-[#E5EAF0] dark:border-slate-800 shadow-2xs flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+              <div className="flex items-start gap-3.5">
+                <div className="w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 flex items-center justify-center text-[#059669] shrink-0">
+                  <ShieldCheck className="w-5 h-5" />
+                </div>
+                <div className="space-y-0.5">
+                  <div className="flex items-center gap-2">
+                    <h2 className="text-sm sm:text-base font-extrabold text-[#111827] dark:text-white">
+                      {isKhmer ? "បន្ទប់ប្រឡងនិម្មិត MoEYS" : "Virtual Exam Room"}
+                    </h2>
+                    <span className="px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-[#059669] dark:text-emerald-400 text-[10px] font-bold border border-emerald-200 dark:border-emerald-800">
+                      {isKhmer ? "សាកល្បងសមត្ថភាព" : "Timed Hall"}
+                    </span>
+                  </div>
+                  <p className="text-xs text-[#64748B] dark:text-slate-400 leading-relaxed">
+                    {isKhmer
+                      ? "ហ្វឹកហាត់ប្រឡងក្រោមលក្ខខណ្ឌផ្លូវការ កំណត់ម៉ោង ក្រដាសព្រាង និងវាស់ស្ទង់សមត្ថភាព។"
+                      : "Practice under realistic timed exam hall conditions with scratchpad, proctoring, and scoring rubric."}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
+                <select
+                  aria-label={isKhmer ? "ជ្រើសរើសវិញ្ញាសាប្រឡង" : "Select exam paper"}
+                  value={activeRoomPaper.id}
+                  onChange={(e) => setSelectedRoomPaperId(e.target.value)}
+                  className="h-10 px-3.5 rounded-2xl bg-[#F8FAFC] dark:bg-slate-800 border border-[#E5EAF0] dark:border-slate-700 text-xs font-semibold text-[#111827] dark:text-white focus:outline-none focus:border-[#059669] max-w-full sm:max-w-[280px] truncate"
+                >
+                  {interactivePapers.map((p) => (
+                    <option key={p.id} value={p.id}>
+                      {isKhmer ? p.originalTitleKh : p.titleEn} ({p.questions?.length ?? 0})
+                    </option>
+                  ))}
+                </select>
+                <button
+                  type="button"
+                  onClick={() => {
+                    sounds.playVictory();
+                    setVirtualRoomExam(activeRoomPaper);
+                  }}
+                  className="h-10 px-4 rounded-2xl bg-[#059669] hover:bg-emerald-700 text-white text-xs font-extrabold border-b-[3px] border-emerald-800 active:border-b-0 active:translate-y-0.5 transition cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
+                >
+                  <ShieldCheck className="w-3.5 h-3.5" />
+                  <span>{isKhmer ? "ចូលបន្ទប់ប្រឡង" : "Enter Exam Room"}</span>
+                </button>
+              </div>
+            </div>
+          )}
+
           {/* Fast Search Input Box */}
           <div className="relative">
             <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
@@ -1779,19 +1851,34 @@ function ExamsArchivePage() {
                           {/* Actions: Quick Mock Exam & View Paper */}
                           <div className="flex items-center gap-2 pl-1 shrink-0">
                             {paper.questions && paper.questions.length > 0 && (
-                              <button
-                                type="button"
-                                onClick={(e) => {
-                                  e.stopPropagation();
-                                  sounds.playPop();
-                                  setSimulatorExam(paper);
-                                }}
-                                title={isKhmer ? "ធ្វើតេស្តសាកល្បង (Timed Mock Exam)" : "Timed Mock Exam"}
-                                className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-[#059669] dark:text-emerald-400 font-bold text-xs hover:bg-emerald-100 transition border border-emerald-200 dark:border-emerald-800 active:scale-95 cursor-pointer shadow-2xs"
-                              >
-                                <Clock className="h-3 w-3" />
-                                <span>{isKhmer ? "តេស្ត" : "Test"}</span>
-                              </button>
+                              <>
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    sounds.playPop();
+                                    setVirtualRoomExam(paper);
+                                  }}
+                                  title={isKhmer ? "ចូលបន្ទប់ប្រឡងនិម្មិត (Virtual Exam Room)" : "Virtual Exam Room"}
+                                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 font-bold text-xs hover:bg-indigo-100 transition border border-indigo-200 dark:border-indigo-800 active:scale-95 cursor-pointer shadow-2xs"
+                                >
+                                  <ShieldCheck className="h-3 w-3" />
+                                  <span>{isKhmer ? "បន្ទប់ប្រឡង" : "Exam Room"}</span>
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={(e) => {
+                                    e.stopPropagation();
+                                    sounds.playPop();
+                                    setSimulatorExam(paper);
+                                  }}
+                                  title={isKhmer ? "ធ្វើតេស្តសាកល្បង (Timed Mock Exam)" : "Timed Mock Exam"}
+                                  className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-[#059669] dark:text-emerald-400 font-bold text-xs hover:bg-emerald-100 transition border border-emerald-200 dark:border-emerald-800 active:scale-95 cursor-pointer shadow-2xs"
+                                >
+                                  <Clock className="h-3 w-3" />
+                                  <span>{isKhmer ? "តេស្ត" : "Test"}</span>
+                                </button>
+                              </>
                             )}
                             <span className="text-xs font-bold text-[#059669] dark:text-emerald-400 group-hover:translate-x-0.5 transition-transform flex items-center gap-0.5">
                               <span>{isKhmer ? "បើកវិញ្ញាសា" : "View Paper"}</span>
@@ -2158,6 +2245,17 @@ function ExamsArchivePage() {
                     <div className="flex items-center gap-2 shrink-0">
                       {activeExam.questions && activeExam.questions.length > 0 && (
                         <>
+                          <button
+                            type="button"
+                            onClick={() => {
+                              sounds.playVictory();
+                              setVirtualRoomExam(activeExam);
+                            }}
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs shadow-xs border-b-[2px] border-indigo-800 active:border-b-0 active:translate-y-0.5 transition cursor-pointer"
+                          >
+                            <ShieldCheck className="w-3.5 h-3.5" />
+                            <span>{isKhmer ? "បន្ទប់ប្រឡងនិម្មិត" : "Virtual Exam Room"}</span>
+                          </button>
                           <button
                             type="button"
                             onClick={() => {
@@ -3064,6 +3162,17 @@ function ExamsArchivePage() {
           <MockExamSimulator
             paper={simulatorExam}
             onClose={() => setSimulatorExam(null)}
+          />
+        )}
+
+        {virtualRoomExam && (
+          <VirtualExamRoom
+            paper={virtualRoomExam}
+            candidateName={
+              profile?.full_name || (isKhmer ? "បេក្ខជន ScienceKH" : "ScienceKH Candidate")
+            }
+            isKhmer={isKhmer}
+            onClose={() => setVirtualRoomExam(null)}
           />
         )}
 

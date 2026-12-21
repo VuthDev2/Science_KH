@@ -19,6 +19,7 @@ import { SuperPaywallModal } from "../components/super/super-paywall-modal";
 import { MistakeReviewDrawer } from "../components/super/mistake-review-drawer";
 import { Toaster } from "../components/ui/sonner";
 import { initNativeMobile } from "../lib/native-mobile";
+import { initOfflineSyncListeners } from "../lib/offline";
 
 import { SITE_CONFIG } from "../lib/seo/constants";
 import { generateOrganizationSchema } from "../lib/seo/schema-generator";
@@ -180,6 +181,7 @@ function RootComponent() {
 
   useEffect(() => {
     initNativeMobile();
+    initOfflineSyncListeners();
   }, []);
 
   return (

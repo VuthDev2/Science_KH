@@ -51,6 +51,9 @@ import {
   Calculator,
   Dna,
   Landmark,
+  Eye,
+  EyeOff,
+  KeyRound,
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -300,6 +303,114 @@ function ProfilePage() {
   const qc = useQueryClient();
   const isKhmer = activeLang === "km";
   const isGuest = user?.app_metadata?.provider === "guest" || user?.id === GUEST_USER_ID;
+  const hasEmailPassword = Boolean(
+    user?.identities?.some((id) => id.provider === "email") ||
+      user?.app_metadata?.provider === "email"
+  );
+
+  // Change / Set Password State
+  const [isPasswordOpen, setIsPasswordOpen] = useState(false);
+  const [currentPassword, setCurrentPassword] = useState("");
+  const [newPassword, setNewPassword] = useState("");
+  const [confirmNewPassword, setConfirmNewPassword] = useState("");
+  const [showCurrentPwd, setShowCurrentPwd] = useState(false);
+  const [showNewPwd, setShowNewPwd] = useState(false);
+  const [passwordError, setPasswordError] = useState<string | null>(null);
+  const [isUpdatingPassword, setIsUpdatingPassword] = useState(false);
+
+  const handleUpdatePassword = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setPasswordError(null);
+
+    if (isGuest) {
+      setPasswordError(
+        isKhmer
+          ? "គណនីភ្ញៀវមិនអាចកំណត់ពាក្យសម្ងាត់បានទេ។ សូមចុះឈ្មោះគណនីជាមុន។"
+          : "Guest accounts cannot set a password. Please sign up first."
+      );
+      return;
+    }
+
+    if (hasEmailPassword && !currentPassword) {
+      setPasswordError(
+        isKhmer ? "សូមបញ្ចូលពាក្យសម្ងាត់បច្ចុប្បន្ន។" : "Please enter your current password."
+      );
+      return;
+    }
+
+    if (newPassword.length < 6) {
+      setPasswordError(
+        isKhmer
+          ? "ពាក្យសម្ងាត់ថ្មីត្រូវមានយ៉ាងតិច ៦ តួអក្សរ។"
+          : "New password must be at least 6 characters."
+      );
+      return;
+    }
+
+    if (hasEmailPassword && newPassword === currentPassword) {
+      setPasswordError(
+        isKhmer
+          ? "ពាក្យសម្ងាត់ថ្មីមិនអាចដូចពាក្យសម្ងាត់ចាស់ទេ។"
+          : "New password must be different from your current password."
+      );
+      return;
+    }
+
+    if (newPassword !== confirmNewPassword) {
+      setPasswordError(
+        isKhmer
+          ? "ការបញ្ជាក់ពាក្យសម្ងាត់ថ្មីមិនត្រូវគ្នាទេ។"
+          : "New passwords do not match."
+      );
+      return;
+    }
+
+    setIsUpdatingPassword(true);
+    try {
+      if (hasEmailPassword && user?.email) {
+        const { error: verifyErr } = await supabase.auth.signInWithPassword({
+          email: user.email,
+          password: currentPassword,
+        });
+        if (verifyErr) {
+          setPasswordError(
+            isKhmer
+              ? "ពាក្យសម្ងាត់បច្ចុប្បន្នមិនត្រឹមត្រូវទេ។"
+              : "Current password is incorrect."
+          );
+          return;
+        }
+      }
+
+      const { error } = await supabase.auth.updateUser({ password: newPassword });
+      if (error) {
+        setPasswordError(error.message);
+        return;
+      }
+
+      toast.success(
+        hasEmailPassword
+          ? isKhmer
+            ? "បានផ្លាស់ប្តូរពាក្យសម្ងាត់ដោយជោគជ័យ!"
+            : "Password updated successfully!"
+          : isKhmer
+            ? "បានកំណត់ពាក្យសម្ងាត់ដោយជោគជ័យ!"
+            : "Password set successfully!"
+      );
+      setCurrentPassword("");
+      setNewPassword("");
+      setConfirmNewPassword("");
+      setPasswordError(null);
+      setIsPasswordOpen(false);
+    } catch (err: any) {
+      setPasswordError(
+        err?.message ||
+          (isKhmer ? "មិនអាចធ្វើបច្ចុប្បន្នភាពពាក្យសម្ងាត់បានទេ។" : "Failed to update password.")
+      );
+    } finally {
+      setIsUpdatingPassword(false);
+    }
+  };
 
   // Active Navigation Tab: "profile" vs "settings"
   const [activeTab, setActiveTab] = useState<"profile" | "settings">("profile");
@@ -1650,7 +1761,7 @@ function ProfilePage() {
                   </span>
                 </div>
 
-                <div className="flex items-center justify-between py-1.5">
+                <div className="flex items-center justify-between py-1.5 border-b border-slate-100 dark:border-slate-800/80">
                   <span className="text-slate-400 flex items-center gap-1.5">
                     <ShieldCheck className="h-3.5 w-3.5 text-[#059669]" />
                     <span>{isKhmer ? "កម្រិតសុវត្ថិភាព" : "Security Level"}</span>
@@ -1658,6 +1769,159 @@ function ProfilePage() {
                   <span className="font-bold text-emerald-600 dark:text-emerald-400">
                     {isGuest ? (isKhmer ? "ភ្ញៀវសាកល្បង" : "Guest Sandbox") : (isKhmer ? "បានផ្ទៀងផ្ទាត់ (Secured)" : "Secured")}
                   </span>
+                </div>
+
+                {/* Change / Set Password Row */}
+                <div className="pt-1.5 space-y-3">
+                  <div className="flex items-center justify-between">
+                    <span className="text-slate-400 flex items-center gap-1.5">
+                      <KeyRound className="h-3.5 w-3.5 text-slate-400" />
+                      <span>{isKhmer ? "ពាក្យសម្ងាត់គណនី" : "Password"}</span>
+                    </span>
+                    {isGuest ? (
+                      <span className="text-[11px] font-medium text-slate-400">
+                        {isKhmer ? "សម្រាប់គណនីចុះឈ្មោះ" : "Sign up to set"}
+                      </span>
+                    ) : (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setPasswordError(null);
+                          setIsPasswordOpen((prev) => !prev);
+                        }}
+                        className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 text-slate-700 dark:text-slate-200 hover:text-[#059669] border border-slate-200 dark:border-slate-700 text-xs font-bold transition cursor-pointer"
+                      >
+                        {isPasswordOpen
+                          ? isKhmer
+                            ? "បិទ"
+                            : "Cancel"
+                          : hasEmailPassword
+                            ? isKhmer
+                              ? "ប្តូរពាក្យសម្ងាត់"
+                              : "Change Password"
+                            : isKhmer
+                              ? "កំណត់ពាក្យសម្ងាត់"
+                              : "Set Password"}
+                      </button>
+                    )}
+                  </div>
+
+                  {isPasswordOpen && !isGuest && (
+                    <form
+                      onSubmit={handleUpdatePassword}
+                      className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-3 animate-in fade-in duration-150"
+                    >
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+                        {hasEmailPassword
+                          ? isKhmer
+                            ? "បញ្ចូលពាក្យសម្ងាត់បច្ចុប្បន្ន និងពាក្យសម្ងាត់ថ្មី (យ៉ាងតិច ៦ តួអក្សរ)។"
+                            : "Enter your current password and choose a new password (min 6 characters)."
+                          : isKhmer
+                            ? "គណនីរបស់អ្នកភ្ជាប់តាម Google/OAuth។ កំណត់ពាក្យសម្ងាត់ដើម្បីអាចចូលប្រើដោយអ៊ីមែលផងដែរ។"
+                            : "Set a password so you can also sign in directly with your email."}
+                      </p>
+
+                      {hasEmailPassword && (
+                        <div className="space-y-1">
+                          <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                            {isKhmer ? "ពាក្យសម្ងាត់បច្ចុប្បន្ន" : "Current Password"}
+                          </label>
+                          <div className="relative">
+                            <Input
+                              type={showCurrentPwd ? "text" : "password"}
+                              autoComplete="current-password"
+                              value={currentPassword}
+                              onChange={(e) => setCurrentPassword(e.target.value)}
+                              placeholder="••••••••"
+                              className="h-9.5 pr-10 text-xs rounded-xl bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700"
+                            />
+                            <button
+                              type="button"
+                              onClick={() => setShowCurrentPwd((s) => !s)}
+                              aria-label={showCurrentPwd ? "Hide current password" : "Show current password"}
+                              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
+                            >
+                              {showCurrentPwd ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                            </button>
+                          </div>
+                        </div>
+                      )}
+
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div className="space-y-1">
+                          <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                            {isKhmer ? "ពាក្យសម្ងាត់ថ្មី" : "New Password"}
+                          </label>
+                          <div className="relative">
+                            <Input
+                              type={showNewPwd ? "text" : "password"}
+                              autoComplete="new-password"
+                              value={newPassword}
+                              onChange={(e) => setNewPassword(e.target.value)}
+                              placeholder="••••••••"
+                              className="h-9.5 pr-10 text-xs rounded-xl bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700"
+                            />
+                            <button
+                              type="button"
+                              onClick={() => setShowNewPwd((s) => !s)}
+                              aria-label={showNewPwd ? "Hide new password" : "Show new password"}
+                              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 cursor-pointer"
+                            >
+                              {showNewPwd ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                            </button>
+                          </div>
+                        </div>
+
+                        <div className="space-y-1">
+                          <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                            {isKhmer ? "បញ្ជាក់ពាក្យសម្ងាត់ថ្មី" : "Confirm New Password"}
+                          </label>
+                          <Input
+                            type={showNewPwd ? "text" : "password"}
+                            autoComplete="new-password"
+                            value={confirmNewPassword}
+                            onChange={(e) => setConfirmNewPassword(e.target.value)}
+                            placeholder="••••••••"
+                            className="h-9.5 text-xs rounded-xl bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700"
+                          />
+                        </div>
+                      </div>
+
+                      {passwordError && (
+                        <p className="text-xs font-semibold text-rose-600 dark:text-rose-400">
+                          {passwordError}
+                        </p>
+                      )}
+
+                      <div className="flex justify-end pt-1">
+                        <Button
+                          type="submit"
+                          disabled={isUpdatingPassword}
+                          className="rounded-xl bg-[#059669] hover:bg-[#047857] text-white text-xs font-bold h-9 px-4 cursor-pointer"
+                        >
+                          {isUpdatingPassword ? (
+                            <>
+                              <Loader2 className="w-3.5 h-3.5 mr-1.5 animate-spin" />
+                              <span>{isKhmer ? "កំពុងរក្សាទុក..." : "Updating..."}</span>
+                            </>
+                          ) : (
+                            <>
+                              <Check className="w-3.5 h-3.5 mr-1 stroke-[3]" />
+                              <span>
+                                {hasEmailPassword
+                                  ? isKhmer
+                                    ? "រក្សាទុកពាក្យសម្ងាត់ថ្មី"
+                                    : "Update Password"
+                                  : isKhmer
+                                    ? "កំណត់ពាក្យសម្ងាត់"
+                                    : "Set Password"}
+                              </span>
+                            </>
+                          )}
+                        </Button>
+                      </div>
+                    </form>
+                  )}
                 </div>
               </div>
             </section>

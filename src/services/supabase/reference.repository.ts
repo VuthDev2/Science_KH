@@ -11,8 +11,8 @@ import type {
   VerificationStatus,
 } from "../../types/reference-library";
 import { SEED_REFERENCE_ENTRIES } from "../../lib/data/reference-library-seed";
-import { STEM_WAREHOUSE_DATABASE, type StemFundamentalItem } from "../../lib/data/stem-warehouse";
-import { MASTER_ACADEMIC_WAREHOUSE, type MasterWarehouseItem } from "../../lib/data/academic-warehouse-expanded";
+import type { StemFundamentalItem } from "../../lib/data/stem-warehouse";
+import type { MasterWarehouseItem } from "../../lib/data/academic-warehouse-expanded";
 
 const BOOKMARKS_STORAGE_KEY = "sciencekh_reference_bookmarks_v1";
 const RECENT_STORAGE_KEY = "sciencekh_reference_recent_v1";
@@ -141,22 +141,45 @@ function mapWarehouseItemToReference(item: StemFundamentalItem): ReferenceEntry 
   };
 }
 
+let cachedMasterEntries: ReferenceEntry[] | null = null;
+let masterEntriesPromise: Promise<ReferenceEntry[]> | null = null;
+
 export class ReferenceRepository {
   /**
-   * Complete unified master reference bank: combines detailed expanded warehouse with seeds & STEM warehouse
+   * Synchronous fast-path for 0ms initial render: returns cached full warehouse if already loaded,
+   * otherwise returns the lightweight SEED_REFERENCE_ENTRIES without bundling the heavy warehouses.
    */
   static getMasterReferenceEntries(): ReferenceEntry[] {
-    const masterMapped = MASTER_ACADEMIC_WAREHOUSE.map(mapMasterItemToReference);
-    const existingIds = new Set(masterMapped.map((e) => e.slug || e.id));
-    
-    const seedMapped = SEED_REFERENCE_ENTRIES.filter((e) => !existingIds.has(e.slug) && !existingIds.has(e.id));
-    seedMapped.forEach((e) => existingIds.add(e.slug || e.id));
-    
-    const warehouseMapped = STEM_WAREHOUSE_DATABASE
-      .filter((w) => !existingIds.has(w.id))
-      .map(mapWarehouseItemToReference);
-      
-    return [...masterMapped, ...seedMapped, ...warehouseMapped];
+    return cachedMasterEntries ?? SEED_REFERENCE_ENTRIES;
+  }
+
+  /**
+   * Lazy-loads the full MoEYS academic & STEM warehouses on demand and caches them in memory.
+   */
+  static async loadMasterReferenceEntries(): Promise<ReferenceEntry[]> {
+    if (cachedMasterEntries) return cachedMasterEntries;
+    if (!masterEntriesPromise) {
+      masterEntriesPromise = Promise.all([
+        import("../../lib/data/academic-warehouse-expanded"),
+        import("../../lib/data/stem-warehouse"),
+      ]).then(([{ MASTER_ACADEMIC_WAREHOUSE }, { STEM_WAREHOUSE_DATABASE }]) => {
+        const masterMapped = MASTER_ACADEMIC_WAREHOUSE.map(mapMasterItemToReference);
+        const existingIds = new Set(masterMapped.map((e) => e.slug || e.id));
+
+        const seedMapped = SEED_REFERENCE_ENTRIES.filter(
+          (e) => !existingIds.has(e.slug) && !existingIds.has(e.id)
+        );
+        seedMapped.forEach((e) => existingIds.add(e.slug || e.id));
+
+        const warehouseMapped = STEM_WAREHOUSE_DATABASE
+          .filter((w) => !existingIds.has(w.id))
+          .map(mapWarehouseItemToReference);
+
+        cachedMasterEntries = [...masterMapped, ...seedMapped, ...warehouseMapped];
+        return cachedMasterEntries;
+      });
+    }
+    return masterEntriesPromise;
   }
 
   /**
@@ -243,7 +266,7 @@ export class ReferenceRepository {
         });
 
         // Seamlessly merge Supabase records with local master warehouse so that subjects and grades are never lacking
-        const masterEntries = this.getMasterReferenceEntries();
+        const masterEntries = await this.loadMasterReferenceEntries();
         const mappedIdentifiers = new Set(mapped.map((m) => m.slug || m.id));
         const combined = [
           ...mapped,
@@ -257,7 +280,8 @@ export class ReferenceRepository {
     }
 
     // 2. In-memory authentic seed data fallback
-    return this.filterEntriesInMemory(this.getMasterReferenceEntries(), filter);
+    const fallbackEntries = await this.loadMasterReferenceEntries();
+    return this.filterEntriesInMemory(fallbackEntries, filter);
   }
 
   /**
@@ -403,7 +427,7 @@ export class ReferenceRepository {
     const cleanId = idOrSlug.trim();
 
     // 1. Fast path: Instant in-memory lookup from MoEYS master warehouse & seeds
-    const staticEntries = this.getMasterReferenceEntries();
+    const staticEntries = await this.loadMasterReferenceEntries();
     const staticFound = staticEntries.find(
       (r) => r.id === cleanId || r.slug === cleanId
     );

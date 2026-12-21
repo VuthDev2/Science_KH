@@ -13,6 +13,7 @@ import { StatusBar, Style } from "@capacitor/status-bar";
 import { SplashScreen } from "@capacitor/splash-screen";
 import { App } from "@capacitor/app";
 import { supabase } from "@/integrations/supabase/client";
+import { flushOfflineSyncQueue } from "@/lib/offline";
 
 /**
  * Check whether the current runtime is an official native iOS or Android app shell
@@ -136,6 +137,13 @@ export const initNativeMobile = async () => {
         window.history.back();
       } else {
         App.exitApp();
+      }
+    });
+
+    // 3b. Flush any queued offline XP/lesson completions when native app returns to foreground
+    App.addListener("appStateChange", ({ isActive }) => {
+      if (isActive) {
+        void flushOfflineSyncQueue();
       }
     });
 

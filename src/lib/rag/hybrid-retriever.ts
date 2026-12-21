@@ -94,7 +94,7 @@ export async function retrieveCurriculumKnowledge(
   context: StudentLearningContext,
   limit = 4
 ): Promise<RetrievedContext> {
-  const knowledgeBase = getUnifiedKnowledgeBase();
+  const knowledgeBase = await getUnifiedKnowledgeBase();
   const { normalized, keywords, symbols, formulas } = extractSearchTokens(query);
 
   if (keywords.length === 0 && symbols.length === 0 && formulas.length === 0) {

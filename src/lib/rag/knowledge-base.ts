@@ -7,16 +7,22 @@
 import type { KnowledgeChunk } from "@/types/rag-tutor";
 import { SEED_REFERENCE_ENTRIES } from "@/lib/data/reference-library-seed";
 import { CURATED_MOEYS_LESSONS } from "@/lib/curated-lessons";
-import { HISTORICAL_EXAM_ARCHIVE } from "@/lib/moeys-exam-bank";
-import { STEM_WAREHOUSE_DATABASE } from "@/lib/data/stem-warehouse";
 
 let cachedKnowledgeBase: KnowledgeChunk[] | null = null;
+let knowledgeBasePromise: Promise<KnowledgeChunk[]> | null = null;
 
 /**
- * Builds and caches the complete verified ScienceKH educational knowledge base
+ * Builds and caches the complete verified ScienceKH educational knowledge base lazily on demand.
  */
-export function getUnifiedKnowledgeBase(): KnowledgeChunk[] {
+export async function getUnifiedKnowledgeBase(): Promise<KnowledgeChunk[]> {
   if (cachedKnowledgeBase) return cachedKnowledgeBase;
+  if (knowledgeBasePromise) return knowledgeBasePromise;
+
+  knowledgeBasePromise = (async () => {
+    const [{ HISTORICAL_EXAM_ARCHIVE }, { STEM_WAREHOUSE_DATABASE }] = await Promise.all([
+      import("@/lib/moeys-exam-bank"),
+      import("@/lib/data/stem-warehouse"),
+    ]);
 
   const chunks: KnowledgeChunk[] = [];
 
@@ -359,6 +365,9 @@ export function getUnifiedKnowledgeBase(): KnowledgeChunk[] {
     }
   }
 
-  cachedKnowledgeBase = chunks;
-  return chunks;
+    cachedKnowledgeBase = chunks;
+    return chunks;
+  })();
+
+  return knowledgeBasePromise;
 }

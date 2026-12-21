@@ -33,6 +33,7 @@ import { StudentGiftModal } from "@/components/features/rewards/student-gift-mod
 import { pickMysteryGift, claimStudentGift } from "@/lib/student-gifts";
 import { analyzeWrongChoice } from "@/lib/curriculum/mistake-feedback";
 import { recordLessonCompletion } from "@/lib/gamification.functions";
+import { enqueueLessonCompletion } from "@/lib/offline";
 import { useProfile } from "@/lib/use-profile";
 import { useAuth } from "@/lib/auth-context";
 import { useSuper } from "@/lib/super-context";
@@ -700,6 +701,15 @@ function InteractiveQuizPage() {
         }
       } catch (err) {
         console.warn("recordLessonCompletion server call fallback (offline/curated):", err);
+        await enqueueLessonCompletion({
+          lessonId,
+          quizId: lesson?.quiz?.id ?? `quiz-${lessonId}`,
+          score: Math.max(1, deck.length - mistakesCountRef.current),
+          total: deck.length,
+          passed: true,
+          answers: {},
+          earnedXp,
+        });
       }
 
       return resData;

@@ -5,6 +5,12 @@
 // ==============================================================================
 
 import type { HistoricalExamPaper } from "@/lib/moeys-exam-bank";
+import {
+  idbDelete,
+  idbGet,
+  idbSet,
+  saveManifestPreference,
+} from "@/lib/offline/idb-store";
 
 const OFFLINE_EXAM_IDS_KEY = "sciencekh_offline_exam_ids";
 const CACHE_NAME = "sciencekh-exam-cache-v1";
@@ -31,7 +37,7 @@ export const isExamSavedOffline = (examId: string): boolean => {
 };
 
 /**
- * Retrieve cached exam metadata from local storage
+ * Retrieve cached exam metadata from local storage (legacy synchronous fallback)
  */
 export const getOfflineExam = (examId: string): HistoricalExamPaper | null => {
   if (typeof window === "undefined") return null;
@@ -44,26 +50,51 @@ export const getOfflineExam = (examId: string): HistoricalExamPaper | null => {
 };
 
 /**
- * Save an entire exam paper and its PDF (if supported) for offline study
+ * Retrieve cached exam paper asynchronously from IndexedDB (with legacy localStorage fallback)
+ */
+export const getOfflineExamAsync = async (
+  examId: string
+): Promise<HistoricalExamPaper | null> => {
+  if (typeof window === "undefined") return null;
+  const fromIdb = await idbGet<HistoricalExamPaper>("exams", examId);
+  if (fromIdb) return fromIdb;
+
+  const legacy = getOfflineExam(examId);
+  if (legacy) {
+    // Migrate legacy localStorage paper into IndexedDB and free localStorage quota
+    const migrated = await idbSet("exams", examId, legacy);
+    if (migrated) {
+      try {
+        localStorage.removeItem(`sciencekh_offline_exam_${examId}`);
+      } catch {}
+    }
+  }
+  return legacy;
+};
+
+/**
+ * Save an entire exam paper into IndexedDB and its PDF (if supported) for offline study
  */
 export const saveExamOffline = async (paper: HistoricalExamPaper): Promise<boolean> => {
   if (typeof window === "undefined") return false;
   try {
-    // 1. Save full JSON structure (questions, rubrics, points, solutions)
-    localStorage.setItem(`sciencekh_offline_exam_${paper.id}`, JSON.stringify(paper));
+    // 1. Save full JSON structure into IndexedDB (falls back to localStorage only if IDB fails)
+    const savedToIdb = await idbSet("exams", paper.id, paper);
+    if (!savedToIdb) {
+      localStorage.setItem(`sciencekh_offline_exam_${paper.id}`, JSON.stringify(paper));
+    }
 
-    // 2. Update list of offline IDs
+    // 2. Update list of offline IDs in Capacitor Preferences + localStorage manifest
     const ids = getOfflineExamIds();
     if (!ids.includes(paper.id)) {
       ids.push(paper.id);
-      localStorage.setItem(OFFLINE_EXAM_IDS_KEY, JSON.stringify(ids));
+      await saveManifestPreference(OFFLINE_EXAM_IDS_KEY, ids);
     }
 
     // 3. Cache PDF blob via Cache API if reachable
     if (paper.pdfUrl && "caches" in window) {
       try {
         const cache = await window.caches.open(CACHE_NAME);
-        // Best effort background caching
         fetch(paper.pdfUrl, { mode: "no-cors" })
           .then((res) => cache.put(paper.pdfUrl!, res))
           .catch(() => {});
@@ -78,14 +109,15 @@ export const saveExamOffline = async (paper: HistoricalExamPaper): Promise<boole
 };
 
 /**
- * Remove an exam paper from offline storage
+ * Remove an exam paper from IndexedDB and legacy localStorage
  */
 export const removeOfflineExam = async (examId: string): Promise<boolean> => {
   if (typeof window === "undefined") return false;
   try {
+    await idbDelete("exams", examId);
     localStorage.removeItem(`sciencekh_offline_exam_${examId}`);
     const ids = getOfflineExamIds().filter((id) => id !== examId);
-    localStorage.setItem(OFFLINE_EXAM_IDS_KEY, JSON.stringify(ids));
+    await saveManifestPreference(OFFLINE_EXAM_IDS_KEY, ids);
     return true;
   } catch {
     return false;
