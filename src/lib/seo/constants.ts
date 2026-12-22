@@ -12,8 +12,8 @@ export const SITE_CONFIG = {
     "ស្វែងយល់ និងរៀនសូត្រមុខវិជ្ជាវិទ្យាសាស្ត្រ (គណិតវិទ្យា រូបវិទ្យា គីមីវិទ្យា ជីវវិទ្យា) ថ្នាក់ទី ៧ ដល់ ១២ ជាមួយមេរៀនសង្ខេប វិញ្ញាសាបាក់ឌុបផ្លូវការ MoEYS និងគ្រូជំនួយ វុឌ្ឍ។",
   descriptionEn:
     "Master Cambodian MoEYS Grade 7–12 STEM curriculum: Mathematics, Physics, Chemistry, and Biology with interactive bite-sized lessons, official Bac II past exam papers, and Kru Vuth STEM mentor.",
-  siteUrl: import.meta.env.VITE_APP_URL || "https://sciencekh.com",
-  defaultOgImage: "https://sciencekh.com/assets/og-preview.png",
+  siteUrl: import.meta.env.VITE_APP_URL || "https://science-kh.vercel.app",
+  defaultOgImage: "https://science-kh.vercel.app/assets/og-preview.png",
   twitterHandle: "@sciencekh",
   localeKm: "km_KH",
   localeEn: "en_US",

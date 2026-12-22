@@ -19,5 +19,5 @@ Disallow: /_authenticated/admin/
 Disallow: /api/
 
 # Host & Sitemap Declaration
-Host: https://sciencekh.com
-Sitemap: https://sciencekh.com/sitemap.xml
+Host: https://science-kh.vercel.app
+Sitemap: https://science-kh.vercel.app/sitemap.xml

@@ -154,7 +154,7 @@ const SCHOLAR_AVATARS: ScholarAvatarOption[] = [
   },
   {
     id: "kru_vuth",
-    nameKm: "លោកគ្រូ វុឌ្ឍ",
+    nameKm: "លោកគ្រូ វុធ",
     nameEn: "Kru Vuth Mentor",
     roleKm: "គ្រូជំនួយ STEM",
     roleEn: "STEM Socratic Guide",
@@ -305,7 +305,7 @@ function ProfilePage() {
   const isGuest = user?.app_metadata?.provider === "guest" || user?.id === GUEST_USER_ID;
   const hasEmailPassword = Boolean(
     user?.identities?.some((id) => id.provider === "email") ||
-      user?.app_metadata?.provider === "email"
+    user?.app_metadata?.provider === "email"
   );
 
   // Change / Set Password State
@@ -405,7 +405,7 @@ function ProfilePage() {
     } catch (err: any) {
       setPasswordError(
         err?.message ||
-          (isKhmer ? "មិនអាចធ្វើបច្ចុប្បន្នភាពពាក្យសម្ងាត់បានទេ។" : "Failed to update password.")
+        (isKhmer ? "មិនអាចធ្វើបច្ចុប្បន្នភាពពាក្យសម្ងាត់បានទេ។" : "Failed to update password.")
       );
     } finally {
       setIsUpdatingPassword(false);
