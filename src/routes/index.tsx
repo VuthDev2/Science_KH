@@ -15,6 +15,7 @@ import { landingI18n } from "@/components/landing/i18n";
 import type { SupportedLanguage } from "@/components/landing/types";
 import { JsonLd } from "@/components/seo/json-ld";
 import { generateEducationalAppSchema } from "@/lib/seo/schema-generator";
+import { SITE_CONFIG } from "@/lib/seo/constants";
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -26,6 +27,7 @@ export const Route = createFileRoute("/")({
           "ScienceKH helps Cambodian students in Grades 7–12 explore structured lessons, practice exercises, national exam resources, and interactive learning experiences in one place.",
       },
     ],
+    links: [{ rel: "canonical", href: SITE_CONFIG.siteUrl }],
   }),
   component: LandingPage,
 });

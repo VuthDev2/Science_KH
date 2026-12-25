@@ -628,8 +628,8 @@ function ChatPage() {
                   activeMode === "give_hint"
                     ? isKhmer ? "សុំគន្លឹះលើលំហាត់ណាដែរ?..." : "Ask for a hint on..."
                     : activeMode === "show_example"
-                    ? isKhmer ? "ចង់ឃើញឧទាហរណ៍លើរូបមន្តណា?..." : "Show example for..."
-                    : isKhmer ? "សួរលោកគ្រូ វុឌ្ឍ អំពីមេរៀន MoEYS..." : "Ask Kru Vuth about MoEYS curriculum..."
+                      ? isKhmer ? "ចង់ឃើញឧទាហរណ៍លើរូបមន្តណា?..." : "Show example for..."
+                      : isKhmer ? "សួរលោកគ្រូ វុឌ្ឍ អំពីមេរៀន MoEYS..." : "Ask Kru Vuth about MoEYS curriculum..."
                 }
                 className="h-11 flex-1 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 text-xs sm:text-sm outline-hidden focus:border-emerald-500 shadow-2xs"
               />

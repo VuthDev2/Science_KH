@@ -739,18 +739,18 @@ const SUBJECT_OPTIONS: {
   nameEn: string;
   icon: any;
 }[] = [
-  { id: "all", nameKm: "គ្រប់មុខវិជ្ជា", nameEn: "All Subjects", icon: Layers },
-  { id: "mathematics", nameKm: "គណិតវិទ្យា", nameEn: "Mathematics", icon: Calculator },
-  { id: "physics", nameKm: "រូបវិទ្យា", nameEn: "Physics", icon: Atom },
-  { id: "chemistry", nameKm: "គីមីវិទ្យា", nameEn: "Chemistry", icon: FlaskConical },
-  { id: "biology", nameKm: "ជីវវិទ្យា", nameEn: "Biology", icon: Dna },
-  { id: "khmer", nameKm: "ភាសាខ្មែរ", nameEn: "Khmer Literature", icon: FileText },
-  { id: "history", nameKm: "ប្រវត្តិវិទ្យា", nameEn: "History", icon: BookOpen },
-  { id: "earth", nameKm: "ផែនដីវិទ្យា", nameEn: "Earth Science", icon: Layers },
-  { id: "english", nameKm: "ភាសាអង់គ្លេស", nameEn: "English", icon: FileText },
-  { id: "geography", nameKm: "ភូមិវិទ្យា", nameEn: "Geography", icon: BookOpen },
-  { id: "moral_civics", nameKm: "សីលធម៌-ពលរដ្ឋ", nameEn: "Moral-Civics", icon: FileText },
-];
+    { id: "all", nameKm: "គ្រប់មុខវិជ្ជា", nameEn: "All Subjects", icon: Layers },
+    { id: "mathematics", nameKm: "គណិតវិទ្យា", nameEn: "Mathematics", icon: Calculator },
+    { id: "physics", nameKm: "រូបវិទ្យា", nameEn: "Physics", icon: Atom },
+    { id: "chemistry", nameKm: "គីមីវិទ្យា", nameEn: "Chemistry", icon: FlaskConical },
+    { id: "biology", nameKm: "ជីវវិទ្យា", nameEn: "Biology", icon: Dna },
+    { id: "khmer", nameKm: "ភាសាខ្មែរ", nameEn: "Khmer Literature", icon: FileText },
+    { id: "history", nameKm: "ប្រវត្តិវិទ្យា", nameEn: "History", icon: BookOpen },
+    { id: "earth", nameKm: "ផែនដីវិទ្យា", nameEn: "Earth Science", icon: Layers },
+    { id: "english", nameKm: "ភាសាអង់គ្លេស", nameEn: "English", icon: FileText },
+    { id: "geography", nameKm: "ភូមិវិទ្យា", nameEn: "Geography", icon: BookOpen },
+    { id: "moral_civics", nameKm: "សីលធម៌-ពលរដ្ឋ", nameEn: "Moral-Civics", icon: FileText },
+  ];
 
 type SortOrder = "newest" | "oldest" | "title";
 
@@ -891,7 +891,7 @@ function ExamsArchivePage() {
       const next = [id, ...prev.filter((item) => item !== id)].slice(0, 5);
       try {
         localStorage.setItem("sciencekh_recent_exam_ids", JSON.stringify(next));
-      } catch {}
+      } catch { }
       return next;
     });
   };
@@ -2196,8 +2196,8 @@ function ExamsArchivePage() {
                             {activeExam.stream === "social"
                               ? (isKhmer ? "ថ្នាក់សង្គម" : "Social Stream")
                               : activeExam.stream === "science"
-                              ? (isKhmer ? "ថ្នាក់វិទ្យាសាស្ត្រ" : "Science Stream")
-                              : (activeExam.grade ? (isKhmer ? `ថ្នាក់ទី ${activeExam.grade}` : `Grade ${activeExam.grade}`) : "")}
+                                ? (isKhmer ? "ថ្នាក់វិទ្យាសាស្ត្រ" : "Science Stream")
+                                : (activeExam.grade ? (isKhmer ? `ថ្នាក់ទី ${activeExam.grade}` : `Grade ${activeExam.grade}`) : "")}
                           </span>
                           {activeExam.examinationYear && (
                             <span className="font-bold bg-white dark:bg-slate-800 text-[#111827] dark:text-slate-300 px-2 py-0.5 rounded-md border border-[#E5EAF0] dark:border-slate-700">

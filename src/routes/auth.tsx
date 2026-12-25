@@ -85,7 +85,7 @@ function AuthPage() {
         const saved = localStorage.getItem("sciencekh_lang");
         if (saved === "km" || saved === "en") return saved as SupportedLanguage;
       }
-    } catch {}
+    } catch { }
     return "km";
   });
   const copy = authI18n[lang];
@@ -114,7 +114,7 @@ function AuthPage() {
     setLang(newLang);
     try {
       localStorage.setItem("sciencekh_lang", newLang);
-    } catch {}
+    } catch { }
     navigate({
       to: "/auth",
       search: (prev) => ({ ...prev, lang: newLang }),
@@ -204,7 +204,7 @@ function AuthPage() {
           } else {
             sessionStorage.removeItem("sciencekh_session_only");
           }
-        } catch {}
+        } catch { }
 
         toast.success(copy.signIn.successToast);
         navigate({ to: targetRedirect, replace: true });
@@ -444,9 +444,9 @@ function AuthPage() {
       const errMsg = err instanceof Error ? err.message : String(err);
       setServerError(
         errMsg ||
-          (isKhmer
-            ? "ការចូលតាម Google មិនទាន់ដំណើរការនៅក្នុង browser នេះទេ។ សូមប្រើប្រាស់អ៊ីមែល។"
-            : "Google sign-in is not available in this environment. Please use email.")
+        (isKhmer
+          ? "ការចូលតាម Google មិនទាន់ដំណើរការនៅក្នុង browser នេះទេ។ សូមប្រើប្រាស់អ៊ីមែល។"
+          : "Google sign-in is not available in this environment. Please use email.")
       );
     } finally {
       setGoogleLoading(false);
