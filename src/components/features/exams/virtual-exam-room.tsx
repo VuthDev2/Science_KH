@@ -9,13 +9,11 @@ import {
   Calculator,
   Camera,
   CheckCircle2,
-  ChevronLeft,
-  ChevronRight,
   Clock,
   Eraser,
-  FileText,
   Flag,
   History,
+  LayoutGrid,
   Maximize2,
   Minimize2,
   Pause,
@@ -42,7 +40,6 @@ import { idbDelete, idbGet, idbSet } from "@/lib/offline";
 
 export type VirtualExamMode = "strict" | "guided";
 type RoomStage = "lobby" | "active" | "submitted";
-type AnswerTab = "structured" | "photo" | "scratchpad";
 
 export interface VirtualExamAttemptSummary {
   paperId: string;
@@ -63,7 +60,6 @@ interface VirtualExamDraft {
   flagged: Record<number, boolean>;
   secondsRemaining: number;
   tabSwitches: number;
-  questionSeconds: Record<number, number>;
   updatedAt: string;
 }
 
@@ -75,28 +71,6 @@ interface VirtualExamRoomProps {
 }
 
 const HISTORY_KEY = "virtual_exam_history_v1";
-
-const MATH_SYMBOLS = [
-  "√",
-  "π",
-  "²",
-  "³",
-  "±",
-  "×",
-  "÷",
-  "≤",
-  "≥",
-  "≠",
-  "→",
-  "⇌",
-  "Δ",
-  "θ",
-  "∫",
-  "∑",
-  "∈",
-  "ℂ",
-  "ℝ",
-];
 
 function formatClock(totalSeconds: number): string {
   const hrs = Math.floor(totalSeconds / 3600);
@@ -111,11 +85,13 @@ function formatClock(totalSeconds: number): string {
 }
 
 /**
- * Extracts MoEYS sub-parts (e.g., ក., ខ., គ., ឃ., or 1., 2., a., b.) from problem text
- * so students can enter each sub-answer cleanly rather than writing a wall of text.
+ * Extracts MoEYS sub-parts (e.g. ក., ខ., គ., ឃ., or 1., 2., a., b.) from a question's prompt.
  */
 function extractSubParts(text: string): Array<{ label: string; prompt: string }> {
-  const lines = text.split("\n").map((l) => l.trim()).filter(Boolean);
+  const lines = text
+    .split("\n")
+    .map((l) => l.trim())
+    .filter(Boolean);
   const parts: Array<{ label: string; prompt: string }> = [];
   const subPartRegex = /^([កខគឃងចឆជឈញ]|1|2|3|4|5|[a-e])[.)៖]\s*(.+)$/;
 
@@ -160,19 +136,16 @@ export const VirtualExamRoom: React.FC<VirtualExamRoomProps> = ({
 
   const [stage, setStage] = useState<RoomStage>("lobby");
   const [mode, setMode] = useState<VirtualExamMode>("strict");
-  const [rulesAccepted, setRulesAccepted] = useState(false);
 
   const [secondsRemaining, setSecondsRemaining] = useState(totalDurationSeconds);
   const [isPaused, setIsPaused] = useState(false);
-  const [currentIndex, setCurrentIndex] = useState(0);
   const [answers, setAnswers] = useState<Record<number, string>>({});
   const [subAnswers, setSubAnswers] = useState<Record<number, Record<string, string>>>({});
   const [photoAnswers, setPhotoAnswers] = useState<Record<number, string[]>>({});
   const [flagged, setFlagged] = useState<Record<number, boolean>>({});
-  const [questionSeconds, setQuestionSeconds] = useState<Record<number, number>>({});
-  const [answerTab, setAnswerTab] = useState<AnswerTab>("structured");
-  const [focusedSubLabel, setFocusedSubLabel] = useState<string | null>(null);
-  const [lastSavedLabel, setLastSavedLabel] = useState<string>("");
+  const [showScratchpad, setShowScratchpad] = useState(false);
+  const [showMobileNav, setShowMobileNav] = useState(false);
+  const [lastSavedLabel, setLastSavedLabel] = useState("");
 
   const [tabSwitches, setTabSwitches] = useState(0);
   const [proctorAlert, setProctorAlert] = useState<string | null>(null);
@@ -186,18 +159,11 @@ export const VirtualExamRoom: React.FC<VirtualExamRoomProps> = ({
 
   const roomContainerRef = useRef<HTMLDivElement | null>(null);
   const scratchCanvasRef = useRef<HTMLCanvasElement | null>(null);
-  const fileInputRef = useRef<HTMLInputElement | null>(null);
+  const questionRefs = useRef<Record<number, HTMLElement | null>>({});
+  const fileInputRefs = useRef<Record<number, HTMLInputElement | null>>({});
   const isDrawingRef = useRef(false);
 
-  const activeQuestion = questions[currentIndex];
-
-  const activeSubParts = useMemo(() => {
-    if (!activeQuestion) return [];
-    return extractSubParts(activeQuestion.problemTextKm || activeQuestion.problemTextEn);
-  }, [activeQuestion]);
-
-  // Combine sub-part answers, freeform notes, and photo counts into rubric-compatible text
-  const combinedAnswersForRubric = useMemo(() => {
+  const combinedAnswers = useMemo(() => {
     const merged: Record<number, string> = {};
     questions.forEach((_, idx) => {
       const subs = subAnswers[idx] || {};
@@ -208,7 +174,7 @@ export const VirtualExamRoom: React.FC<VirtualExamRoomProps> = ({
       const photos = photoAnswers[idx] || [];
       const photoNote =
         photos.length > 0
-          ? `[${photos.length} ${isKhmer ? "រូបភាពកិច្ចការសរសេរដៃ" : "handwritten sheet(s) attached"}]`
+          ? `[${photos.length} ${isKhmer ? "រូបភាពកិច្ចការសរសេរដៃ" : "handwritten solution photo(s)"}]`
           : "";
       merged[idx] = [...subLines, freeText, photoNote].filter(Boolean).join("\n");
     });
@@ -216,8 +182,8 @@ export const VirtualExamRoom: React.FC<VirtualExamRoomProps> = ({
   }, [questions, subAnswers, answers, photoAnswers, isKhmer]);
 
   const isQuestionAnswered = useCallback(
-    (idx: number) => Boolean(combinedAnswersForRubric[idx]?.trim()),
-    [combinedAnswersForRubric]
+    (idx: number) => Boolean(combinedAnswers[idx]?.trim()),
+    [combinedAnswers]
   );
 
   const answeredCount = useMemo(
@@ -250,6 +216,7 @@ export const VirtualExamRoom: React.FC<VirtualExamRoomProps> = ({
   const handleSubmitExam = useCallback(async () => {
     setStage("submitted");
     setIsSubmitConfirmOpen(false);
+    setShowMobileNav(false);
     void triggerHapticSuccess();
     sounds.playVictory();
 
@@ -293,10 +260,6 @@ export const VirtualExamRoom: React.FC<VirtualExamRoomProps> = ({
     if (stage !== "active" || isPaused || secondsRemaining <= 0) return;
 
     const timer = setInterval(() => {
-      setQuestionSeconds((prev) => ({
-        ...prev,
-        [currentIndex]: (prev[currentIndex] || 0) + 1,
-      }));
       setSecondsRemaining((prev) => {
         if (prev === 900 || prev === 300) {
           void triggerHapticWarning();
@@ -312,7 +275,7 @@ export const VirtualExamRoom: React.FC<VirtualExamRoomProps> = ({
     }, 1000);
 
     return () => clearInterval(timer);
-  }, [stage, isPaused, secondsRemaining, currentIndex, handleSubmitExam]);
+  }, [stage, isPaused, secondsRemaining, handleSubmitExam]);
 
   useEffect(() => {
     if (stage !== "active") return;
@@ -324,7 +287,6 @@ export const VirtualExamRoom: React.FC<VirtualExamRoomProps> = ({
         flagged,
         secondsRemaining,
         tabSwitches,
-        questionSeconds,
         updatedAt: new Date().toISOString(),
       };
       void idbSet("exams", draftKey, draft).then((ok) => {
@@ -340,17 +302,7 @@ export const VirtualExamRoom: React.FC<VirtualExamRoomProps> = ({
       });
     }, 800);
     return () => clearTimeout(timeout);
-  }, [
-    stage,
-    answers,
-    subAnswers,
-    photoAnswers,
-    flagged,
-    secondsRemaining,
-    tabSwitches,
-    questionSeconds,
-    draftKey,
-  ]);
+  }, [stage, answers, subAnswers, photoAnswers, flagged, secondsRemaining, tabSwitches, draftKey]);
 
   useEffect(() => {
     if (stage !== "active") return;
@@ -362,7 +314,7 @@ export const VirtualExamRoom: React.FC<VirtualExamRoomProps> = ({
         setProctorAlert(
           isKhmer
             ? "ការព្រមានអនុរក្ស៖ អ្នកបានចាកចេញពីបន្ទប់ប្រឡង។ សូមរក្សាការផ្តោតអារម្មណ៍លើវិញ្ញាសា។"
-            : "Proctor Notice: You navigated away from the exam room. Please remain on this screen."
+            : "Proctor Notice: You navigated away from the exam room. Please stay on this screen."
         );
       }
     };
@@ -379,6 +331,37 @@ export const VirtualExamRoom: React.FC<VirtualExamRoomProps> = ({
       window.removeEventListener("beforeunload", handleBeforeUnload);
     };
   }, [stage, isKhmer]);
+
+  const scrollToQuestion = (idx: number) => {
+    questionRefs.current[idx]?.scrollIntoView({ behavior: "smooth", block: "start" });
+    setShowMobileNav(false);
+  };
+
+  const handlePhotoUpload = (qIdx: number, e: React.ChangeEvent<HTMLInputElement>) => {
+    const files = e.target.files;
+    if (!files || files.length === 0) return;
+
+    Array.from(files).forEach((file) => {
+      const reader = new FileReader();
+      reader.onload = () => {
+        if (typeof reader.result === "string") {
+          setPhotoAnswers((prev) => ({
+            ...prev,
+            [qIdx]: [...(prev[qIdx] || []), reader.result as string],
+          }));
+        }
+      };
+      reader.readAsDataURL(file);
+    });
+    e.target.value = "";
+  };
+
+  const removePhoto = (qIdx: number, photoIdx: number) => {
+    setPhotoAnswers((prev) => ({
+      ...prev,
+      [qIdx]: (prev[qIdx] || []).filter((_, i) => i !== photoIdx),
+    }));
+  };
 
   const startDraw = (e: React.PointerEvent<HTMLCanvasElement>) => {
     const canvas = scratchCanvasRef.current;
@@ -416,8 +399,7 @@ export const VirtualExamRoom: React.FC<VirtualExamRoomProps> = ({
   const clearScratchpad = () => {
     const canvas = scratchCanvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    ctx?.clearRect(0, 0, canvas.width, canvas.height);
+    canvas.getContext("2d")?.clearRect(0, 0, canvas.width, canvas.height);
   };
 
   const toggleFullscreen = async () => {
@@ -433,7 +415,7 @@ export const VirtualExamRoom: React.FC<VirtualExamRoomProps> = ({
     } catch {}
   };
 
-  const enterExamRoom = (resumeDraft = false) => {
+  const startExam = (resumeDraft = false) => {
     void triggerHapticLight();
     sounds.playPop();
 
@@ -444,7 +426,6 @@ export const VirtualExamRoom: React.FC<VirtualExamRoomProps> = ({
       setFlagged(savedDraft.flagged || {});
       setSecondsRemaining(savedDraft.secondsRemaining || totalDurationSeconds);
       setTabSwitches(savedDraft.tabSwitches || 0);
-      setQuestionSeconds(savedDraft.questionSeconds || {});
     } else {
       setAnswers({});
       setSubAnswers({});
@@ -452,7 +433,6 @@ export const VirtualExamRoom: React.FC<VirtualExamRoomProps> = ({
       setFlagged({});
       setSecondsRemaining(totalDurationSeconds);
       setTabSwitches(0);
-      setQuestionSeconds({});
     }
 
     setProctorAlert(null);
@@ -460,60 +440,11 @@ export const VirtualExamRoom: React.FC<VirtualExamRoomProps> = ({
     setStage("active");
   };
 
-  const insertSymbol = (symbol: string) => {
-    void triggerHapticSelection();
-    if (focusedSubLabel && activeSubParts.length > 0) {
-      setSubAnswers((prev) => {
-        const currentQ = prev[currentIndex] || {};
-        return {
-          ...prev,
-          [currentIndex]: {
-            ...currentQ,
-            [focusedSubLabel]: (currentQ[focusedSubLabel] || "") + symbol,
-          },
-        };
-      });
-      return;
-    }
-    setAnswers((prev) => ({
-      ...prev,
-      [currentIndex]: (prev[currentIndex] || "") + symbol,
-    }));
-  };
-
-  const handlePhotoUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const files = e.target.files;
-    if (!files || files.length === 0) return;
-
-    Array.from(files).forEach((file) => {
-      const reader = new FileReader();
-      reader.onload = () => {
-        if (typeof reader.result === "string") {
-          setPhotoAnswers((prev) => ({
-            ...prev,
-            [currentIndex]: [...(prev[currentIndex] || []), reader.result as string],
-          }));
-        }
-      };
-      reader.readAsDataURL(file);
-    });
-    e.target.value = "";
-  };
-
-  const removePhoto = (photoIdx: number) => {
-    setPhotoAnswers((prev) => ({
-      ...prev,
-      [currentIndex]: (prev[currentIndex] || []).filter((_, i) => i !== photoIdx),
-    }));
-  };
-
   const handleRetake = () => {
     setAnswers({});
     setSubAnswers({});
     setPhotoAnswers({});
     setFlagged({});
-    setQuestionSeconds({});
-    setCurrentIndex(0);
     setSecondsRemaining(totalDurationSeconds);
     setTabSwitches(0);
     setProctorAlert(null);
@@ -521,17 +452,73 @@ export const VirtualExamRoom: React.FC<VirtualExamRoomProps> = ({
     setStage("lobby");
   };
 
+  const renderExerciseNavigator = () => (
+    <div className="space-y-3">
+      <div className="flex items-center justify-between pb-2 border-b border-slate-100 dark:border-slate-800">
+        <div>
+          <div className="text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-200">
+            {isKhmer ? "សន្លឹកកិច្ចការប្រឡង" : "Exam Paper Outline"}
+          </div>
+          <div className="text-[11px] text-slate-400">
+            {isKhmer ? `តុលេខ ${seatNumber}` : `Seat ${seatNumber}`} • {answeredCount}/{questions.length}
+          </div>
+        </div>
+        {totalPoints > 0 && (
+          <span className="px-2 py-0.5 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 text-[#059669] text-[11px] font-bold">
+            {totalPoints} {isKhmer ? "ពិន្ទុ" : "pts"}
+          </span>
+        )}
+      </div>
+
+      <div className="space-y-1.5">
+        {questions.map((q, idx) => {
+          const answered = isQuestionAnswered(idx);
+          const isFlagged = Boolean(flagged[idx]);
+          return (
+            <button
+              key={q.questionNumber}
+              type="button"
+              onClick={() => scrollToQuestion(idx)}
+              className={`w-full px-3 py-2.5 rounded-2xl border text-left flex items-center justify-between gap-2 transition cursor-pointer ${
+                answered
+                  ? "border-emerald-200 bg-emerald-50/70 dark:bg-emerald-950/30 dark:border-emerald-800"
+                  : "border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800"
+              }`}
+            >
+              <div className="min-w-0">
+                <div className="text-xs font-extrabold flex items-center gap-1.5">
+                  <span>
+                    {isKhmer ? `លំហាត់ទី ${q.questionNumber}` : `Exercise ${q.questionNumber}`}
+                  </span>
+                  {isFlagged && <span className="w-2 h-2 rounded-full bg-amber-500" />}
+                </div>
+                <div className="text-[11px] text-slate-500 truncate">
+                  {isKhmer ? q.titleKm : q.titleEn}
+                </div>
+              </div>
+              {q.points && (
+                <span className="text-[11px] font-bold text-[#059669] shrink-0">
+                  {q.points}p
+                </span>
+              )}
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+
   return (
     <div
       ref={roomContainerRef}
-      className="fixed inset-0 z-50 flex flex-col bg-[#F1F5F9] dark:bg-slate-950 text-slate-900 dark:text-slate-100 overflow-hidden"
+      className="fixed inset-0 h-[100dvh] z-50 flex flex-col bg-[#F1F5F9] dark:bg-slate-950 text-slate-900 dark:text-slate-100 overflow-hidden"
     >
       {/* ================================================================ */}
-      {/* STAGE 1: OFFICIAL MOEYS VIRTUAL EXAM ADMISSION LOBBY             */}
+      {/* STAGE 1: OFFICIAL MOEYS EXAM HALL ENTRY                          */}
       {/* ================================================================ */}
       {stage === "lobby" && (
         <div className="flex-1 overflow-y-auto p-4 sm:p-8 flex items-center justify-center">
-          <div className="w-full max-w-2xl bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-xl overflow-hidden">
+          <div className="w-full max-w-xl bg-white dark:bg-slate-900 rounded-3xl border border-[#E5EAF0] dark:border-slate-800 shadow-xl overflow-hidden">
             <div className="bg-emerald-50/70 dark:bg-slate-800/80 px-6 py-4 flex items-center justify-between border-b border-[#E5EAF0] dark:border-slate-800">
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-2xl bg-[#059669] text-white flex items-center justify-center shrink-0">
@@ -540,13 +527,13 @@ export const VirtualExamRoom: React.FC<VirtualExamRoomProps> = ({
                 <div>
                   <div className="text-[11px] font-bold tracking-wider text-[#059669] dark:text-emerald-400 uppercase">
                     {isKhmer
-                      ? "មណ្ឌលប្រឡងឌីជីថល • កម្មវិធីសិក្សា MoEYS"
-                      : "Digital Examination Center • MoEYS Standard"}
+                      ? "មណ្ឌលប្រឡងឌីជីថល • វិញ្ញាសាផ្លូវការ MoEYS"
+                      : "Digital Exam Hall • Official MoEYS Paper"}
                   </div>
                   <div className="text-sm font-extrabold text-[#111827] dark:text-white mt-0.5">
                     {isKhmer
-                      ? `បង្កាន់ដៃចូលបន្ទប់ប្រឡងទី ${roomNumber}`
-                      : `Examination Hall Admission — Room #${roomNumber}`}
+                      ? `បន្ទប់ទី ${roomNumber} • តុលេខ ${seatNumber}`
+                      : `Room #${roomNumber} • Seat ${seatNumber}`}
                   </div>
                 </div>
               </div>
@@ -554,51 +541,55 @@ export const VirtualExamRoom: React.FC<VirtualExamRoomProps> = ({
                 type="button"
                 onClick={onClose}
                 aria-label="Close Virtual Exam Room"
-                className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl bg-white dark:bg-slate-800 border border-[#E5EAF0] dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-200 transition cursor-pointer"
+                className="min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl bg-white dark:bg-slate-800 border border-[#E5EAF0] dark:border-slate-700 hover:bg-slate-100 text-slate-600 dark:text-slate-200 transition cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
-            <div className="p-6 sm:p-8 space-y-6">
+            <div className="p-6 sm:p-8 space-y-5">
               <div>
-                <h2 className="text-xl sm:text-2xl font-extrabold leading-relaxed">
-                  {paper.originalTitleKh}
+                <h2 className="text-lg sm:text-xl font-extrabold leading-relaxed">
+                  {isKhmer ? paper.originalTitleKh : paper.titleEn}
                 </h2>
-                <p className="text-sm text-slate-500 dark:text-slate-400 mt-0.5">
-                  {paper.titleEn}
+                <p className="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+                  {isKhmer
+                    ? "វិញ្ញាសាប្រឡងពេញលេញ (មានលំហាត់ខ្លី និងវែងតាមស្តង់ដារបាក់ឌុប) ជាមួយអត្រាកំណែផ្លូវការ MoEYS។"
+                    : "Authentic full-length MoEYS exam paper (mixed short & multi-part problems) with official marking rubric."}
                 </p>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
                 <div>
                   <div className="text-[11px] font-semibold text-slate-500 uppercase">
                     {isKhmer ? "បេក្ខជន" : "Candidate"}
                   </div>
-                  <div className="text-sm font-bold truncate mt-0.5">{displayCandidateName}</div>
+                  <div className="text-xs sm:text-sm font-bold truncate mt-0.5">
+                    {displayCandidateName}
+                  </div>
                 </div>
                 <div>
                   <div className="text-[11px] font-semibold text-slate-500 uppercase">
-                    {isKhmer ? "លេខតុ" : "Seat No."}
+                    {isKhmer ? "លំហាត់" : "Exercises"}
                   </div>
-                  <div className="text-sm font-bold font-mono text-emerald-600 dark:text-emerald-400 mt-0.5">
-                    {seatNumber}
+                  <div className="text-xs sm:text-sm font-bold mt-0.5">
+                    {questions.length} {isKhmer ? "លំហាត់" : "items"}
+                  </div>
+                </div>
+                <div>
+                  <div className="text-[11px] font-semibold text-slate-500 uppercase">
+                    {isKhmer ? "ពិន្ទុសរុប" : "Total Score"}
+                  </div>
+                  <div className="text-xs sm:text-sm font-bold mt-0.5">
+                    {totalPoints > 0 ? `${totalPoints} pts` : "Standard"}
                   </div>
                 </div>
                 <div>
                   <div className="text-[11px] font-semibold text-slate-500 uppercase">
                     {isKhmer ? "រយៈពេល" : "Duration"}
                   </div>
-                  <div className="text-sm font-bold mt-0.5">
+                  <div className="text-xs sm:text-sm font-bold mt-0.5">
                     {totalDurationMinutes} {isKhmer ? "នាទី" : "min"}
-                  </div>
-                </div>
-                <div>
-                  <div className="text-[11px] font-semibold text-slate-500 uppercase">
-                    {isKhmer ? "សំណួរ / ពិន្ទុ" : "Items / Pts"}
-                  </div>
-                  <div className="text-sm font-bold mt-0.5">
-                    {questions.length} {totalPoints > 0 ? `(${totalPoints} pts)` : ""}
                   </div>
                 </div>
               </div>
@@ -607,7 +598,7 @@ export const VirtualExamRoom: React.FC<VirtualExamRoomProps> = ({
                 <div className="p-4 rounded-2xl bg-sky-50 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800 flex flex-wrap items-center justify-between gap-3">
                   <div className="text-xs sm:text-sm">
                     <div className="font-bold text-sky-900 dark:text-sky-200">
-                      {isKhmer ? "មានកិច្ចការដែលមិនទាន់បញ្ជូន" : "Unfinished Exam Session Found"}
+                      {isKhmer ? "មានកិច្ចការដែលមិនទាន់បញ្ជូន" : "Unfinished Exam Paper Found"}
                     </div>
                     <div className="text-sky-700 dark:text-sky-300 text-xs">
                       {isKhmer
@@ -617,121 +608,99 @@ export const VirtualExamRoom: React.FC<VirtualExamRoomProps> = ({
                   </div>
                   <button
                     type="button"
-                    onClick={() => enterExamRoom(true)}
+                    onClick={() => startExam(true)}
                     className="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-bold cursor-pointer"
                   >
-                    {isKhmer ? "បន្តប្រឡងវិញ" : "Resume Session"}
+                    {isKhmer ? "បន្តធ្វើវិញ" : "Resume Paper"}
                   </button>
                 </div>
               )}
 
-              <div className="space-y-2.5">
-                <label className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                  {isKhmer ? "ជ្រើសរើសរបៀបប្រឡង" : "Select Examination Mode"}
-                </label>
-                <div className="grid sm:grid-cols-2 gap-3">
-                  <button
-                    type="button"
-                    onClick={() => {
-                      void triggerHapticSelection();
-                      setMode("strict");
-                    }}
-                    className={`text-left p-4 rounded-2xl border-2 transition cursor-pointer ${
-                      mode === "strict"
-                        ? "border-emerald-600 bg-emerald-50/70 dark:bg-emerald-950/30"
-                        : "border-slate-200 dark:border-slate-700 hover:border-slate-300"
-                    }`}
-                  >
-                    <div className="font-bold text-sm flex items-center gap-2">
-                      <ShieldCheck className="w-4 h-4 text-emerald-600" />
-                      {isKhmer ? "ប្រឡងផ្លូវការ (Strict)" : "Strict National Exam"}
-                    </div>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed">
-                      {isKhmer
-                        ? "មិនអាចផ្អាកម៉ោង តាមដានការប្តូរផ្ទាំង និងបញ្ជូនស្វ័យប្រវត្តិពេលអស់ម៉ោង។"
-                        : "No pause, tab-switch proctoring, and automatic submission when time expires."}
-                    </p>
-                  </button>
+              <div className="grid sm:grid-cols-2 gap-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    void triggerHapticSelection();
+                    setMode("strict");
+                  }}
+                  className={`text-left p-4 rounded-2xl border-2 transition cursor-pointer ${
+                    mode === "strict"
+                      ? "border-[#059669] bg-emerald-50/70 dark:bg-emerald-950/30"
+                      : "border-slate-200 dark:border-slate-700 hover:border-slate-300"
+                  }`}
+                >
+                  <div className="font-bold text-sm flex items-center gap-2">
+                    <ShieldCheck className="w-4 h-4 text-[#059669]" />
+                    {isKhmer ? "ប្រឡងផ្លូវការ (Strict)" : "Strict National Exam"}
+                  </div>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
+                    {isKhmer
+                      ? "មិនអាចផ្អាកម៉ោង និងមានអនុរក្សតាមដានការប្តូរផ្ទាំង។"
+                      : "No pause, tab-switch proctoring active, auto-submits at 00:00."}
+                  </p>
+                </button>
 
-                  <button
-                    type="button"
-                    onClick={() => {
-                      void triggerHapticSelection();
-                      setMode("guided");
-                    }}
-                    className={`text-left p-4 rounded-2xl border-2 transition cursor-pointer ${
-                      mode === "guided"
-                        ? "border-emerald-600 bg-emerald-50/70 dark:bg-emerald-950/30"
-                        : "border-slate-200 dark:border-slate-700 hover:border-slate-300"
-                    }`}
-                  >
-                    <div className="font-bold text-sm flex items-center gap-2">
-                      <Sparkles className="w-4 h-4 text-amber-500" />
-                      {isKhmer ? "វាស់ស្ទង់សមត្ថភាព (Guided)" : "Guided Capability Test"}
-                    </div>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1.5 leading-relaxed">
-                      {isKhmer
-                        ? "អនុញ្ញាតឱ្យផ្អាកម៉ោង ប្រើក្រដាសព្រាង ម៉ាស៊ីនគិតលេខ និងថតរូបកិច្ចការ។"
-                        : "Allows pausing timer, rough scratchpad, calculator, and handwritten photo upload."}
-                    </p>
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    void triggerHapticSelection();
+                    setMode("guided");
+                  }}
+                  className={`text-left p-4 rounded-2xl border-2 transition cursor-pointer ${
+                    mode === "guided"
+                      ? "border-[#059669] bg-emerald-50/70 dark:bg-emerald-950/30"
+                      : "border-slate-200 dark:border-slate-700 hover:border-slate-300"
+                  }`}
+                >
+                  <div className="font-bold text-sm flex items-center gap-2">
+                    <Sparkles className="w-4 h-4 text-amber-500" />
+                    {isKhmer ? "ហ្វឹកហាត់ (Guided)" : "Guided Practice"}
+                  </div>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed">
+                    {isKhmer
+                      ? "អនុញ្ញាតឱ្យផ្អាកម៉ោង ប្រើក្រដាសព្រាង និងថតរូបកិច្ចការដៃ។"
+                      : "Allows pausing timer while using scratchpad and handwritten photo upload."}
+                  </p>
+                </button>
               </div>
 
               {pastAttempts.length > 0 && (
-                <div className="space-y-2">
+                <div className="space-y-1.5">
                   <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-slate-500">
                     <History className="w-3.5 h-3.5" />
-                    {isKhmer ? "ប្រវត្តិប្រឡងថ្មីៗ" : "Recent Room Attempts"}
+                    {isKhmer ? "ប្រវត្តិប្រឡងថ្មីៗ" : "Recent Attempts"}
                   </div>
-                  <div className="space-y-1.5">
-                    {pastAttempts.map((att, i) => (
-                      <div
-                        key={att.completedAt + i}
-                        className="flex items-center justify-between px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/60 text-xs"
-                      >
-                        <span className="font-semibold">
-                          {att.mode === "strict" ? "Strict" : "Guided"} • {att.answeredCount}/
-                          {att.totalQuestions} {isKhmer ? "សំណួរ" : "answered"}
-                        </span>
-                        <span className="font-mono text-slate-500">
-                          {formatClock(att.timeSpentSeconds)} • {att.focusIntegrityPct}% Focus
-                        </span>
-                      </div>
-                    ))}
-                  </div>
+                  {pastAttempts.map((att, i) => (
+                    <div
+                      key={att.completedAt + i}
+                      className="flex items-center justify-between px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/60 text-xs"
+                    >
+                      <span className="font-bold">
+                        {att.answeredCount}/{att.totalQuestions} {isKhmer ? "លំហាត់" : "exercises"}
+                      </span>
+                      <span className="font-mono text-slate-500">
+                        {formatClock(att.timeSpentSeconds)} • {att.focusIntegrityPct}% Focus
+                      </span>
+                    </div>
+                  ))}
                 </div>
               )}
-
-              <label className="flex items-start gap-3 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={rulesAccepted}
-                  onChange={(e) => setRulesAccepted(e.target.checked)}
-                  className="mt-1 h-4 w-4 accent-emerald-600 rounded"
-                />
-                <span className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
-                  {isKhmer
-                    ? "ខ្ញុំយល់ព្រមគោរពវិន័យបន្ទប់ប្រឡង MoEYS មិនបើកឯកសារជំនួយខាងក្រៅ និងធ្វើតេស្តដោយស្មោះត្រង់។"
-                    : "I agree to abide by MoEYS examination room regulations and complete this assessment honestly."}
-                </span>
-              </label>
 
               <div className="flex items-center justify-end gap-3 pt-1">
                 <button
                   type="button"
                   onClick={onClose}
-                  className="px-4 py-3 rounded-2xl text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
+                  className="min-h-[44px] px-4 py-2.5 rounded-2xl text-sm font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer"
                 >
-                  {isKhmer ? "ត្រឡប់ក្រោយ" : "Cancel"}
+                  {isKhmer ? "បិទ" : "Cancel"}
                 </button>
                 <button
                   type="button"
-                  disabled={!rulesAccepted || questions.length === 0}
-                  onClick={() => enterExamRoom(false)}
-                  className="px-6 py-3 rounded-2xl bg-[#059669] hover:bg-emerald-700 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold text-sm border-b-[4px] border-emerald-800 active:border-b-0 active:translate-y-1 transition cursor-pointer"
+                  disabled={questions.length === 0}
+                  onClick={() => startExam(false)}
+                  className="min-h-[44px] px-6 py-2.5 rounded-2xl bg-[#059669] hover:bg-emerald-700 disabled:opacity-40 text-white font-bold text-sm border-b-[4px] border-emerald-800 active:border-b-0 active:translate-y-1 transition cursor-pointer"
                 >
-                  {isKhmer ? "ចូលបន្ទប់ប្រឡង" : "Enter Exam Room"}
+                  {isKhmer ? "បើកវិញ្ញាសាប្រឡង" : "Open Exam Paper"}
                 </button>
               </div>
             </div>
@@ -740,26 +709,26 @@ export const VirtualExamRoom: React.FC<VirtualExamRoomProps> = ({
       )}
 
       {/* ================================================================ */}
-      {/* STAGE 2: REALISTIC SPLIT-SCREEN EXAM HALL                        */}
+      {/* STAGE 2: AUTHENTIC FULL-LENGTH MOEYS EXAM PAPER SHEET            */}
       {/* ================================================================ */}
-      {stage === "active" && activeQuestion && (
+      {stage === "active" && questions.length > 0 && (
         <>
-          <header className="shrink-0 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-3 sm:px-6 py-2.5 flex items-center justify-between gap-2">
+          <header className="shrink-0 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 px-3 sm:px-6 pt-safe-top py-2.5 flex items-center justify-between gap-2">
             <div className="flex items-center gap-2.5 min-w-0">
-              <span className="px-2.5 py-1 rounded-xl bg-slate-900 dark:bg-emerald-600 text-white text-xs font-extrabold shrink-0">
-                {isKhmer ? `បន្ទប់ ${roomNumber} • ${seatNumber}` : `Room ${roomNumber} • ${seatNumber}`}
+              <span className="px-2.5 py-1 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 text-[#059669] dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800 text-xs font-extrabold whitespace-nowrap shrink-0">
+                {isKhmer ? `បន្ទប់ ${roomNumber}` : `Room ${roomNumber}`}
               </span>
               <span className="text-xs font-bold truncate hidden md:inline text-slate-700 dark:text-slate-200">
                 {isKhmer ? paper.originalTitleKh : paper.titleEn}
               </span>
               {lastSavedLabel && (
-                <span className="hidden lg:inline text-[11px] text-slate-400 font-medium">
+                <span className="hidden lg:inline text-[11px] text-slate-400 font-medium whitespace-nowrap">
                   {isKhmer ? `រក្សាទុក ${lastSavedLabel}` : `Saved ${lastSavedLabel}`}
                 </span>
               )}
             </div>
 
-            <div className="flex items-center gap-1.5 sm:gap-2">
+            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
               <span
                 className={`hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-bold border ${
                   tabSwitches === 0
@@ -776,13 +745,13 @@ export const VirtualExamRoom: React.FC<VirtualExamRoomProps> = ({
               </span>
 
               <div
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl font-mono font-extrabold text-sm border ${
+                className={`flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl font-mono font-extrabold text-xs sm:text-sm border ${
                   secondsRemaining <= 300
                     ? "bg-rose-50 dark:bg-rose-950/50 text-rose-600 dark:text-rose-400 border-rose-300 dark:border-rose-800 animate-pulse"
                     : "bg-slate-100 dark:bg-slate-800 text-slate-900 dark:text-white border-slate-200 dark:border-slate-700"
                 }`}
               >
-                <Clock className="w-4 h-4" />
+                <Clock className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 {formatClock(secondsRemaining)}
               </div>
 
@@ -796,6 +765,19 @@ export const VirtualExamRoom: React.FC<VirtualExamRoomProps> = ({
                   {isPaused ? <Play className="w-4 h-4" /> : <Pause className="w-4 h-4" />}
                 </button>
               )}
+
+              <button
+                type="button"
+                onClick={() => setShowScratchpad((s) => !s)}
+                title={isKhmer ? "ក្រដាសព្រាង" : "Scratchpad"}
+                className={`min-w-[40px] min-h-[40px] flex items-center justify-center rounded-xl border cursor-pointer ${
+                  showScratchpad
+                    ? "border-[#059669] bg-emerald-50 dark:bg-emerald-950/40 text-[#059669]"
+                    : "border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800"
+                }`}
+              >
+                <PenTool className="w-4 h-4" />
+              </button>
 
               <button
                 type="button"
@@ -818,12 +800,22 @@ export const VirtualExamRoom: React.FC<VirtualExamRoomProps> = ({
               <button
                 type="button"
                 onClick={() => setIsSubmitConfirmOpen(true)}
-                className="px-3.5 py-2 rounded-xl bg-[#059669] hover:bg-emerald-700 text-white text-xs font-extrabold border-b-[3px] border-emerald-800 active:border-b-0 active:translate-y-0.5 transition cursor-pointer"
+                className="hidden sm:inline-flex px-3.5 py-2 rounded-xl bg-[#059669] hover:bg-emerald-700 text-white text-xs font-extrabold border-b-[3px] border-emerald-800 active:border-b-0 active:translate-y-0.5 transition cursor-pointer whitespace-nowrap"
               >
-                {isKhmer ? "បញ្ជូនកិច្ចការ" : "Submit"}
+                {isKhmer ? "បញ្ជូនកិច្ចការ" : "Hand In"}
               </button>
             </div>
           </header>
+
+          {/* Slim Progress Bar */}
+          <div className="h-1 w-full bg-slate-200 dark:bg-slate-800 shrink-0">
+            <div
+              className="h-full bg-[#059669] transition-all duration-300"
+              style={{
+                width: `${Math.round((answeredCount / questions.length) * 100)}%`,
+              }}
+            />
+          </div>
 
           {proctorAlert && (
             <div className="bg-amber-50 dark:bg-amber-950/60 border-b border-amber-200 dark:border-amber-800 px-4 py-2 flex items-center justify-between gap-3 text-xs font-semibold text-amber-800 dark:text-amber-200">
@@ -841,312 +833,15 @@ export const VirtualExamRoom: React.FC<VirtualExamRoomProps> = ({
             </div>
           )}
 
-          {/* Question Palette Strip */}
-          <div className="shrink-0 bg-white/80 dark:bg-slate-900/80 border-b border-slate-200 dark:border-slate-800 px-3 sm:px-6 py-2 flex items-center justify-between gap-3 overflow-x-auto">
-            <div className="flex items-center gap-1.5">
-              {questions.map((q, idx) => {
-                const isCurrent = idx === currentIndex;
-                const answered = isQuestionAnswered(idx);
-                const isFlagged = Boolean(flagged[idx]);
-                return (
-                  <button
-                    key={q.questionNumber}
-                    type="button"
-                    onClick={() => setCurrentIndex(idx)}
-                    className={`min-w-[36px] h-9 px-2.5 rounded-xl text-xs font-extrabold border transition cursor-pointer relative ${
-                      isCurrent
-                        ? "border-emerald-600 bg-[#059669] text-white"
-                        : answered
-                          ? "border-emerald-200 bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800"
-                          : "border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 hover:bg-slate-50"
-                    }`}
-                  >
-                    {isKhmer ? `លំហាត់ ${q.questionNumber}` : `Q${q.questionNumber}`}
-                    {isFlagged && (
-                      <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-500 border border-white dark:border-slate-900" />
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-            <span className="text-xs font-bold text-slate-500 shrink-0">
-              {answeredCount}/{questions.length} {isKhmer ? "បានឆ្លើយ" : "answered"}
-            </span>
-          </div>
-
-          {/* Split-Screen Exam Desk: Left = Official Exam Sheet, Right = Student Workspace */}
-          <div className="flex-1 overflow-y-auto p-3 sm:p-5">
-            <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-5 h-full">
-              {/* LEFT PANE: Official Exam Paper */}
-              <section className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 flex flex-col justify-between shadow-2xs">
-                <div className="space-y-4">
-                  <div className="flex items-center justify-between gap-3 pb-3 border-b border-slate-100 dark:border-slate-800">
-                    <div className="flex items-center gap-2.5">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-extrabold">
-                        <FileText className="w-3.5 h-3.5 text-emerald-600" />
-                        {isKhmer
-                          ? `លំហាត់ទី ${activeQuestion.questionNumber}`
-                          : `Question ${activeQuestion.questionNumber}`}
-                      </span>
-                      {activeQuestion.points && (
-                        <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400">
-                          ({activeQuestion.points} {isKhmer ? "ពិន្ទុ" : "pts"})
-                        </span>
-                      )}
-                      <span className="text-[11px] font-mono text-slate-400">
-                        {formatClock(questionSeconds[currentIndex] || 0)}
-                      </span>
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => {
-                        void triggerHapticSelection();
-                        setFlagged((prev) => ({
-                          ...prev,
-                          [currentIndex]: !prev[currentIndex],
-                        }));
-                      }}
-                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer ${
-                        flagged[currentIndex]
-                          ? "bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border-amber-300 dark:border-amber-700"
-                          : "border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50"
-                      }`}
-                    >
-                      <Flag className="w-3.5 h-3.5" />
-                      {isKhmer ? "សម្គាល់ទុក" : "Flag"}
-                    </button>
-                  </div>
-
-                  {activeQuestion.titleKm && (
-                    <h3 className="text-base sm:text-lg font-bold leading-relaxed">
-                      {activeQuestion.titleKm}
-                    </h3>
-                  )}
-
-                  <div className="prose prose-sm sm:prose-base dark:prose-invert max-w-none leading-relaxed">
-                    <ReactMarkdown remarkPlugins={[remarkGfm, remarkMath]} rehypePlugins={[rehypeKatex]}>
-                      {activeQuestion.problemTextKm || activeQuestion.problemTextEn}
-                    </ReactMarkdown>
-                  </div>
-                </div>
-
-                <div className="flex items-center justify-between pt-5 mt-5 border-t border-slate-100 dark:border-slate-800">
-                  <button
-                    type="button"
-                    disabled={currentIndex === 0}
-                    onClick={() => setCurrentIndex((i) => Math.max(0, i - 1))}
-                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-700 text-xs font-bold disabled:opacity-40 hover:bg-slate-50 dark:hover:bg-slate-800 cursor-pointer"
-                  >
-                    <ChevronLeft className="w-4 h-4" />
-                    {isKhmer ? "លំហាត់មុន" : "Previous"}
-                  </button>
-                  <button
-                    type="button"
-                    disabled={currentIndex >= questions.length - 1}
-                    onClick={() => setCurrentIndex((i) => Math.min(questions.length - 1, i + 1))}
-                    className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-slate-900 dark:bg-slate-100 text-white dark:text-slate-900 text-xs font-bold disabled:opacity-40 cursor-pointer"
-                  >
-                    {isKhmer ? "លំហាត់បន្ទាប់" : "Next"}
-                    <ChevronRight className="w-4 h-4" />
-                  </button>
-                </div>
-              </section>
-
-              {/* RIGHT PANE: Realistic Student Answer Workspace */}
-              <section className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-7 flex flex-col gap-4 shadow-2xs">
-                {/* Workspace Mode Tabs: Final Answers | Photo of Paper Work | Scratchpad */}
-                <div className="flex flex-wrap items-center gap-1.5 p-1 rounded-2xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200/70 dark:border-slate-700">
-                  <button
-                    type="button"
-                    onClick={() => setAnswerTab("structured")}
-                    className={`flex-1 py-2 px-3 rounded-xl text-xs font-bold transition cursor-pointer ${
-                      answerTab === "structured"
-                        ? "bg-white dark:bg-slate-900 text-[#059669] shadow-2xs"
-                        : "text-slate-600 dark:text-slate-300"
-                    }`}
-                  >
-                    {isKhmer ? "ចម្លើយតាមផ្នែក" : "Final Answers"}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setAnswerTab("photo")}
-                    className={`flex-1 py-2 px-3 rounded-xl text-xs font-bold transition cursor-pointer inline-flex items-center justify-center gap-1.5 ${
-                      answerTab === "photo"
-                        ? "bg-white dark:bg-slate-900 text-[#059669] shadow-2xs"
-                        : "text-slate-600 dark:text-slate-300"
-                    }`}
-                  >
-                    <Camera className="w-3.5 h-3.5" />
-                    <span>
-                      {isKhmer ? "រូបកិច្ចការដៃ" : "Paper Photo"}
-                      {(photoAnswers[currentIndex]?.length || 0) > 0 &&
-                        ` (${photoAnswers[currentIndex].length})`}
-                    </span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setAnswerTab("scratchpad")}
-                    className={`flex-1 py-2 px-3 rounded-xl text-xs font-bold transition cursor-pointer inline-flex items-center justify-center gap-1.5 ${
-                      answerTab === "scratchpad"
-                        ? "bg-white dark:bg-slate-900 text-[#059669] shadow-2xs"
-                        : "text-slate-600 dark:text-slate-300"
-                    }`}
-                  >
-                    <PenTool className="w-3.5 h-3.5" />
-                    <span>{isKhmer ? "ក្រដាសព្រាង" : "Scratchpad"}</span>
-                  </button>
-                </div>
-
-                {/* TAB 1: STRUCTURED SUB-PART FINAL ANSWERS + NOTES */}
-                {answerTab === "structured" && (
-                  <div className="space-y-4 flex-1 flex flex-col">
-                    <div className="flex flex-wrap items-center gap-1.5">
-                      {MATH_SYMBOLS.map((sym) => (
-                        <button
-                          key={sym}
-                          type="button"
-                          onClick={() => insertSymbol(sym)}
-                          className="min-w-[30px] h-7 px-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 hover:text-[#059669] border border-slate-200 dark:border-slate-700 text-xs font-bold transition cursor-pointer"
-                        >
-                          {sym}
-                        </button>
-                      ))}
-                    </div>
-
-                    {activeSubParts.length > 0 && (
-                      <div className="space-y-2.5">
-                        <div className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                          {isKhmer
-                            ? "បំពេញចម្លើយចុងក្រោយតាមផ្នែក (ដោះស្រាយលើក្រដាស រួចវាយលទ្ធផល)"
-                            : "Enter final answers per sub-part (solve on paper, record results here)"}
-                        </div>
-                        {activeSubParts.map((part) => (
-                          <div key={part.label} className="flex items-center gap-2.5">
-                            <span className="w-8 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-[#059669] font-extrabold text-xs flex items-center justify-center shrink-0">
-                              {part.label}.
-                            </span>
-                            <input
-                              type="text"
-                              value={subAnswers[currentIndex]?.[part.label] || ""}
-                              onFocus={() => setFocusedSubLabel(part.label)}
-                              onChange={(e) =>
-                                setSubAnswers((prev) => ({
-                                  ...prev,
-                                  [currentIndex]: {
-                                    ...(prev[currentIndex] || {}),
-                                    [part.label]: e.target.value,
-                                  },
-                                }))
-                              }
-                              placeholder={
-                                isKhmer
-                                  ? `ចម្លើយផ្នែក ${part.label}...`
-                                  : `Final result for (${part.label})...`
-                              }
-                              className="flex-1 h-9 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                            />
-                          </div>
-                        ))}
-                      </div>
-                    )}
-
-                    <div className="flex-1 flex flex-col space-y-1.5">
-                      <label className="text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                        {isKhmer
-                          ? "កំណត់ត្រា ឬជំហានសង្ខេប (ស្រេចចិត្ត)"
-                          : "Working Notes / Summary Steps (Optional)"}
-                      </label>
-                      <textarea
-                        rows={activeSubParts.length > 0 ? 4 : 8}
-                        value={answers[currentIndex] || ""}
-                        onFocus={() => setFocusedSubLabel(null)}
-                        onChange={(e) =>
-                          setAnswers((prev) => ({ ...prev, [currentIndex]: e.target.value }))
-                        }
-                        placeholder={
-                          isKhmer
-                            ? "សរសេរជំហានសង្ខេប ឬប្រើផ្ទាំង 'រូបកិច្ចការដៃ' ដើម្បីថតរូបក្រដាសដំណោះស្រាយ..."
-                            : "Type brief working steps, or use the Paper Photo tab to snap your handwritten sheet..."
-                        }
-                        className="w-full flex-1 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 p-3.5 text-sm leading-relaxed focus:outline-none focus:ring-2 focus:ring-emerald-500"
-                      />
-                    </div>
-                  </div>
-                )}
-
-                {/* TAB 2: PHOTO UPLOAD OF HANDWRITTEN PAPER WORK */}
-                {answerTab === "photo" && (
-                  <div className="space-y-4 flex-1 flex flex-col">
-                    <div className="p-4 rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/40 text-center space-y-3">
-                      <div className="w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 text-[#059669] mx-auto flex items-center justify-center">
-                        <Camera className="w-5 h-5" />
-                      </div>
-                      <div className="space-y-1">
-                        <div className="text-sm font-bold">
-                          {isKhmer
-                            ? "ដោះស្រាយលើក្រដាស រួចថតរូបកិច្ចការរបស់អ្នក"
-                            : "Solve on Real Paper, Then Snap Your Solution"}
-                        </div>
-                        <p className="text-xs text-slate-500 dark:text-slate-400">
-                          {isKhmer
-                            ? "ដូចការប្រឡងបាក់ឌុបពិតប្រាកដ — បញ្ចូលរូបភាពដំណោះស្រាយសរសេរដៃសម្រាប់លំហាត់នេះ។"
-                            : "Just like the real Bac II exam — attach photos of your handwritten derivation for this question."}
-                        </p>
-                      </div>
-                      <input
-                        ref={fileInputRef}
-                        type="file"
-                        accept="image/*"
-                        multiple
-                        capture="environment"
-                        onChange={handlePhotoUpload}
-                        className="hidden"
-                      />
-                      <button
-                        type="button"
-                        onClick={() => fileInputRef.current?.click()}
-                        className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-[#059669] hover:bg-emerald-700 text-white text-xs font-extrabold cursor-pointer"
-                      >
-                        <Upload className="w-4 h-4" />
-                        <span>
-                          {isKhmer ? "ជ្រើសរើស ឬថតរូបកិច្ចការ" : "Upload / Take Photo"}
-                        </span>
-                      </button>
-                    </div>
-
-                    {(photoAnswers[currentIndex]?.length || 0) > 0 && (
-                      <div className="grid grid-cols-2 gap-3">
-                        {photoAnswers[currentIndex].map((src, pIdx) => (
-                          <div
-                            key={pIdx}
-                            className="relative rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100"
-                          >
-                            <img
-                              src={src}
-                              alt={`Handwritten answer ${pIdx + 1}`}
-                              className="w-full h-36 object-cover"
-                            />
-                            <button
-                              type="button"
-                              onClick={() => removePhoto(pIdx)}
-                              aria-label="Remove photo"
-                              className="absolute top-2 right-2 w-7 h-7 rounded-full bg-rose-600 text-white flex items-center justify-center shadow cursor-pointer"
-                            >
-                              <Trash2 className="w-3.5 h-3.5" />
-                            </button>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                )}
-
-                {/* TAB 3: ROUGH SCRATCHPAD CANVAS */}
-                {answerTab === "scratchpad" && (
-                  <div className="space-y-2 flex-1 flex flex-col">
+          {/* Main Layout: Full A4 Exam Paper + Sticky Exercise Outline */}
+          <div className="flex-1 overflow-y-auto overflow-x-hidden p-3 sm:p-6 pb-24 lg:pb-8">
+            <div className="max-w-6xl mx-auto w-full grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_280px] gap-6 items-start">
+              {/* LEFT: FULL MOEYS EXAM PAPER SHEET */}
+              <div className="space-y-4 min-w-0 w-full">
+                {showScratchpad && (
+                  <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-4 space-y-2 shadow-2xs">
                     <div className="flex items-center justify-between text-xs font-bold text-slate-600 dark:text-slate-300">
-                      <span>{isKhmer ? "ក្រដាសព្រាង (Scratchpad)" : "Rough Work Canvas"}</span>
+                      <span>{isKhmer ? "ក្រដាសព្រាង (Scratchpad)" : "Rough Work Scratchpad"}</span>
                       <button
                         type="button"
                         onClick={clearScratchpad}
@@ -1159,34 +854,265 @@ export const VirtualExamRoom: React.FC<VirtualExamRoomProps> = ({
                     <canvas
                       ref={scratchCanvasRef}
                       width={720}
-                      height={360}
+                      height={190}
                       onPointerDown={startDraw}
                       onPointerMove={moveDraw}
                       onPointerUp={endDraw}
                       onPointerLeave={endDraw}
-                      className="w-full flex-1 min-h-[260px] bg-amber-50/30 rounded-2xl border border-slate-200 touch-none cursor-crosshair"
+                      className="w-full h-40 bg-amber-50/40 rounded-2xl border border-slate-200 touch-none cursor-crosshair"
                     />
                   </div>
                 )}
-              </section>
+
+                {/* Official MoEYS Exam Paper Header */}
+                <div className="bg-white dark:bg-slate-900 rounded-3xl border border-[#E5EAF0] dark:border-slate-800 p-5 sm:p-7 text-center space-y-1.5 shadow-2xs">
+                  <div className="text-[11px] font-bold uppercase tracking-widest text-[#059669]">
+                    {isKhmer
+                      ? "ព្រះរាជាណាចក្រកម្ពុជា • ក្រសួងអប់រំ យុវជន និងកីឡា"
+                      : "Ministry of Education, Youth and Sport (MoEYS)"}
+                  </div>
+                  <h2 className="text-base sm:text-xl font-extrabold leading-relaxed">
+                    {isKhmer ? paper.originalTitleKh : paper.titleEn}
+                  </h2>
+                  <p className="text-xs text-slate-500">
+                    {isKhmer
+                      ? `រយៈពេល ${totalDurationMinutes} នាទី • ${totalPoints > 0 ? `ពិន្ទុសរុប ${totalPoints}` : `${questions.length} លំហាត់`} • ដោះស្រាយលើក្រដាស រួចកត់ត្រាចម្លើយ ឬថតរូបកិច្ចការ`
+                      : `Duration: ${totalDurationMinutes} mins • ${totalPoints > 0 ? `Total: ${totalPoints} pts` : `${questions.length} Exercises`} • Solve on paper, then record results or attach photos`}
+                  </p>
+                </div>
+
+                {/* All Realistic Exercises (Short & Long Multi-Part) */}
+                {questions.map((q, qIdx) => {
+                  const subParts = extractSubParts(q.problemTextKm || q.problemTextEn);
+                  const photos = photoAnswers[qIdx] || [];
+                  const isFlagged = Boolean(flagged[qIdx]);
+
+                  return (
+                    <article
+                      key={q.questionNumber}
+                      ref={(el) => {
+                        questionRefs.current[qIdx] = el;
+                      }}
+                      className="bg-white dark:bg-slate-900 rounded-3xl border border-[#E5EAF0] dark:border-slate-800 p-4 sm:p-7 space-y-4 shadow-2xs scroll-mt-4 min-w-0 w-full overflow-hidden"
+                    >
+                      <div className="flex items-center justify-between gap-2 pb-2.5 border-b border-slate-100 dark:border-slate-800">
+                        <div className="flex items-center gap-2 min-w-0">
+                          <span className="px-3 py-1 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-extrabold whitespace-nowrap">
+                            {isKhmer ? `លំហាត់ទី ${q.questionNumber}` : `Exercise ${q.questionNumber}`}
+                          </span>
+                          {q.points && (
+                            <span className="text-xs font-bold text-[#059669] whitespace-nowrap">
+                              ({q.points} {isKhmer ? "ពិន្ទុ" : "pts"})
+                            </span>
+                          )}
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={() => {
+                            void triggerHapticSelection();
+                            setFlagged((prev) => ({ ...prev, [qIdx]: !prev[qIdx] }));
+                          }}
+                          className={`inline-flex items-center gap-1 px-2.5 py-1 rounded-xl text-xs font-bold border transition cursor-pointer shrink-0 ${
+                            isFlagged
+                              ? "bg-amber-50 dark:bg-amber-950/40 text-amber-700 dark:text-amber-300 border-amber-300 dark:border-amber-700"
+                              : "border-slate-200 dark:border-slate-700 text-slate-500 hover:bg-slate-50"
+                          }`}
+                        >
+                          <Flag className="w-3 h-3" />
+                          <span>{isKhmer ? "សម្គាល់" : "Flag"}</span>
+                        </button>
+                      </div>
+
+                      {(q.titleKm || q.titleEn) && (
+                        <h3 className="text-sm sm:text-base font-extrabold leading-relaxed">
+                          {isKhmer ? q.titleKm : q.titleEn || q.titleKm}
+                        </h3>
+                      )}
+
+                      <div className="prose prose-sm sm:prose-base dark:prose-invert max-w-none leading-relaxed break-words overflow-x-auto [&_.katex-display]:overflow-x-auto [&_.katex-display]:py-1">
+                        <ReactMarkdown
+                          remarkPlugins={[remarkGfm, remarkMath]}
+                          rehypePlugins={[rehypeKatex]}
+                        >
+                          {q.problemTextKm || q.problemTextEn}
+                        </ReactMarkdown>
+                      </div>
+
+                      {/* Realistic Student Answer Section: Sub-Part Final Answers + Optional Paper Photo */}
+                      <div className="pt-3 border-t border-slate-100 dark:border-slate-800 space-y-3">
+                        {subParts.length > 0 ? (
+                          <div className="grid sm:grid-cols-2 gap-2.5">
+                            {subParts.map((part) => (
+                              <div key={part.label} className="flex items-center gap-2">
+                                <span className="w-10 h-11 sm:w-8 sm:h-9 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 text-[#059669] font-extrabold text-xs flex items-center justify-center shrink-0">
+                                  {part.label}.
+                                </span>
+                                <input
+                                  type="text"
+                                  value={subAnswers[qIdx]?.[part.label] || ""}
+                                  onChange={(e) =>
+                                    setSubAnswers((prev) => ({
+                                      ...prev,
+                                      [qIdx]: {
+                                        ...(prev[qIdx] || {}),
+                                        [part.label]: e.target.value,
+                                      },
+                                    }))
+                                  }
+                                  placeholder={
+                                    isKhmer
+                                      ? `លទ្ធផលផ្នែក ${part.label}...`
+                                      : `Result (${part.label})...`
+                                  }
+                                  className="flex-1 min-w-0 h-11 sm:h-9 px-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 text-sm sm:text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                                />
+                              </div>
+                            ))}
+                          </div>
+                        ) : (
+                          <textarea
+                            rows={3}
+                            value={answers[qIdx] || ""}
+                            onChange={(e) =>
+                              setAnswers((prev) => ({ ...prev, [qIdx]: e.target.value }))
+                            }
+                            placeholder={
+                              isKhmer
+                                ? "កត់ត្រាចម្លើយចុងក្រោយ ឬសង្ខេបដំណោះស្រាយ..."
+                                : "Record your final answer or summary steps..."
+                            }
+                            className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/70 p-3 text-sm sm:text-xs focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                          />
+                        )}
+
+                        {/* Handwritten Paper Photo Attachment */}
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <input
+                            ref={(el) => {
+                              fileInputRefs.current[qIdx] = el;
+                            }}
+                            type="file"
+                            accept="image/*"
+                            multiple
+                            capture="environment"
+                            onChange={(e) => handlePhotoUpload(qIdx, e)}
+                            className="hidden"
+                          />
+                          <button
+                            type="button"
+                            onClick={() => fileInputRefs.current[qIdx]?.click()}
+                            className="min-h-[44px] sm:min-h-0 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 hover:border-[#059669] text-xs font-bold text-slate-600 dark:text-slate-300 cursor-pointer"
+                          >
+                            <Camera className="w-4 h-4 sm:w-3.5 sm:h-3.5 text-[#059669]" />
+                            <span>
+                              {isKhmer ? "ថតរូបកិច្ចការដៃ" : "Attach Paper Photo"}
+                              {photos.length > 0 && ` (${photos.length})`}
+                            </span>
+                          </button>
+                        </div>
+
+                        {photos.length > 0 && (
+                          <div className="flex flex-wrap gap-2">
+                            {photos.map((src, pIdx) => (
+                              <div
+                                key={pIdx}
+                                className="relative w-24 h-24 rounded-xl overflow-hidden border border-slate-200 dark:border-slate-700"
+                              >
+                                <img
+                                  src={src}
+                                  alt={`Paper ${pIdx + 1}`}
+                                  className="w-full h-full object-cover"
+                                />
+                                <button
+                                  type="button"
+                                  onClick={() => removePhoto(qIdx, pIdx)}
+                                  aria-label="Remove photo"
+                                  className="absolute top-1 right-1 w-6 h-6 rounded-full bg-rose-600 text-white flex items-center justify-center shadow cursor-pointer"
+                                >
+                                  <Trash2 className="w-3 h-3" />
+                                </button>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+
+              {/* RIGHT: STICKY EXERCISE OUTLINE */}
+              <aside className="hidden lg:block sticky top-4 bg-white dark:bg-slate-900 rounded-3xl border border-[#E5EAF0] dark:border-slate-800 p-5 shadow-2xs">
+                {renderExerciseNavigator()}
+                <button
+                  type="button"
+                  onClick={() => setIsSubmitConfirmOpen(true)}
+                  className="mt-4 w-full py-3 rounded-2xl bg-[#059669] hover:bg-emerald-700 text-white text-xs font-extrabold border-b-[3px] border-emerald-800 active:border-b-0 active:translate-y-0.5 transition cursor-pointer"
+                >
+                  {isKhmer ? "បញ្ជូនក្រដាសកិច្ចការ" : "Hand In Exam Paper"}
+                </button>
+              </aside>
             </div>
           </div>
+
+          {/* Mobile Sticky Bottom Navigator Bar */}
+          <footer className="lg:hidden shrink-0 bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 px-4 py-2.5 pb-safe flex items-center justify-between gap-3">
+            <button
+              type="button"
+              onClick={() => setShowMobileNav(true)}
+              className="min-h-[44px] px-4 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-extrabold inline-flex items-center gap-2 cursor-pointer"
+            >
+              <LayoutGrid className="w-4 h-4 text-[#059669]" />
+              <span>
+                {isKhmer
+                  ? `លំហាត់ (${answeredCount}/${questions.length})`
+                  : `Exercises (${answeredCount}/${questions.length})`}
+              </span>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setIsSubmitConfirmOpen(true)}
+              className="min-h-[44px] px-5 rounded-2xl bg-[#059669] text-white text-xs font-extrabold border-b-[3px] border-emerald-800 active:border-b-0 active:translate-y-0.5 inline-flex items-center gap-1.5 cursor-pointer"
+            >
+              <CheckCircle2 className="w-4 h-4" />
+              <span>{isKhmer ? "បញ្ជូនកិច្ចការ" : "Hand In"}</span>
+            </button>
+          </footer>
+
+          {showMobileNav && (
+            <div className="lg:hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-end">
+              <div className="w-full max-h-[80vh] overflow-y-auto bg-white dark:bg-slate-900 rounded-t-3xl p-5 pb-safe space-y-4">
+                <div className="flex justify-end">
+                  <button
+                    type="button"
+                    onClick={() => setShowMobileNav(false)}
+                    className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 cursor-pointer"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
+                {renderExerciseNavigator()}
+              </div>
+            </div>
+          )}
 
           {isSubmitConfirmOpen && (
             <div className="fixed inset-0 z-50 bg-black/50 backdrop-blur-xs flex items-center justify-center p-4">
               <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 max-w-md w-full p-6 space-y-4 shadow-2xl">
                 <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-2xl bg-emerald-100 dark:bg-emerald-950/60 flex items-center justify-center text-emerald-600">
+                  <div className="w-10 h-10 rounded-2xl bg-emerald-100 dark:bg-emerald-950/60 flex items-center justify-center text-[#059669]">
                     <CheckCircle2 className="w-5 h-5" />
                   </div>
                   <div>
                     <h4 className="font-extrabold text-base">
-                      {isKhmer ? "បញ្ជូនកិច្ចការប្រឡង?" : "Submit Exam Paper?"}
+                      {isKhmer ? "បញ្ជូនក្រដាសកិច្ចការ?" : "Hand In Exam Paper?"}
                     </h4>
                     <p className="text-xs text-slate-500">
                       {isKhmer
-                        ? `អ្នកបានឆ្លើយ ${answeredCount}/${questions.length} សំណួរ`
-                        : `You answered ${answeredCount} of ${questions.length} questions`}
+                        ? `អ្នកបានបំពេញ ${answeredCount}/${questions.length} លំហាត់`
+                        : `You recorded ${answeredCount} of ${questions.length} exercises`}
                     </p>
                   </div>
                 </div>
@@ -1196,14 +1122,14 @@ export const VirtualExamRoom: React.FC<VirtualExamRoomProps> = ({
                     onClick={() => setIsSubmitConfirmOpen(false)}
                     className="px-4 py-2.5 rounded-2xl text-xs font-bold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
                   >
-                    {isKhmer ? "បន្តធ្វើទៀត" : "Keep Working"}
+                    {isKhmer ? "ត្រឡប់ទៅពិនិត្យ" : "Keep Working"}
                   </button>
                   <button
                     type="button"
                     onClick={handleSubmitExam}
                     className="px-5 py-2.5 rounded-2xl bg-[#059669] hover:bg-emerald-700 text-white text-xs font-extrabold border-b-[3px] border-emerald-800 active:border-b-0 active:translate-y-0.5 cursor-pointer"
                   >
-                    {isKhmer ? "បញ្ជាក់ការបញ្ជូន" : "Confirm Submit"}
+                    {isKhmer ? "បញ្ជូន និងពិនិត្យអត្រាកំណែ" : "Hand In & Grade"}
                   </button>
                 </div>
               </div>
@@ -1213,18 +1139,18 @@ export const VirtualExamRoom: React.FC<VirtualExamRoomProps> = ({
       )}
 
       {/* ================================================================ */}
-      {/* STAGE 3: CAPABILITY & FOCUS INTEGRITY REPORT                     */}
+      {/* STAGE 3: OFFICIAL MOEYS SCORING RUBRIC & SOLUTION REVIEW         */}
       {/* ================================================================ */}
       {stage === "submitted" && (
         <div className="flex-1 overflow-y-auto p-4 sm:p-8">
           <div className="max-w-4xl mx-auto space-y-6">
-            <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-5 sm:p-6">
+            <div className="bg-white dark:bg-slate-900 rounded-3xl border border-[#E5EAF0] dark:border-slate-800 p-5 sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
                 <div>
-                  <span className="text-xs font-bold text-emerald-600 uppercase">
+                  <span className="text-xs font-bold text-[#059669] uppercase">
                     {isKhmer
                       ? `លទ្ធផលបន្ទប់ប្រឡងទី ${roomNumber} • ${seatNumber}`
-                      : `Room #${roomNumber} • ${seatNumber} Capability Report`}
+                      : `Room #${roomNumber} • ${seatNumber} Exam Submission`}
                   </span>
                   <h2 className="text-lg sm:text-xl font-extrabold mt-0.5">
                     {isKhmer ? paper.originalTitleKh : paper.titleEn}
@@ -1243,21 +1169,21 @@ export const VirtualExamRoom: React.FC<VirtualExamRoomProps> = ({
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4">
                 <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60">
                   <div className="text-[11px] font-semibold text-slate-500">
-                    {isKhmer ? "សំណួរបានឆ្លើយ" : "Answered"}
+                    {isKhmer ? "លំហាត់បានធ្វើ" : "Exercises"}
                   </div>
-                  <div className="text-lg font-extrabold text-emerald-600">
+                  <div className="text-lg font-extrabold text-[#059669]">
                     {answeredCount}/{questions.length}
                   </div>
                 </div>
                 <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60">
                   <div className="text-[11px] font-semibold text-slate-500">
-                    {isKhmer ? "ភាពស្មោះត្រង់ (Focus)" : "Focus Integrity"}
+                    {isKhmer ? "ភាពស្មោះត្រង់" : "Focus"}
                   </div>
                   <div className="text-lg font-extrabold">{focusIntegrityPct}%</div>
                 </div>
                 <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60">
                   <div className="text-[11px] font-semibold text-slate-500">
-                    {isKhmer ? "ពេលវេលាប្រើប្រាស់" : "Time Spent"}
+                    {isKhmer ? "ពេលវេលា" : "Time Spent"}
                   </div>
                   <div className="text-lg font-extrabold font-mono">
                     {formatClock(timeSpentSeconds)}
@@ -1265,12 +1191,10 @@ export const VirtualExamRoom: React.FC<VirtualExamRoomProps> = ({
                 </div>
                 <div className="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60">
                   <div className="text-[11px] font-semibold text-slate-500">
-                    {isKhmer ? "ល្បឿនមធ្យម/សំណួរ" : "Avg Pace / Item"}
+                    {isKhmer ? "ពិន្ទុសរុប" : "Max Points"}
                   </div>
-                  <div className="text-lg font-extrabold font-mono">
-                    {questions.length > 0
-                      ? formatClock(Math.round(timeSpentSeconds / questions.length))
-                      : "00:00"}
+                  <div className="text-lg font-extrabold">
+                    {totalPoints > 0 ? totalPoints : "Standard"}
                   </div>
                 </div>
               </div>
@@ -1278,7 +1202,7 @@ export const VirtualExamRoom: React.FC<VirtualExamRoomProps> = ({
 
             <ExamScoringRubric
               paper={paper}
-              userAnswers={combinedAnswersForRubric}
+              userAnswers={combinedAnswers}
               timeSpentSeconds={timeSpentSeconds}
               onRetake={handleRetake}
               onPrint={() => setIsPrintOpen(true)}

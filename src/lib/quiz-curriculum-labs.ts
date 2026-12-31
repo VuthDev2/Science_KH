@@ -56,8 +56,10 @@ import { getG11GeographyBespokeDeck } from "./curriculum-quiz/grade11-geography-
 import { getG12GeographyBespokeDeck } from "./curriculum-quiz/grade12-geography-decks";
 import { getG9EnglishBespokeDeck } from "./curriculum-quiz/grade9-english-decks";
 import { getG10EnglishBespokeDeck } from "./curriculum-quiz/grade10-english-decks";
+import { getG11EnglishBespokeDeck } from "./curriculum-quiz/grade11-english-decks";
 import { getG12EnglishBespokeDeck } from "./curriculum-quiz/grade12-english-decks";
 import { getG10ICTBespokeDeck } from "./curriculum-quiz/grade10-ict-decks";
+import { getG11ICTBespokeDeck } from "./curriculum-quiz/grade11-ict-decks";
 import { getG12ICTBespokeDeck } from "./curriculum-quiz/grade12-ict-decks";
 import { getG9MoralityBespokeDeck } from "./curriculum-quiz/grade9-morality-decks";
 import { getG12MoralityBespokeDeck } from "./curriculum-quiz/grade12-morality-decks";
@@ -2350,6 +2352,11 @@ function getRawCurriculumLabQuestions(lessonId: string): QuizQuestionItem[] {
       return g10EngBespoke;
     }
 
+    const g11EngBespoke = getG11EnglishBespokeDeck(lessonId);
+    if (g11EngBespoke && g11EngBespoke.length > 0) {
+      return g11EngBespoke;
+    }
+
     const g12EngBespoke = getG12EnglishBespokeDeck(lessonId);
     if (g12EngBespoke && g12EngBespoke.length > 0) {
       return g12EngBespoke;
@@ -2533,6 +2540,10 @@ function getRawCurriculumLabQuestions(lessonId: string): QuizQuestionItem[] {
     const g10ICTBespoke = getG10ICTBespokeDeck(lessonId);
     if (g10ICTBespoke && g10ICTBespoke.length > 0) {
       return g10ICTBespoke;
+    }
+    const g11ICTBespoke = getG11ICTBespokeDeck(lessonId);
+    if (g11ICTBespoke && g11ICTBespoke.length > 0) {
+      return g11ICTBespoke;
     }
     const g12ICTBespoke = getG12ICTBespokeDeck(lessonId);
     if (g12ICTBespoke && g12ICTBespoke.length > 0) {
@@ -3396,6 +3407,10 @@ export function getCurriculumLabQuestions(lessonId: string): QuizQuestionItem[] 
   if (g10EngBespoke && g10EngBespoke.length > 0) {
     return g10EngBespoke;
   }
+  const g11EngBespoke = getG11EnglishBespokeDeck(lessonId);
+  if (g11EngBespoke && g11EngBespoke.length > 0) {
+    return g11EngBespoke;
+  }
   const g12EngBespoke = getG12EnglishBespokeDeck(lessonId);
   if (g12EngBespoke && g12EngBespoke.length > 0) {
     return g12EngBespoke;
@@ -3403,6 +3418,10 @@ export function getCurriculumLabQuestions(lessonId: string): QuizQuestionItem[] 
   const g10ICTBespoke = getG10ICTBespokeDeck(lessonId);
   if (g10ICTBespoke && g10ICTBespoke.length > 0) {
     return g10ICTBespoke;
+  }
+  const g11ICTBespoke = getG11ICTBespokeDeck(lessonId);
+  if (g11ICTBespoke && g11ICTBespoke.length > 0) {
+    return g11ICTBespoke;
   }
   const g12ICTBespoke = getG12ICTBespokeDeck(lessonId);
   if (g12ICTBespoke && g12ICTBespoke.length > 0) {

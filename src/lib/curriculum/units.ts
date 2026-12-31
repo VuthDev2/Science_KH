@@ -3190,6 +3190,31 @@ export const MOEYS_UNITS_REGISTRY: Record<string, CurriculumUnitDefinition[]> = 
     },
   ],
 
+  "11-ict": [
+    {
+      id: "unit-g11-ict-1",
+      unitNumber: 1,
+      title_km: "ជំពូកទី ១ ៖ ប្រព័ន្ធលេខ និងក្បួនដោះស្រាយ",
+      title_en: "Unit 1: Digital Logic & Algorithms",
+      description_km: "ប្រព័ន្ធលេខ Binary/Hex, តក្កវិទ្យា Logic Gates, និងការរចនា Algorithm & Flowchart",
+      description_en: "Binary/Hexadecimal number systems, Logic Gates, and algorithmic flowchart design",
+      icon: "💻",
+      difficulty: "medium",
+      lessonIds: ["les-g11-ict-01", "les-g11-ict-02"],
+    },
+    {
+      id: "unit-g11-ict-2",
+      unitNumber: 2,
+      title_km: "ជំពូកទី ២ ៖ ការរចនាគេហទំព័រ និងទិន្នន័យតារាង",
+      title_en: "Unit 2: Web Design & Data Analysis",
+      description_km: "HTML5 Semantic, CSS3 Box Model & Flexbox និងការវិភាគទិន្នន័យតារាង IF/SUMIF/VLOOKUP",
+      description_en: "Semantic HTML5 & CSS3 Flexbox layout plus advanced spreadsheet formulas (IF, SUMIF, VLOOKUP)",
+      icon: "🌐",
+      difficulty: "medium",
+      lessonIds: ["les-g11-ict-03", "les-g11-ict-04"],
+    },
+  ],
+
   "12-mathematics": [
     {
       id: "unit-g12-math-1",

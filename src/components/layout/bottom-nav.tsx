@@ -2,7 +2,7 @@ import { Link, useRouterState } from "@tanstack/react-router";
 import {
   NavHomeIcon,
   NavCurriculumIcon,
-  NavLabsIcon,
+  NavProgressIcon,
   NavExploreIcon,
   NavProfileIcon,
 } from "./nav-icons";
@@ -27,9 +27,9 @@ export function BottomNav() {
       icon: NavCurriculumIcon,
     },
     {
-      to: "/labs",
-      label: isKhmer ? "ពិសោធន៍" : "Labs",
-      icon: NavLabsIcon,
+      to: "/exams",
+      label: isKhmer ? "ប្រឡង" : "Exams",
+      icon: NavProgressIcon,
     },
     {
       to: "/explore",
@@ -63,7 +63,7 @@ export function BottomNav() {
             item.to === "/home"
               ? pathname === "/home"
               : item.to === "/explore"
-                ? pathname === "/explore" || pathname.startsWith("/exams") || pathname.startsWith("/reference")
+                ? pathname === "/explore" || pathname.startsWith("/reference")
                 : pathname === item.to || pathname.startsWith(item.to + "/");
           const Icon = item.icon;
 

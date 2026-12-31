@@ -61,10 +61,10 @@ export function DesktopSidebar() {
       exact: false,
     },
     {
-      to: "/labs",
-      labelKm: "បន្ទប់ពិសោធន៍",
-      labelEn: "STEM Labs",
-      icon: NavLabsIcon,
+      to: "/exams",
+      labelKm: "បន្ទប់ប្រឡង",
+      labelEn: "Exam Room",
+      icon: NavProgressIcon,
       exact: false,
     },
     {
@@ -80,7 +80,7 @@ export function DesktopSidebar() {
       labelEn: "Explore",
       icon: NavExploreIcon,
       exact: false,
-      matchPrefixes: ["/explore", "/reference", "/exams"],
+      matchPrefixes: ["/explore", "/reference"],
     },
     {
       to: "/leaderboard",

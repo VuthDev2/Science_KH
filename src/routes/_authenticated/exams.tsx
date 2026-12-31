@@ -850,24 +850,23 @@ function ExamsArchivePage() {
   });
   const [simulatorExam, setSimulatorExam] = useState<HistoricalExamPaper | null>(null);
   const [virtualRoomExam, setVirtualRoomExam] = useState<HistoricalExamPaper | null>(null);
+  const [hubTab, setHubTab] = useState<"room" | "archive">("room");
+  const [roomSubjectFilter, setRoomSubjectFilter] = useState<ExamSubject | "all">("all");
 
-  const interactivePapers = useMemo(
+  const authenticRoomPapers = useMemo(
     () => HISTORICAL_EXAM_ARCHIVE.filter((p) => p.questions && p.questions.length > 0),
     []
   );
-  const [selectedRoomPaperId, setSelectedRoomPaperId] = useState<string>("");
 
-  const activeRoomPaper = useMemo(() => {
-    if (selectedRoomPaperId) {
-      const found = interactivePapers.find((p) => p.id === selectedRoomPaperId);
-      if (found) return found;
-    }
-    return (
-      interactivePapers.find((p) => p.examinationCategory === category) ||
-      interactivePapers[0] ||
-      null
-    );
-  }, [interactivePapers, selectedRoomPaperId, category]);
+  const filteredRoomPapers = useMemo(() => {
+    if (roomSubjectFilter === "all") return authenticRoomPapers;
+    return authenticRoomPapers.filter((p) => p.subject === roomSubjectFilter);
+  }, [authenticRoomPapers, roomSubjectFilter]);
+
+  const roomSubjects = useMemo(
+    () => Array.from(new Set(authenticRoomPapers.map((p) => p.subject))),
+    [authenticRoomPapers]
+  );
   const [printExam, setPrintExam] = useState<HistoricalExamPaper | null>(null);
   const [modalTab, setModalTab] = useState<"paper" | "rubric" | "formulas" | "topics">("paper");
   const [expandedQuestionId, setExpandedQuestionId] = useState<number | null>(null);
@@ -1384,10 +1383,12 @@ function ExamsArchivePage() {
           <div className="flex items-center justify-between">
             <div>
               <h1 className="font-display text-lg font-black text-slate-900 dark:text-white leading-tight">
-                វិញ្ញាសាជាតិ MoEYS
+                {isKhmer ? "បន្ទប់ប្រឡង & វិញ្ញាសា" : "Exams & Virtual Hall"}
               </h1>
               <p className="text-[11px] text-slate-500 dark:text-slate-400 font-medium">
-                {category === "bacii" ? "បណ្ណសារប្រឡងបាក់ឌុប" : "បណ្ណសារប្រឡងសិស្សពូកែ"} • {totalResultsCount} វិញ្ញាសា
+                {isKhmer
+                  ? `ថ្នាក់ទី ៧–១២ • ${totalResultsCount} វិញ្ញាសា`
+                  : `Grades 7–12 • ${totalResultsCount} Papers`}
               </p>
             </div>
             <span className="text-[10px] font-black px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
@@ -1397,579 +1398,689 @@ function ExamsArchivePage() {
         </div>
 
         {/* ============================================================ */}
-        {/* 2. UNIFIED ACADEMIC SEARCH & CONTROL PANEL (DESKTOP & MOBILE)*/}
+        {/* 2. CLEAN 2-TAB HUB: VIRTUAL EXAM ROOM vs PAST PAPERS ARCHIVE */}
         {/* ============================================================ */}
         <section className="w-full mx-auto px-4 sm:px-6 lg:px-0 space-y-4 pb-32 lg:pb-8">
-          {/* Clean ScienceKH Virtual Exam Room Launcher Card */}
-          {activeRoomPaper && (
-            <div className="p-4 sm:p-5 rounded-3xl bg-white dark:bg-slate-900 border border-[#E5EAF0] dark:border-slate-800 shadow-2xs flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
-              <div className="flex items-start gap-3.5">
-                <div className="w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-800 flex items-center justify-center text-[#059669] shrink-0">
-                  <ShieldCheck className="w-5 h-5" />
-                </div>
-                <div className="space-y-0.5">
-                  <div className="flex items-center gap-2">
-                    <h2 className="text-sm sm:text-base font-extrabold text-[#111827] dark:text-white">
-                      {isKhmer ? "បន្ទប់ប្រឡងនិម្មិត MoEYS" : "Virtual Exam Room"}
-                    </h2>
-                    <span className="px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-[#059669] dark:text-emerald-400 text-[10px] font-bold border border-emerald-200 dark:border-emerald-800">
-                      {isKhmer ? "សាកល្បងសមត្ថភាព" : "Timed Hall"}
-                    </span>
-                  </div>
-                  <p className="text-xs text-[#64748B] dark:text-slate-400 leading-relaxed">
+          {/* Top Segmented Switcher */}
+          <div className="inline-flex p-1 rounded-2xl bg-slate-200/70 dark:bg-slate-800/80 border border-[#E5EAF0] dark:border-slate-700/60 w-full sm:w-auto">
+            <button
+              type="button"
+              onClick={() => {
+                sounds.playPop();
+                setHubTab("room");
+              }}
+              className={cn(
+                "flex-1 sm:flex-initial px-5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer inline-flex items-center justify-center gap-2",
+                hubTab === "room"
+                  ? "bg-white dark:bg-slate-900 text-[#059669] dark:text-emerald-400 shadow-2xs"
+                  : "text-[#64748B] hover:text-[#111827] dark:hover:text-white"
+              )}
+            >
+              <ShieldCheck className="w-4 h-4" />
+              <span>{isKhmer ? "បន្ទប់ប្រឡងនិម្មិត" : "Virtual Exam Room"}</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                sounds.playPop();
+                setHubTab("archive");
+              }}
+              className={cn(
+                "flex-1 sm:flex-initial px-5 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer inline-flex items-center justify-center gap-2",
+                hubTab === "archive"
+                  ? "bg-white dark:bg-slate-900 text-[#059669] dark:text-emerald-400 shadow-2xs"
+                  : "text-[#64748B] hover:text-[#111827] dark:hover:text-white"
+              )}
+            >
+              <FileText className="w-4 h-4" />
+              <span>{isKhmer ? "បណ្ណាសារវិញ្ញាសា" : "Past Papers"}</span>
+            </button>
+          </div>
+
+          {/* TAB A: DEDICATED VIRTUAL EXAM ROOM HUB */}
+          {hubTab === "room" && (
+            <div className="space-y-4 animate-in fade-in duration-150">
+              {/* Subject Filter Bar */}
+              <div className="p-4 sm:p-5 rounded-3xl bg-white dark:bg-slate-900 border border-[#E5EAF0] dark:border-slate-800 shadow-2xs space-y-3">
+                <div>
+                  <h2 className="text-sm sm:text-base font-extrabold text-[#111827] dark:text-white">
+                    {isKhmer ? "វិញ្ញាសាប្រឡងផ្លូវការ MoEYS ពេញលេញ" : "Official Full-Length MoEYS Exam Papers"}
+                  </h2>
+                  <p className="text-xs text-[#64748B] dark:text-slate-400 mt-0.5">
                     {isKhmer
-                      ? "ហ្វឹកហាត់ប្រឡងក្រោមលក្ខខណ្ឌផ្លូវការ កំណត់ម៉ោង ក្រដាសព្រាង និងវាស់ស្ទង់សមត្ថភាព។"
-                      : "Practice under realistic timed exam hall conditions with scratchpad, proctoring, and scoring rubric."}
+                      ? "មានលំហាត់ខ្លី និងវែងតាមស្តង់ដារបាក់ឌុបពិតប្រាកដ • កំណត់ម៉ោង ៩០–១៥០ នាទី • អត្រាកំណែ MoEYS"
+                      : "Authentic mixed short & long multi-part problems • 90–150 min exam timer • Official MoEYS rubric"}
                   </p>
+                </div>
+
+                <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      sounds.playPop();
+                      setRoomSubjectFilter("all");
+                    }}
+                    className={cn(
+                      "px-3.5 py-1.5 rounded-xl text-xs font-extrabold border whitespace-nowrap shrink-0 transition cursor-pointer",
+                      roomSubjectFilter === "all"
+                        ? "bg-[#059669] text-white border-emerald-700"
+                        : "bg-[#F8FAFC] dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-[#E5EAF0] dark:border-slate-700"
+                    )}
+                  >
+                    {isKhmer ? `ទាំងអស់ (${authenticRoomPapers.length})` : `All (${authenticRoomPapers.length})`}
+                  </button>
+                  {roomSubjects.map((subj) => {
+                    const cfg = getSubjectConfig(subj);
+                    return (
+                      <button
+                        key={subj}
+                        type="button"
+                        onClick={() => {
+                          sounds.playPop();
+                          setRoomSubjectFilter(subj);
+                        }}
+                        className={cn(
+                          "px-3.5 py-1.5 rounded-xl text-xs font-extrabold border whitespace-nowrap shrink-0 transition cursor-pointer",
+                          roomSubjectFilter === subj
+                            ? "bg-[#059669] text-white border-emerald-700"
+                            : "bg-[#F8FAFC] dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-[#E5EAF0] dark:border-slate-700"
+                        )}
+                      >
+                        {isKhmer ? cfg.nameKm : cfg.nameEn}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
-                <select
-                  aria-label={isKhmer ? "ជ្រើសរើសវិញ្ញាសាប្រឡង" : "Select exam paper"}
-                  value={activeRoomPaper.id}
-                  onChange={(e) => setSelectedRoomPaperId(e.target.value)}
-                  className="h-10 px-3.5 rounded-2xl bg-[#F8FAFC] dark:bg-slate-800 border border-[#E5EAF0] dark:border-slate-700 text-xs font-semibold text-[#111827] dark:text-white focus:outline-none focus:border-[#059669] max-w-full sm:max-w-[280px] truncate"
-                >
-                  {interactivePapers.map((p) => (
-                    <option key={p.id} value={p.id}>
-                      {isKhmer ? p.originalTitleKh : p.titleEn} ({p.questions?.length ?? 0})
-                    </option>
-                  ))}
-                </select>
-                <button
-                  type="button"
-                  onClick={() => {
-                    sounds.playVictory();
-                    setVirtualRoomExam(activeRoomPaper);
-                  }}
-                  className="h-10 px-4 rounded-2xl bg-[#059669] hover:bg-emerald-700 text-white text-xs font-extrabold border-b-[3px] border-emerald-800 active:border-b-0 active:translate-y-0.5 transition cursor-pointer inline-flex items-center justify-center gap-1.5 whitespace-nowrap"
-                >
-                  <ShieldCheck className="w-3.5 h-3.5" />
-                  <span>{isKhmer ? "ចូលបន្ទប់ប្រឡង" : "Enter Exam Room"}</span>
-                </button>
+              {/* Authentic Exam Paper Cards */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {filteredRoomPapers.map((paper) => {
+                  const cfg = getSubjectConfig(paper.subject);
+                  const specs = getExamSpecs(paper);
+                  const Icon = cfg.icon;
+                  const exerciseCount = paper.questions?.length ?? 0;
+                  return (
+                    <div
+                      key={paper.id}
+                      className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-[#E5EAF0] dark:border-slate-800 hover:border-[#059669] shadow-2xs transition flex flex-col justify-between gap-3"
+                    >
+                      <div className="flex items-start gap-3">
+                        <div className="w-11 h-11 rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200/70 dark:border-emerald-800 flex items-center justify-center text-[#059669] shrink-0">
+                          <Icon className="w-5 h-5" />
+                        </div>
+                        <div className="min-w-0 flex-1 space-y-1">
+                          <h3 className="text-sm font-extrabold text-[#111827] dark:text-white leading-snug">
+                            {isKhmer ? paper.originalTitleKh : paper.titleEn}
+                          </h3>
+                          <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-[#64748B] dark:text-slate-400">
+                            <span className="font-semibold text-[#059669]">
+                              {exerciseCount} {isKhmer ? "លំហាត់" : "Exercises"}
+                            </span>
+                            <span>•</span>
+                            <span>
+                              {specs.durationMins || (paper.subject === "mathematics" ? 150 : 90)}{" "}
+                              {isKhmer ? "នាទី" : "mins"}
+                            </span>
+                            {specs.maxScore && (
+                              <>
+                                <span>•</span>
+                                <span>
+                                  {specs.maxScore} {isKhmer ? "ពិន្ទុ" : "pts"}
+                                </span>
+                              </>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center justify-end pt-2 border-t border-slate-100 dark:border-slate-800">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            sounds.playVictory();
+                            setVirtualRoomExam(paper);
+                          }}
+                          className="w-full sm:w-auto min-h-[44px] sm:min-h-0 px-4 py-2 rounded-xl bg-[#059669] hover:bg-emerald-700 text-white text-xs font-extrabold border-b-[3px] border-emerald-800 active:border-b-0 active:translate-y-0.5 transition cursor-pointer inline-flex items-center justify-center gap-1.5"
+                        >
+                          <ShieldCheck className="w-3.5 h-3.5" />
+                          <span>{isKhmer ? "ចូលបន្ទប់ប្រឡង" : "Enter Exam Room"}</span>
+                        </button>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             </div>
           )}
 
-          {/* Fast Search Input Box */}
-          <div className="relative">
-            <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
-            <input
-              type="text"
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="ស្វែងរកតាមឈ្មោះវិញ្ញាសា ឬឆ្នាំ (ឧ. គណិតវិទ្យា, ២០២៤, រូបវិទ្យា)..."
-              className="w-full h-11 pl-10 pr-9 rounded-2xl bg-white dark:bg-slate-900 border border-[#E5EAF0] dark:border-slate-800 text-xs sm:text-sm text-[#111827] dark:text-white placeholder:text-[#64748B] focus:outline-none focus:border-[#059669] shadow-2xs transition"
-            />
-            {searchQuery && (
-              <button
-                type="button"
-                onClick={() => setSearchQuery("")}
-                className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 rounded-full cursor-pointer"
-                aria-label="Clear search"
-              >
-                <X className="h-4 w-4" />
-              </button>
-            )}
-          </div>
-
-          {/* Interactive Filters Card - Clean Academic Hierarchical Toolbar */}
-          <div className="p-3.5 sm:p-4 rounded-3xl border border-[#E5EAF0] dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xs space-y-3">
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center">
-              {/* 2. Category Selector (Bac II vs Outstanding) */}
-              <div className="md:col-span-4 inline-flex p-1 rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/80 border border-[#E5EAF0] dark:border-slate-700/60 text-xs font-bold w-full">
-                <button
-                  type="button"
-                  onClick={() => {
-                    sounds.playPop();
-                    setCategory("bacii");
-                    setSelectedSubject("all");
-                    setSelectedYear("all");
-                  }}
-                  className={cn(
-                    "flex-1 py-1.5 px-3 rounded-xl transition cursor-pointer select-none text-center",
-                    category === "bacii"
-                      ? "bg-white dark:bg-slate-900 text-[#059669] dark:text-emerald-400 shadow-2xs font-black"
-                      : "text-[#64748B] hover:text-[#111827] dark:hover:text-white"
-                  )}
-                >
-                  {isKhmer ? "បាក់ឌុប (Bac II)" : "Bac II"}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    sounds.playPop();
-                    setCategory("outstanding_student");
-                    setSelectedSubject("all");
-                    setSelectedYear("all");
-                  }}
-                  className={cn(
-                    "flex-1 py-1.5 px-3 rounded-xl transition cursor-pointer select-none text-center",
-                    category === "outstanding_student"
-                      ? "bg-white dark:bg-slate-900 text-[#059669] dark:text-emerald-400 shadow-2xs font-black"
-                      : "text-[#64748B] hover:text-[#111827] dark:hover:text-white"
-                  )}
-                >
-                  {isKhmer ? "សិស្សពូកែ (Outstanding)" : "Outstanding"}
-                </button>
-              </div>
-
-              {/* 3. Contextual Stream or Grade Selector */}
-              <div className="md:col-span-3 inline-flex p-1 rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/80 border border-[#E5EAF0] dark:border-slate-700/60 text-xs font-bold w-full">
-                {category === "bacii" ? (
-                  <>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        sounds.playPop();
-                        setStream("science");
-                        setSelectedSubject("all");
-                        setSelectedYear("all");
-                      }}
-                      className={cn(
-                        "flex-1 py-1.5 px-2 rounded-xl transition cursor-pointer select-none text-center truncate",
-                        stream === "science"
-                          ? "bg-[#059669] text-white shadow-2xs font-black"
-                          : "text-[#64748B] hover:text-[#111827] dark:hover:text-white"
-                      )}
-                    >
-                      {isKhmer ? "វិទ្យាសាស្ត្រពិត" : "Science"}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        sounds.playPop();
-                        setStream("social");
-                        setSelectedSubject("all");
-                        setSelectedYear("all");
-                      }}
-                      className={cn(
-                        "flex-1 py-1.5 px-2 rounded-xl transition cursor-pointer select-none text-center truncate",
-                        stream === "social"
-                          ? "bg-[#059669] text-white shadow-2xs font-black"
-                          : "text-[#64748B] hover:text-[#111827] dark:hover:text-white"
-                      )}
-                    >
-                      {isKhmer ? "សង្គម" : "Social"}
-                    </button>
-                  </>
-                ) : (
-                  <>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        sounds.playPop();
-                        setOutstandingGrade(12);
-                        setSelectedSubject("all");
-                        setSelectedYear("all");
-                      }}
-                      className={cn(
-                        "flex-1 py-1.5 px-2 rounded-xl transition cursor-pointer select-none text-center truncate",
-                        outstandingGrade === 12
-                          ? "bg-[#059669] text-white shadow-2xs font-black"
-                          : "text-[#64748B] hover:text-[#111827] dark:hover:text-white"
-                      )}
-                    >
-                      {isKhmer ? "ថ្នាក់ទី ១២" : "Grade 12"}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        sounds.playPop();
-                        setOutstandingGrade(9);
-                        setSelectedSubject("all");
-                        setSelectedYear("all");
-                      }}
-                      className={cn(
-                        "flex-1 py-1.5 px-2 rounded-xl transition cursor-pointer select-none text-center truncate",
-                        outstandingGrade === 9
-                          ? "bg-[#059669] text-white shadow-2xs font-black"
-                          : "text-[#64748B] hover:text-[#111827] dark:hover:text-white"
-                      )}
-                    >
-                      {isKhmer ? "ថ្នាក់ទី ៩" : "Grade 9"}
-                    </button>
-                  </>
-                )}
-              </div>
-
-              {/* 4. Subject Dropdown */}
-              <div className="md:col-span-3">
-                <select
-                  value={selectedSubject}
-                  onChange={(e) => {
-                    sounds.playPop();
-                    setSelectedSubject(e.target.value as "all" | ExamSubject);
-                  }}
-                  className="w-full h-9 px-3 rounded-xl border border-[#E5EAF0] dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold text-[#111827] dark:text-slate-200 outline-none cursor-pointer shadow-2xs focus:border-[#059669]"
-                >
-                  <option value="all">{isKhmer ? "គ្រប់មុខវិជ្ជា (All Subjects)" : "All Subjects"}</option>
-                  {availableSubjects
-                    .filter((s) => s.id !== "all")
-                    .map((subj) => (
-                      <option key={subj.id} value={subj.id}>
-                        {isKhmer ? subj.nameKm : subj.nameEn}
-                      </option>
-                    ))}
-                </select>
-              </div>
-
-              {/* 5. Examination Year Dropdown (Strictly available years from real records) */}
-              <div className="md:col-span-2">
-                <select
-                  value={selectedYear}
-                  onChange={(e) => {
-                    sounds.playPop();
-                    setSelectedYear(e.target.value === "all" ? "all" : Number(e.target.value));
-                  }}
-                  className="w-full h-9 px-3 rounded-xl border border-[#E5EAF0] dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold text-[#111827] dark:text-slate-200 outline-none cursor-pointer shadow-2xs focus:border-[#059669]"
-                >
-                  <option value="all">{isKhmer ? "គ្រប់ឆ្នាំ (All Years)" : "All Years"}</option>
-                  {availableYears.map((yr) => (
-                    <option key={yr} value={yr}>
-                      {isKhmer ? `សម័យ ${yr}` : `Session ${yr}`}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
-
-            {/* Results Count & Sorting & Reset Actions */}
-            <div className="flex items-center justify-between text-xs pt-2 border-t border-slate-100 dark:border-slate-800/80">
-              <span className="text-[#64748B] dark:text-slate-400 font-medium">
-                {isKhmer
-                  ? `រកឃើញវិញ្ញាសាចំនួន ${totalResultsCount} ច្បាប់`
-                  : `Showing ${totalResultsCount} verified papers`}
-              </span>
-
-              <div className="flex items-center gap-2">
-                <div className="flex items-center gap-1.5 text-xs">
-                  <span className="text-[#64748B] font-medium hidden sm:inline">{isKhmer ? "តម្រៀប៖" : "Sort:"}</span>
-                  <select
-                    value={sortOrder}
-                    onChange={(e) => {
-                      sounds.playPop();
-                      setSortOrder(e.target.value as SortOrder);
-                    }}
-                    className="h-8 px-2 rounded-xl border border-[#E5EAF0] dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold text-[#111827] dark:text-slate-200 outline-none cursor-pointer shadow-2xs focus:border-[#059669]"
-                  >
-                    <option value="newest">{isKhmer ? "ថ្មីបំផុត" : "Newest"}</option>
-                    <option value="oldest">{isKhmer ? "ចាស់បំផុត" : "Oldest"}</option>
-                    <option value="title">{isKhmer ? "តាមអក្ខរក្រម" : "Alphabetical"}</option>
-                  </select>
-                </div>
-
-                {isAnyFilterActive && (
+          {/* TAB B: PAST PAPERS ARCHIVE */}
+          {hubTab === "archive" && (
+            <div className="space-y-4 animate-in fade-in duration-150">
+              {/* Fast Search Input Box */}
+              <div className="relative">
+                <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 h-4 w-4 text-slate-400" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder={
+                    isKhmer
+                      ? "ស្វែងរកតាមឈ្មោះវិញ្ញាសា ឬឆ្នាំ (ឧ. គណិតវិទ្យា, ២០២៤)..."
+                      : "Search exam papers by subject or year (e.g. Math, 2024)..."
+                  }
+                  className="w-full h-11 pl-10 pr-9 rounded-2xl bg-white dark:bg-slate-900 border border-[#E5EAF0] dark:border-slate-800 text-xs sm:text-sm text-[#111827] dark:text-white placeholder:text-[#64748B] focus:outline-none focus:border-[#059669] shadow-2xs transition"
+                />
+                {searchQuery && (
                   <button
                     type="button"
-                    onClick={handleResetFilters}
-                    className="h-8 px-2.5 rounded-xl border border-rose-200 dark:border-rose-900/50 bg-rose-50 dark:bg-rose-950/30 text-rose-600 dark:text-rose-400 hover:bg-rose-100 transition text-xs font-bold flex items-center gap-1 shadow-2xs cursor-pointer"
-                    title={isKhmer ? "កំណត់ឡើងវិញ" : "Reset"}
+                    onClick={() => setSearchQuery("")}
+                    className="absolute right-3 top-1/2 -translate-y-1/2 p-1 text-slate-400 hover:text-slate-600 rounded-full cursor-pointer"
+                    aria-label="Clear search"
                   >
-                    <RotateCcw className="h-3 w-3" />
-                    <span className="hidden sm:inline">{isKhmer ? "កំណត់ឡើងវិញ" : "Reset"}</span>
+                    <X className="h-4 w-4" />
                   </button>
                 )}
               </div>
-            </div>
-          </div>
 
-          {/* ============================================================ */}
-          {/* 3. EMPTY / DIGITIZATION STATE                                */}
-          {/* ============================================================ */}
-          {totalResultsCount === 0 ? (
-            <div className="rounded-3xl border border-dashed border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 text-center space-y-3 mt-4">
-              <div className="h-12 w-12 mx-auto rounded-2xl grid place-items-center bg-slate-50 dark:bg-slate-800 text-slate-500 shadow-2xs">
-                <AlertCircle className="h-6 w-6 text-emerald-600" />
-              </div>
-
-              <div className="space-y-1">
-                <h3 className="font-display font-bold text-sm text-slate-900 dark:text-white">
-                  {selectedYear !== "all"
-                    ? isKhmer ? `វិញ្ញាសាឆ្នាំ ${selectedYear} កំពុងត្រូវបានប្រមូលពីបណ្ណសារដ្ឋាន` : `Year ${selectedYear} exams are being collected from the archive`
-                    : isKhmer ? "មិនមានវិញ្ញាសាត្រូវគ្នានឹងការស្វែងរកនេះទេ" : "No exams match your search criteria"}
-                </h3>
-                <p className="text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto leading-relaxed">
-                  {isKhmer
-                    ? "ScienceKH ប្រកាន់ខ្ជាប់នូវគោលការណ៍ «មិនបង្កើតវិញ្ញាសាក្លែងក្លាយ»។ ឯកសារច្បាប់ដើមកំពុងត្រូវបានប្រមូល និងផ្ទៀងផ្ទាត់។"
-                    : "ScienceKH adheres to strict authenticity standards. Original documents are being digitized and verified."}
-                </p>
-              </div>
-
-              <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-2">
-                <button
-                  type="button"
-                  onClick={handleResetFilters}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 cursor-pointer shadow-xs transition active:scale-95"
-                >
-                  <RotateCcw className="h-3.5 w-3.5" />
-                  <span>{isKhmer ? "មើលវិញ្ញាសាគ្រប់ឆ្នាំដែលមាន" : "View All Available Years"}</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setShowContributeModal(true)}
-                  className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 hover:border-emerald-600 cursor-pointer"
-                >
-                  <UploadCloud className="h-3.5 w-3.5 text-emerald-600" />
-                  <span>{isKhmer ? "ចែករំលែកឯកសារច្បាប់ដើម" : "Share Original Paper"}</span>
-                </button>
-              </div>
-            </div>
-          ) : (
-            <div className="space-y-6">
-              {/* ============================================================ */}
-              {/* 4. INDIVIDUAL PAPERS (GROUPED BY YEAR)                        */}
-              {/* ============================================================ */}
-              {groupedByYear.map(({ year, papers }) => (
-                <section key={year} className="space-y-3">
-                  {/* Year Header Strip */}
-                  <div className="flex items-center justify-between pb-1.5 border-b border-slate-200/80 dark:border-slate-800 px-0.5">
-                    <div className="flex items-center gap-1.5">
-                      <Calendar className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-                      <h2 className="font-display text-xs font-black text-slate-900 dark:text-white">
-                        {year > 0
-                          ? isKhmer ? `សម័យប្រឡង ${year}` : `Session ${year}`
-                          : isKhmer ? "វិញ្ញាសាផ្សេងៗ" : "Other Papers"}
-                      </h2>
-                    </div>
-                    <span className="text-[11px] font-bold text-slate-400">
-                      {papers.length} {isKhmer ? "វិញ្ញាសា" : "Papers"}
-                    </span>
+              {/* Interactive Filters Card - Clean Academic Hierarchical Toolbar */}
+              <div className="p-3.5 sm:p-4 rounded-3xl border border-[#E5EAF0] dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xs space-y-3">
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-2.5 items-center">
+                  {/* 2. Category Selector (Bac II vs Outstanding) */}
+                  <div className="md:col-span-4 inline-flex p-1 rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/80 border border-[#E5EAF0] dark:border-slate-700/60 text-xs font-bold w-full">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        sounds.playPop();
+                        setCategory("bacii");
+                        setSelectedSubject("all");
+                        setSelectedYear("all");
+                      }}
+                      className={cn(
+                        "flex-1 py-1.5 px-3 rounded-xl transition cursor-pointer select-none text-center",
+                        category === "bacii"
+                          ? "bg-white dark:bg-slate-900 text-[#059669] dark:text-emerald-400 shadow-2xs font-black"
+                          : "text-[#64748B] hover:text-[#111827] dark:hover:text-white"
+                      )}
+                    >
+                      {isKhmer ? "បាក់ឌុប (Bac II)" : "Bac II"}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        sounds.playPop();
+                        setCategory("outstanding_student");
+                        setSelectedSubject("all");
+                        setSelectedYear("all");
+                      }}
+                      className={cn(
+                        "flex-1 py-1.5 px-3 rounded-xl transition cursor-pointer select-none text-center",
+                        category === "outstanding_student"
+                          ? "bg-white dark:bg-slate-900 text-[#059669] dark:text-emerald-400 shadow-2xs font-black"
+                          : "text-[#64748B] hover:text-[#111827] dark:hover:text-white"
+                      )}
+                    >
+                      {isKhmer ? "សិស្សពូកែ (Outstanding)" : "Outstanding"}
+                    </button>
                   </div>
 
-                  {/* Clean, Spacious Professional Cards */}
-                  <div className="space-y-2.5">
-                    {papers.map((paper) => {
-                      const cfg = getSubjectConfig(paper.subject);
-                      const specs = getExamSpecs(paper);
-                      const SubjectIcon = cfg.icon;
-                      const hasPdf = Boolean(paper.pdfUrl);
-
-                      return (
-                        <article
-                          key={paper.id}
-                          onClick={() => handleOpenPaper(paper, "paper")}
-                          className="p-3.5 sm:p-4 rounded-2xl border border-[#E5EAF0] dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xs hover:border-[#059669]/60 hover:shadow-xs transition-all active:scale-[0.99] cursor-pointer group flex items-center justify-between gap-3"
+                  {/* 3. Contextual Stream or Grade Selector */}
+                  <div className="md:col-span-3 inline-flex p-1 rounded-2xl bg-[#F8FAFC] dark:bg-slate-800/80 border border-[#E5EAF0] dark:border-slate-700/60 text-xs font-bold w-full">
+                    {category === "bacii" ? (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            sounds.playPop();
+                            setStream("science");
+                            setSelectedSubject("all");
+                            setSelectedYear("all");
+                          }}
+                          className={cn(
+                            "flex-1 py-1.5 px-2 rounded-xl transition cursor-pointer select-none text-center truncate",
+                            stream === "science"
+                              ? "bg-[#059669] text-white shadow-2xs font-black"
+                              : "text-[#64748B] hover:text-[#111827] dark:hover:text-white"
+                          )}
                         >
-                          <div className="flex items-center gap-3 sm:gap-3.5 min-w-0 flex-1">
-                            {/* Consistent Academic Subject Signature Icon Container */}
-                            <div className="grid h-10 w-10 sm:h-11 sm:w-11 place-items-center rounded-xl bg-[#F8FAFC] dark:bg-slate-800 border border-[#E5EAF0] dark:border-slate-700 text-[#059669] dark:text-emerald-400 shrink-0 group-hover:scale-105 transition-transform">
-                              <SubjectIcon className="h-5 w-5 stroke-[2]" />
-                            </div>
+                          {isKhmer ? "វិទ្យាសាស្ត្រពិត" : "Science"}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            sounds.playPop();
+                            setStream("social");
+                            setSelectedSubject("all");
+                            setSelectedYear("all");
+                          }}
+                          className={cn(
+                            "flex-1 py-1.5 px-2 rounded-xl transition cursor-pointer select-none text-center truncate",
+                            stream === "social"
+                              ? "bg-[#059669] text-white shadow-2xs font-black"
+                              : "text-[#64748B] hover:text-[#111827] dark:hover:text-white"
+                          )}
+                        >
+                          {isKhmer ? "សង្គម" : "Social"}
+                        </button>
+                      </>
+                    ) : (
+                      <>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            sounds.playPop();
+                            setOutstandingGrade(12);
+                            setSelectedSubject("all");
+                            setSelectedYear("all");
+                          }}
+                          className={cn(
+                            "flex-1 py-1.5 px-2 rounded-xl transition cursor-pointer select-none text-center truncate",
+                            outstandingGrade === 12
+                              ? "bg-[#059669] text-white shadow-2xs font-black"
+                              : "text-[#64748B] hover:text-[#111827] dark:hover:text-white"
+                          )}
+                        >
+                          {isKhmer ? "ថ្នាក់ទី ១២" : "Grade 12"}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            sounds.playPop();
+                            setOutstandingGrade(9);
+                            setSelectedSubject("all");
+                            setSelectedYear("all");
+                          }}
+                          className={cn(
+                            "flex-1 py-1.5 px-2 rounded-xl transition cursor-pointer select-none text-center truncate",
+                            outstandingGrade === 9
+                              ? "bg-[#059669] text-white shadow-2xs font-black"
+                              : "text-[#64748B] hover:text-[#111827] dark:hover:text-white"
+                          )}
+                        >
+                          {isKhmer ? "ថ្នាក់ទី ៩" : "Grade 9"}
+                        </button>
+                      </>
+                    )}
+                  </div>
 
-                            {/* Clean Academic Resource Info & Canonical Metadata */}
-                            <div className="min-w-0 flex-1 space-y-1">
-                              {/* Subject / Exam Title */}
-                              <h3 className="font-display text-sm sm:text-base font-extrabold text-[#111827] dark:text-white leading-tight group-hover:text-[#059669] dark:group-hover:text-emerald-400 transition-colors truncate">
-                                {cleanDisplayTitle(isKhmer ? paper.originalTitleKh : (paper.titleEn || paper.originalTitleKh))}
-                              </h3>
+                  {/* 4. Subject Dropdown */}
+                  <div className="md:col-span-3">
+                    <select
+                      value={selectedSubject}
+                      onChange={(e) => {
+                        sounds.playPop();
+                        setSelectedSubject(e.target.value as "all" | ExamSubject);
+                      }}
+                      className="w-full h-9 px-3 rounded-xl border border-[#E5EAF0] dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold text-[#111827] dark:text-slate-200 outline-none cursor-pointer shadow-2xs focus:border-[#059669]"
+                    >
+                      <option value="all">{isKhmer ? "គ្រប់មុខវិជ្ជា (All Subjects)" : "All Subjects"}</option>
+                      {availableSubjects
+                        .filter((s) => s.id !== "all")
+                        .map((subj) => (
+                          <option key={subj.id} value={subj.id}>
+                            {isKhmer ? subj.nameKm : subj.nameEn}
+                          </option>
+                        ))}
+                    </select>
+                  </div>
 
-                              {/* Minimal Single-line Metadata Row */}
-                              <div className="flex items-center gap-1.5 sm:gap-2 text-xs text-[#64748B] dark:text-slate-400 flex-wrap">
-                                {/* Track / Stream or Grade */}
-                                <span className="font-semibold text-slate-700 dark:text-slate-300">
-                                  {paper.examinationCategory === "bacii"
-                                    ? (paper.stream === "social" ? (isKhmer ? "បាក់ឌុប • សង្គម" : "Bac II • Social") : (isKhmer ? "បាក់ឌុប • វិទ្យាសាស្ត្រ" : "Bac II • Science"))
-                                    : (paper.grade ? (isKhmer ? `សិស្សពូកែ • ថ្នាក់ទី ${paper.grade}` : `Outstanding • G${paper.grade}`) : (isKhmer ? "សិស្សពូកែ" : "Outstanding"))}
+                  {/* 5. Examination Year Dropdown (Strictly available years from real records) */}
+                  <div className="md:col-span-2">
+                    <select
+                      value={selectedYear}
+                      onChange={(e) => {
+                        sounds.playPop();
+                        setSelectedYear(e.target.value === "all" ? "all" : Number(e.target.value));
+                      }}
+                      className="w-full h-9 px-3 rounded-xl border border-[#E5EAF0] dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold text-[#111827] dark:text-slate-200 outline-none cursor-pointer shadow-2xs focus:border-[#059669]"
+                    >
+                      <option value="all">{isKhmer ? "គ្រប់ឆ្នាំ (All Years)" : "All Years"}</option>
+                      {availableYears.map((yr) => (
+                        <option key={yr} value={yr}>
+                          {isKhmer ? `សម័យ ${yr}` : `Session ${yr}`}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                </div>
+
+                {/* Results Count & Sorting & Reset Actions */}
+                <div className="flex items-center justify-between text-xs pt-2 border-t border-slate-100 dark:border-slate-800/80">
+                  <span className="text-[#64748B] dark:text-slate-400 font-medium">
+                    {isKhmer
+                      ? `រកឃើញវិញ្ញាសាចំនួន ${totalResultsCount} ច្បាប់`
+                      : `Showing ${totalResultsCount} verified papers`}
+                  </span>
+
+                  <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-1.5 text-xs">
+                      <span className="text-[#64748B] font-medium hidden sm:inline">{isKhmer ? "តម្រៀប៖" : "Sort:"}</span>
+                      <select
+                        value={sortOrder}
+                        onChange={(e) => {
+                          sounds.playPop();
+                          setSortOrder(e.target.value as SortOrder);
+                        }}
+                        className="h-8 px-2 rounded-xl border border-[#E5EAF0] dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold text-[#111827] dark:text-slate-200 outline-none cursor-pointer shadow-2xs focus:border-[#059669]"
+                      >
+                        <option value="newest">{isKhmer ? "ថ្មីបំផុត" : "Newest"}</option>
+                        <option value="oldest">{isKhmer ? "ចាស់បំផុត" : "Oldest"}</option>
+                        <option value="title">{isKhmer ? "តាមអក្ខរក្រម" : "Alphabetical"}</option>
+                      </select>
+                    </div>
+
+                    {isAnyFilterActive && (
+                      <button
+                        type="button"
+                        onClick={handleResetFilters}
+                        className="h-8 px-2.5 rounded-xl border border-rose-200 dark:border-rose-900/50 bg-rose-50 dark:bg-rose-950/30 text-rose-600 dark:text-rose-400 hover:bg-rose-100 transition text-xs font-bold flex items-center gap-1 shadow-2xs cursor-pointer"
+                        title={isKhmer ? "កំណត់ឡើងវិញ" : "Reset"}
+                      >
+                        <RotateCcw className="h-3 w-3" />
+                        <span className="hidden sm:inline">{isKhmer ? "កំណត់ឡើងវិញ" : "Reset"}</span>
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </div>
+
+              {/* ============================================================ */}
+              {/* 3. EMPTY / DIGITIZATION STATE                                */}
+              {/* ============================================================ */}
+              {totalResultsCount === 0 ? (
+                <div className="rounded-3xl border border-dashed border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 text-center space-y-3 mt-4">
+                  <div className="h-12 w-12 mx-auto rounded-2xl grid place-items-center bg-slate-50 dark:bg-slate-800 text-slate-500 shadow-2xs">
+                    <AlertCircle className="h-6 w-6 text-emerald-600" />
+                  </div>
+
+                  <div className="space-y-1">
+                    <h3 className="font-display font-bold text-sm text-slate-900 dark:text-white">
+                      {selectedYear !== "all"
+                        ? isKhmer ? `វិញ្ញាសាឆ្នាំ ${selectedYear} កំពុងត្រូវបានប្រមូលពីបណ្ណសារដ្ឋាន` : `Year ${selectedYear} exams are being collected from the archive`
+                        : isKhmer ? "មិនមានវិញ្ញាសាត្រូវគ្នានឹងការស្វែងរកនេះទេ" : "No exams match your search criteria"}
+                    </h3>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto leading-relaxed">
+                      {isKhmer
+                        ? "ScienceKH ប្រកាន់ខ្ជាប់នូវគោលការណ៍ «មិនបង្កើតវិញ្ញាសាក្លែងក្លាយ»។ ឯកសារច្បាប់ដើមកំពុងត្រូវបានប្រមូល និងផ្ទៀងផ្ទាត់។"
+                        : "ScienceKH adheres to strict authenticity standards. Original documents are being digitized and verified."}
+                    </p>
+                  </div>
+
+                  <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-2">
+                    <button
+                      type="button"
+                      onClick={handleResetFilters}
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-emerald-600 text-white text-xs font-bold hover:bg-emerald-700 cursor-pointer shadow-xs transition active:scale-95"
+                    >
+                      <RotateCcw className="h-3.5 w-3.5" />
+                      <span>{isKhmer ? "មើលវិញ្ញាសាគ្រប់ឆ្នាំដែលមាន" : "View All Available Years"}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setShowContributeModal(true)}
+                      className="w-full sm:w-auto inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-bold text-slate-700 dark:text-slate-200 hover:border-emerald-600 cursor-pointer"
+                    >
+                      <UploadCloud className="h-3.5 w-3.5 text-emerald-600" />
+                      <span>{isKhmer ? "ចែករំលែកឯកសារច្បាប់ដើម" : "Share Original Paper"}</span>
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <div className="space-y-6">
+                  {/* ============================================================ */}
+                  {/* 4. INDIVIDUAL PAPERS (GROUPED BY YEAR)                        */}
+                  {/* ============================================================ */}
+                  {groupedByYear.map(({ year, papers }) => (
+                    <section key={year} className="space-y-3">
+                      {/* Year Header Strip */}
+                      <div className="flex items-center justify-between pb-1.5 border-b border-slate-200/80 dark:border-slate-800 px-0.5">
+                        <div className="flex items-center gap-1.5">
+                          <Calendar className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                          <h2 className="font-display text-xs font-black text-slate-900 dark:text-white">
+                            {year > 0
+                              ? isKhmer ? `សម័យប្រឡង ${year}` : `Session ${year}`
+                              : isKhmer ? "វិញ្ញាសាផ្សេងៗ" : "Other Papers"}
+                          </h2>
+                        </div>
+                        <span className="text-[11px] font-bold text-slate-400">
+                          {papers.length} {isKhmer ? "វិញ្ញាសា" : "Papers"}
+                        </span>
+                      </div>
+
+                      {/* Clean, Spacious Professional Cards */}
+                      <div className="space-y-2.5">
+                        {papers.map((paper) => {
+                          const cfg = getSubjectConfig(paper.subject);
+                          const specs = getExamSpecs(paper);
+                          const SubjectIcon = cfg.icon;
+                          const hasPdf = Boolean(paper.pdfUrl);
+
+                          return (
+                            <article
+                              key={paper.id}
+                              onClick={() => handleOpenPaper(paper, "paper")}
+                              className="p-3.5 sm:p-4 rounded-2xl border border-[#E5EAF0] dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xs hover:border-[#059669]/60 hover:shadow-xs transition-all active:scale-[0.99] cursor-pointer group flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+                            >
+                              <div className="flex items-center gap-3 sm:gap-3.5 min-w-0 flex-1">
+                                {/* Consistent Academic Subject Signature Icon Container */}
+                                <div className="grid h-10 w-10 sm:h-11 sm:w-11 place-items-center rounded-xl bg-[#F8FAFC] dark:bg-slate-800 border border-[#E5EAF0] dark:border-slate-700 text-[#059669] dark:text-emerald-400 shrink-0 group-hover:scale-105 transition-transform">
+                                  <SubjectIcon className="h-5 w-5 stroke-[2]" />
+                                </div>
+
+                                {/* Clean Academic Resource Info & Canonical Metadata */}
+                                <div className="min-w-0 flex-1 space-y-1">
+                                  {/* Subject / Exam Title */}
+                                  <h3 className="font-display text-sm sm:text-base font-extrabold text-[#111827] dark:text-white leading-tight group-hover:text-[#059669] dark:group-hover:text-emerald-400 transition-colors truncate">
+                                    {cleanDisplayTitle(isKhmer ? paper.originalTitleKh : (paper.titleEn || paper.originalTitleKh))}
+                                  </h3>
+
+                                  {/* Minimal Single-line Metadata Row */}
+                                  <div className="flex items-center gap-1.5 sm:gap-2 text-xs text-[#64748B] dark:text-slate-400 flex-wrap">
+                                    {/* Track / Stream or Grade */}
+                                    <span className="font-semibold text-slate-700 dark:text-slate-300">
+                                      {paper.examinationCategory === "bacii"
+                                        ? (paper.stream === "social" ? (isKhmer ? "បាក់ឌុប • សង្គម" : "Bac II • Social") : (isKhmer ? "បាក់ឌុប • វិទ្យាសាស្ត្រ" : "Bac II • Science"))
+                                        : (paper.grade ? (isKhmer ? `សិស្សពូកែ • ថ្នាក់ទី ${paper.grade}` : `Outstanding • G${paper.grade}`) : (isKhmer ? "សិស្សពូកែ" : "Outstanding"))}
+                                    </span>
+
+                                    {/* Exam Year */}
+                                    {(paper.examinationYear || paper.examYear) && (
+                                      <>
+                                        <span className="text-slate-300 dark:text-slate-700">•</span>
+                                        <span>
+                                          {isKhmer ? `សម័យ ${paper.examinationYear ?? paper.examYear}` : `Session ${paper.examinationYear ?? paper.examYear}`}
+                                        </span>
+                                      </>
+                                    )}
+
+                                    {/* Duration (Only if genuinely verified) */}
+                                    {specs.durationMins && (
+                                      <>
+                                        <span className="text-slate-300 dark:text-slate-700">•</span>
+                                        <span className="inline-flex items-center gap-1">
+                                          <Clock className="h-3 w-3 text-slate-400" />
+                                          <span>{specs.durationMins} {isKhmer ? "នាទី" : "mins"}</span>
+                                        </span>
+                                      </>
+                                    )}
+
+                                    {/* Maximum Marks (Only if genuinely verified) */}
+                                    {specs.maxScore && (
+                                      <>
+                                        <span className="text-slate-300 dark:text-slate-700">•</span>
+                                        <span className="font-medium text-[#111827] dark:text-slate-200">
+                                          {specs.maxScore} {isKhmer ? "ពិន្ទុ" : "pts"}
+                                        </span>
+                                      </>
+                                    )}
+
+                                    {/* Source Verification Status */}
+                                    <span className="text-slate-300 dark:text-slate-700">•</span>
+                                    <span className="text-[10.5px] font-medium text-[#64748B] dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded border border-slate-200/80 dark:border-slate-700">
+                                      {paper.sourceVerificationStatus === "verified_official"
+                                        ? (isKhmer ? "MoEYS ផ្លូវការ" : "MoEYS Official")
+                                        : (paper.actualAuthor ? `ចងក្រងដោយ ${paper.actualAuthor}` : "បណ្ណសារ")}
+                                    </span>
+
+                                    {/* Official Answer Key Tag */}
+                                    {paper.hasOfficialAnswerKey && (
+                                      <>
+                                        <span className="text-slate-300 dark:text-slate-700">•</span>
+                                        <span className="text-[#059669] dark:text-emerald-400 font-semibold inline-flex items-center gap-0.5 text-[11px]">
+                                          <Check className="h-3 w-3" />
+                                          <span>{isKhmer ? "អត្រាកំណែ" : "Rubric"}</span>
+                                        </span>
+                                      </>
+                                    )}
+
+                                    {/* Authoritative PDF Badge */}
+                                    {hasPdf && (
+                                      <>
+                                        <span className="text-slate-300 dark:text-slate-700">•</span>
+                                        <span className="text-[10px] font-bold text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded border border-slate-200/80 dark:border-slate-700">
+                                          PDF
+                                        </span>
+                                      </>
+                                    )}
+
+                                    {/* Offline Saved Indicator */}
+                                    {offlineExamIds.includes(paper.id) && (
+                                      <>
+                                        <span className="text-slate-300 dark:text-slate-700">•</span>
+                                        <span className="text-[10px] font-bold text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 px-1.5 py-0.5 rounded border border-emerald-200 dark:border-emerald-800 inline-flex items-center gap-0.5">
+                                          <BookmarkCheck className="h-3 w-3" />
+                                          <span>Offline</span>
+                                        </span>
+                                      </>
+                                    )}
+                                  </div>
+                                </div>
+                              </div>
+
+                              {/* Actions: Quick Mock Exam & View Paper */}
+                              <div className="flex items-center justify-end gap-2 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100 dark:border-slate-800 shrink-0">
+                                {paper.questions && paper.questions.length > 0 && (
+                                  <>
+                                    <button
+                                      type="button"
+                                      onClick={(e) => {
+                                        e.stopPropagation();
+                                        sounds.playPop();
+                                        setVirtualRoomExam(paper);
+                                      }}
+                                      title={isKhmer ? "ចូលបន្ទប់ប្រឡងនិម្មិត (Virtual Exam Room)" : "Virtual Exam Room"}
+                                      className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 font-bold text-xs hover:bg-indigo-100 transition border border-indigo-200 dark:border-indigo-800 active:scale-95 cursor-pointer shadow-2xs"
+                                    >
+                                      <ShieldCheck className="h-3 w-3" />
+                                      <span>{isKhmer ? "បន្ទប់ប្រឡង" : "Exam Room"}</span>
+                                    </button>
+                                    <button
+                                      type="button"
+                                      onClick={(e) => {
+                                        e.stopPropagation();
+                                        sounds.playPop();
+                                        setSimulatorExam(paper);
+                                      }}
+                                      title={isKhmer ? "ធ្វើតេស្តសាកល្បង (Timed Mock Exam)" : "Timed Mock Exam"}
+                                      className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-[#059669] dark:text-emerald-400 font-bold text-xs hover:bg-emerald-100 transition border border-emerald-200 dark:border-emerald-800 active:scale-95 cursor-pointer shadow-2xs"
+                                    >
+                                      <Clock className="h-3 w-3" />
+                                      <span>{isKhmer ? "តេស្ត" : "Test"}</span>
+                                    </button>
+                                  </>
+                                )}
+                                <span className="text-xs font-bold text-[#059669] dark:text-emerald-400 group-hover:translate-x-0.5 transition-transform flex items-center gap-0.5">
+                                  <span>{isKhmer ? "បើកវិញ្ញាសា" : "View Paper"}</span>
+                                  <ChevronRight className="h-3.5 w-3.5" />
                                 </span>
+                              </div>
+                            </article>
+                          );
+                        })}
+                      </div>
+                    </section>
+                  ))}
 
-                                {/* Exam Year */}
-                                {(paper.examinationYear || paper.examYear) && (
-                                  <>
-                                    <span className="text-slate-300 dark:text-slate-700">•</span>
-                                    <span>
-                                      {isKhmer ? `សម័យ ${paper.examinationYear ?? paper.examYear}` : `Session ${paper.examinationYear ?? paper.examYear}`}
+                  {/* ============================================================ */}
+                  {/* 5. MULTI-YEAR COMPILATIONS                                   */}
+                  {/* ============================================================ */}
+                  {collectionPapers.length > 0 && (
+                    <section className="space-y-3 pt-2">
+                      <div className="flex items-center justify-between pb-1.5 border-b border-slate-200/80 dark:border-slate-800 px-0.5">
+                        <div className="flex items-center gap-1.5">
+                          <BookMarked className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
+                          <h2 className="font-display text-xs font-black text-slate-900 dark:text-white">
+                            កម្រងវិញ្ញាសាច្រើនឆ្នាំ (Compilations)
+                          </h2>
+                        </div>
+                        <span className="text-[11px] font-bold text-slate-400">
+                          {collectionPapers.length} ក្បាល
+                        </span>
+                      </div>
+
+                      <div className="space-y-2.5">
+                        {collectionPapers.map((collection) => {
+                          const displayTitle = cleanDisplayTitle(collection.originalTitleKh);
+                          const coverageSpan =
+                            collection.coverageStartYear && collection.coverageEndYear
+                              ? `${collection.coverageStartYear}–${collection.coverageEndYear}`
+                              : "ច្រើនឆ្នាំ";
+
+                          return (
+                            <article
+                              key={collection.id}
+                              onClick={() => handleOpenPaper(collection, "paper")}
+                              className="p-3.5 sm:p-4 rounded-2xl border border-[#E5EAF0] dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xs hover:border-[#059669]/60 hover:shadow-xs transition-all active:scale-[0.99] cursor-pointer group flex items-center justify-between gap-3"
+                            >
+                              <div className="flex items-center gap-3 sm:gap-3.5 min-w-0 flex-1">
+                                <div className="grid h-10 w-10 sm:h-11 sm:w-11 place-items-center rounded-xl bg-[#F8FAFC] dark:bg-slate-800 border border-[#E5EAF0] dark:border-slate-700 text-[#059669] dark:text-emerald-400 shrink-0 group-hover:scale-105 transition-transform">
+                                  <BookMarked className="h-5 w-5 stroke-[2]" />
+                                </div>
+                                <div className="min-w-0 flex-1 space-y-1">
+                                  <h3 className="font-display text-sm sm:text-base font-extrabold text-[#111827] dark:text-white leading-snug truncate group-hover:text-[#059669] dark:group-hover:text-emerald-400 transition-colors">
+                                    {displayTitle}
+                                  </h3>
+                                  <div className="flex items-center gap-1.5 sm:gap-2 text-xs text-[#64748B] dark:text-slate-400 flex-wrap">
+                                    <span className="font-semibold text-slate-700 dark:text-slate-300">
+                                      {isKhmer ? "កម្រងវិញ្ញាសា" : "Collection"}
                                     </span>
-                                  </>
-                                )}
-
-                                {/* Duration (Only if genuinely verified) */}
-                                {specs.durationMins && (
-                                  <>
-                                    <span className="text-slate-300 dark:text-slate-700">•</span>
-                                    <span className="inline-flex items-center gap-1">
-                                      <Clock className="h-3 w-3 text-slate-400" />
-                                      <span>{specs.durationMins} {isKhmer ? "នាទី" : "mins"}</span>
-                                    </span>
-                                  </>
-                                )}
-
-                                {/* Maximum Marks (Only if genuinely verified) */}
-                                {specs.maxScore && (
-                                  <>
                                     <span className="text-slate-300 dark:text-slate-700">•</span>
                                     <span className="font-medium text-[#111827] dark:text-slate-200">
-                                      {specs.maxScore} {isKhmer ? "ពិន្ទុ" : "pts"}
+                                      {coverageSpan}
                                     </span>
-                                  </>
-                                )}
-
-                                {/* Source Verification Status */}
-                                <span className="text-slate-300 dark:text-slate-700">•</span>
-                                <span className="text-[10.5px] font-medium text-[#64748B] dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded border border-slate-200/80 dark:border-slate-700">
-                                  {paper.sourceVerificationStatus === "verified_official"
-                                    ? (isKhmer ? "MoEYS ផ្លូវការ" : "MoEYS Official")
-                                    : (paper.actualAuthor ? `ចងក្រងដោយ ${paper.actualAuthor}` : "បណ្ណសារ")}
-                                </span>
-
-                                {/* Official Answer Key Tag */}
-                                {paper.hasOfficialAnswerKey && (
-                                  <>
                                     <span className="text-slate-300 dark:text-slate-700">•</span>
-                                    <span className="text-[#059669] dark:text-emerald-400 font-semibold inline-flex items-center gap-0.5 text-[11px]">
-                                      <Check className="h-3 w-3" />
-                                      <span>{isKhmer ? "អត្រាកំណែ" : "Rubric"}</span>
-                                    </span>
-                                  </>
-                                )}
-
-                                {/* Authoritative PDF Badge */}
-                                {hasPdf && (
-                                  <>
-                                    <span className="text-slate-300 dark:text-slate-700">•</span>
-                                    <span className="text-[10px] font-bold text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded border border-slate-200/80 dark:border-slate-700">
-                                      PDF
-                                    </span>
-                                  </>
-                                )}
-
-                                {/* Offline Saved Indicator */}
-                                {offlineExamIds.includes(paper.id) && (
-                                  <>
-                                    <span className="text-slate-300 dark:text-slate-700">•</span>
-                                    <span className="text-[10px] font-bold text-emerald-800 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/60 px-1.5 py-0.5 rounded border border-emerald-200 dark:border-emerald-800 inline-flex items-center gap-0.5">
-                                      <BookmarkCheck className="h-3 w-3" />
-                                      <span>Offline</span>
-                                    </span>
-                                  </>
-                                )}
+                                    <span>{getSubjectLabel(collection.subject, isKhmer)}</span>
+                                    {collection.actualAuthor && (
+                                      <>
+                                        <span className="text-slate-300 dark:text-slate-700">•</span>
+                                        <span className="truncate">ចងក្រងដោយ {collection.actualAuthor}</span>
+                                      </>
+                                    )}
+                                    {collection.pdfUrl && (
+                                      <>
+                                        <span className="text-slate-300 dark:text-slate-700">•</span>
+                                        <span className="text-[10px] font-bold text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded border border-slate-200/80 dark:border-slate-700">
+                                          PDF
+                                        </span>
+                                      </>
+                                    )}
+                                  </div>
+                                </div>
                               </div>
-                            </div>
-                          </div>
 
-                          {/* Actions: Quick Mock Exam & View Paper */}
-                          <div className="flex items-center gap-2 pl-1 shrink-0">
-                            {paper.questions && paper.questions.length > 0 && (
-                              <>
-                                <button
-                                  type="button"
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    sounds.playPop();
-                                    setVirtualRoomExam(paper);
-                                  }}
-                                  title={isKhmer ? "ចូលបន្ទប់ប្រឡងនិម្មិត (Virtual Exam Room)" : "Virtual Exam Room"}
-                                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 font-bold text-xs hover:bg-indigo-100 transition border border-indigo-200 dark:border-indigo-800 active:scale-95 cursor-pointer shadow-2xs"
-                                >
-                                  <ShieldCheck className="h-3 w-3" />
-                                  <span>{isKhmer ? "បន្ទប់ប្រឡង" : "Exam Room"}</span>
-                                </button>
-                                <button
-                                  type="button"
-                                  onClick={(e) => {
-                                    e.stopPropagation();
-                                    sounds.playPop();
-                                    setSimulatorExam(paper);
-                                  }}
-                                  title={isKhmer ? "ធ្វើតេស្តសាកល្បង (Timed Mock Exam)" : "Timed Mock Exam"}
-                                  className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-[#059669] dark:text-emerald-400 font-bold text-xs hover:bg-emerald-100 transition border border-emerald-200 dark:border-emerald-800 active:scale-95 cursor-pointer shadow-2xs"
-                                >
-                                  <Clock className="h-3 w-3" />
-                                  <span>{isKhmer ? "តេស្ត" : "Test"}</span>
-                                </button>
-                              </>
-                            )}
-                            <span className="text-xs font-bold text-[#059669] dark:text-emerald-400 group-hover:translate-x-0.5 transition-transform flex items-center gap-0.5">
-                              <span>{isKhmer ? "បើកវិញ្ញាសា" : "View Paper"}</span>
-                              <ChevronRight className="h-3.5 w-3.5" />
-                            </span>
-                          </div>
-                        </article>
-                      );
-                    })}
-                  </div>
-                </section>
-              ))}
-
-              {/* ============================================================ */}
-              {/* 5. MULTI-YEAR COMPILATIONS                                   */}
-              {/* ============================================================ */}
-              {collectionPapers.length > 0 && (
-                <section className="space-y-3 pt-2">
-                  <div className="flex items-center justify-between pb-1.5 border-b border-slate-200/80 dark:border-slate-800 px-0.5">
-                    <div className="flex items-center gap-1.5">
-                      <BookMarked className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-                      <h2 className="font-display text-xs font-black text-slate-900 dark:text-white">
-                        កម្រងវិញ្ញាសាច្រើនឆ្នាំ (Compilations)
-                      </h2>
-                    </div>
-                    <span className="text-[11px] font-bold text-slate-400">
-                      {collectionPapers.length} ក្បាល
-                    </span>
-                  </div>
-
-                  <div className="space-y-2.5">
-                    {collectionPapers.map((collection) => {
-                      const displayTitle = cleanDisplayTitle(collection.originalTitleKh);
-                      const coverageSpan =
-                        collection.coverageStartYear && collection.coverageEndYear
-                          ? `${collection.coverageStartYear}–${collection.coverageEndYear}`
-                          : "ច្រើនឆ្នាំ";
-
-                      return (
-                        <article
-                          key={collection.id}
-                          onClick={() => handleOpenPaper(collection, "paper")}
-                          className="p-3.5 sm:p-4 rounded-2xl border border-[#E5EAF0] dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xs hover:border-[#059669]/60 hover:shadow-xs transition-all active:scale-[0.99] cursor-pointer group flex items-center justify-between gap-3"
-                        >
-                          <div className="flex items-center gap-3 sm:gap-3.5 min-w-0 flex-1">
-                            <div className="grid h-10 w-10 sm:h-11 sm:w-11 place-items-center rounded-xl bg-[#F8FAFC] dark:bg-slate-800 border border-[#E5EAF0] dark:border-slate-700 text-[#059669] dark:text-emerald-400 shrink-0 group-hover:scale-105 transition-transform">
-                              <BookMarked className="h-5 w-5 stroke-[2]" />
-                            </div>
-                            <div className="min-w-0 flex-1 space-y-1">
-                              <h3 className="font-display text-sm sm:text-base font-extrabold text-[#111827] dark:text-white leading-snug truncate group-hover:text-[#059669] dark:group-hover:text-emerald-400 transition-colors">
-                                {displayTitle}
-                              </h3>
-                              <div className="flex items-center gap-1.5 sm:gap-2 text-xs text-[#64748B] dark:text-slate-400 flex-wrap">
-                                <span className="font-semibold text-slate-700 dark:text-slate-300">
-                                  {isKhmer ? "កម្រងវិញ្ញាសា" : "Collection"}
+                              <div className="flex items-center gap-1 pl-1 shrink-0">
+                                <span className="text-xs font-bold text-[#059669] dark:text-emerald-400 group-hover:translate-x-0.5 transition-transform flex items-center gap-0.5">
+                                  <span>{isKhmer ? "បើកកម្រង" : "View Volume"}</span>
+                                  <ChevronRight className="h-3.5 w-3.5" />
                                 </span>
-                                <span className="text-slate-300 dark:text-slate-700">•</span>
-                                <span className="font-medium text-[#111827] dark:text-slate-200">
-                                  {coverageSpan}
-                                </span>
-                                <span className="text-slate-300 dark:text-slate-700">•</span>
-                                <span>{getSubjectLabel(collection.subject, isKhmer)}</span>
-                                {collection.actualAuthor && (
-                                  <>
-                                    <span className="text-slate-300 dark:text-slate-700">•</span>
-                                    <span className="truncate">ចងក្រងដោយ {collection.actualAuthor}</span>
-                                  </>
-                                )}
-                                {collection.pdfUrl && (
-                                  <>
-                                    <span className="text-slate-300 dark:text-slate-700">•</span>
-                                    <span className="text-[10px] font-bold text-slate-700 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded border border-slate-200/80 dark:border-slate-700">
-                                      PDF
-                                    </span>
-                                  </>
-                                )}
                               </div>
-                            </div>
-                          </div>
-
-                          <div className="flex items-center gap-1 pl-1 shrink-0">
-                            <span className="text-xs font-bold text-[#059669] dark:text-emerald-400 group-hover:translate-x-0.5 transition-transform flex items-center gap-0.5">
-                              <span>{isKhmer ? "បើកកម្រង" : "View Volume"}</span>
-                              <ChevronRight className="h-3.5 w-3.5" />
-                            </span>
-                          </div>
-                        </article>
-                      );
-                    })}
-                  </div>
-                </section>
+                            </article>
+                          );
+                        })}
+                      </div>
+                    </section>
+                  )}
+                </div>
               )}
             </div>
           )}

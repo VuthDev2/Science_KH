@@ -13,6 +13,7 @@ import { GRADE_10_EXPANSION_LESSONS } from "./grade10-expansions";
 import { GRADE_10_ENGLISH_MOEYS_LESSONS } from "./grade10-english-moeys";
 import { GRADE_11_LESSONS } from "./grade11";
 import { GRADE_11_ENGLISH_MOEYS_LESSONS } from "./grade11-english-moeys";
+import { GRADE_11_ICT_MOEYS_LESSONS } from "./grade11-ict-moeys";
 import { GRADE_12_LESSONS } from "./grade12";
 import { GRADE_12_ENGLISH_MOEYS_LESSONS } from "./grade12-english-moeys";
 import { HUMANITIES_LESSONS } from "./humanities";
@@ -33,6 +34,7 @@ export { GRADE_10_EXPANSION_LESSONS } from "./grade10-expansions";
 export { GRADE_10_ENGLISH_MOEYS_LESSONS } from "./grade10-english-moeys";
 export { GRADE_11_LESSONS } from "./grade11";
 export { GRADE_11_ENGLISH_MOEYS_LESSONS } from "./grade11-english-moeys";
+export { GRADE_11_ICT_MOEYS_LESSONS } from "./grade11-ict-moeys";
 export { GRADE_12_LESSONS } from "./grade12";
 export { GRADE_12_ENGLISH_MOEYS_LESSONS } from "./grade12-english-moeys";
 export { HUMANITIES_LESSONS } from "./humanities";
@@ -58,6 +60,7 @@ export const ALL_CURATED_LESSONS: CuratedLesson[] = [
   ...GRADE_10_ENGLISH_MOEYS_LESSONS,
   ...GRADE_11_LESSONS,
   ...GRADE_11_ENGLISH_MOEYS_LESSONS,
+  ...GRADE_11_ICT_MOEYS_LESSONS,
   ...GRADE_12_LESSONS,
   ...GRADE_12_ENGLISH_MOEYS_LESSONS,
   ...HUMANITIES_LESSONS,

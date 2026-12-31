@@ -1,10 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowLeft } from "lucide-react";
 import { ScienceLogo } from "@/components/brand/science-logo";
+import { SITE_CONFIG } from "@/lib/seo/constants";
 
 export const Route = createFileRoute("/terms")({
   head: () => ({
     meta: [{ title: "Terms of Service — ScienceKH" }],
+    links: [{ rel: "canonical", href: `${SITE_CONFIG.siteUrl}/terms` }],
   }),
   component: TermsPage,
 });

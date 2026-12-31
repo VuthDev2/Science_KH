@@ -27,6 +27,7 @@ import { getG8KhmerInlinePractice } from "./grade8-khmer-practice";
 import { getG8EnglishInlinePractice } from "./grade8-english-practice";
 import { getG8ICTInlinePractice } from "./grade8-ict-practice";
 import { getG10ICTInlinePractice } from "./grade10-ict-practice";
+import { getG11ICTInlinePractice } from "./grade11-ict-practice";
 import { getG12ICTInlinePractice } from "./grade12-ict-practice";
 import { getG9MathInlinePractice } from "./grade9-math-practice";
 import { getG9PhysicsInlinePractice } from "./grade9-physics-practice";
@@ -1143,6 +1144,10 @@ export function getLessonPracticeExercises(lesson: CuratedLesson): PracticeExerc
   const g10ICTPractice = getG10ICTInlinePractice(lesson.id);
   if (g10ICTPractice && g10ICTPractice.length > 0) {
     return g10ICTPractice;
+  }
+  const g11ICTPractice = getG11ICTInlinePractice(lesson.id);
+  if (g11ICTPractice && g11ICTPractice.length > 0) {
+    return g11ICTPractice;
   }
   const g12ICTPractice = getG12ICTInlinePractice(lesson.id);
   if (g12ICTPractice && g12ICTPractice.length > 0) {

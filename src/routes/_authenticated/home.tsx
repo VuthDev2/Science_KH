@@ -895,19 +895,19 @@ function HomePage() {
             {/* 3B. QUICK-LAUNCH STUDY SHORTCUTS (Ported from Mobile Home UI) */}
             <section className="grid grid-cols-3 gap-3.5">
               <Link
-                to="/labs"
+                to="/reference"
                 onClick={() => sounds.playPop()}
                 className="group p-4 rounded-2xl border border-[#E5EAF0] dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-emerald-400/70 transition-all duration-150 flex items-center gap-3 cursor-pointer"
               >
                 <div className="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200/70 dark:border-emerald-800/60 flex items-center justify-center shrink-0">
-                  <FlaskConical className="h-5 w-5 text-[#059669]" />
+                  <BookOpen className="h-5 w-5 text-[#059669]" />
                 </div>
                 <div className="min-w-0">
                   <p className="text-xs font-bold text-slate-900 dark:text-white group-hover:text-[#059669] transition-colors truncate">
-                    {isKhmer ? "បន្ទប់ពិសោធន៍" : "STEM Labs"}
+                    {isKhmer ? "បណ្ណាល័យឯកសារ" : "Reference"}
                   </p>
                   <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">
-                    {isKhmer ? "ពិសោធន៍ 3D" : "3D & Interactive"}
+                    {isKhmer ? "រូបមន្ត & និយមន័យ" : "Formulas & Rules"}
                   </p>
                 </div>
               </Link>
@@ -1443,17 +1443,16 @@ function MobileHomeScreen({
             </div>
           </section>
 
-          {/* SECTION 4: QUICK TOOLS STRIP (LABS · MENTOR · EXAMS) */}
+          {/* SECTION 4: QUICK TOOLS STRIP (REFERENCE · MENTOR · EXAMS) */}
           <section className="grid grid-cols-3 gap-2.5">
             <Link
-              to="/labs"
-              search={{ grade: studentGrade }}
+              to="/reference"
               onClick={() => sounds.playPop()}
               className="p-3 rounded-2xl border border-[#E5EAF0] dark:border-slate-800 bg-white dark:bg-slate-900 shadow-2xs flex flex-col items-center justify-center gap-1.5 text-center min-h-[72px] active:scale-[0.98] transition cursor-pointer"
             >
-              <FlaskConical className="h-4.5 w-4.5 text-[#059669]" />
+              <BookOpen className="h-4.5 w-4.5 text-[#059669]" />
               <span className="text-[11px] font-bold text-slate-800 dark:text-slate-200 truncate w-full">
-                {isKhmer ? "ពិសោធន៍" : "Labs"}
+                {isKhmer ? "រូបមន្ត" : "Formulas"}
               </span>
             </Link>
 
